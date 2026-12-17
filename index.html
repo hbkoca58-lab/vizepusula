@@ -3,469 +3,504 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Veasa — Easy + Visa | Kişisel Vize &amp; Randevu Asistanı</title>
+  <title>VEASA — Diplomatic Visa &amp; Travel Desk</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --background: #f5f3ef;
-      --card: #ffffff;
-      --border: #dfe4ec;
-      --foreground: #0f172a;
-      --muted-foreground: #526077;
-      --primary: #1d4ed8;
-      --primary-foreground: #ffffff;
-      --secondary: #ebeef5;
-      --secondary-foreground: #1e293b;
-      --success: #059669;
-      --warning: #d97706;
-      --error: #dc2626;
-      --link: #1d4ed8;
-      --chart-2: #0ea5e9;
+      --desk-bg: #0c0f14;
+      --desk-elevated: #141922;
+      --desk-border: #252d3b;
+      --gold: #d4af63;
+      --gold-bright: #efd291;
+      --gold-dim: #8f7239;
+      --burgundy: #4c111d;
+      --burgundy-deep: #300911;
+      --paper: #f3ede0;
+      --paper-stub: #e7decb;
+      --paper-ink: #171a20;
+      --paper-muted: #5a564c;
+      --paper-line: #d4cab4;
+      --visa-paper: #e8eee3;
+      --stamp-red: #9c2427;
+      --stamp-green: #195638;
+      --stamp-navy: #19355c;
+      --board-bg: #0a0c10;
+      --board-tile: #141820;
+      --amber: #f0b341;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --background: #0b1120;
-        --card: #121c33;
-        --border: #253454;
-        --foreground: #f1f5f9;
-        --muted-foreground: #94a3b8;
-        --primary: #3b82f6;
-        --primary-foreground: #ffffff;
-        --secondary: #192540;
-        --secondary-foreground: #e2e8f0;
-        --success: #10b981;
-        --warning: #f59e0b;
-        --error: #f87171;
-        --link: #60a5fa;
-        --chart-2: #38bdf8;
-      }
-    }
-    body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    .font-mono, .mrz-code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
 
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
       padding: 0;
-      color: var(--foreground);
+      background-color: var(--desk-bg);
+      color: #e8e4dc;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 14px;
-      line-height: 1.55;
-      background:
-        radial-gradient(960px 440px at 8% -5%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 65%),
-        radial-gradient(760px 420px at 94% 8%, color-mix(in srgb, var(--warning) 12%, transparent), transparent 62%),
-        color-mix(in srgb, var(--secondary) 55%, var(--background));
+      line-height: 1.5;
       min-height: 100vh;
     }
 
-    /* Animated Sky & Flight Header */
-    @keyframes planeCruise {
-      0% { transform: translateX(-8px) translateY(2px) rotate(-4deg); }
-      50% { transform: translateX(8px) translateY(-3px) rotate(2deg); }
-      100% { transform: translateX(-8px) translateY(2px) rotate(-4deg); }
+    /* Smoked Leather Diplomatic Desk Background */
+    body {
+      background-image:
+        radial-gradient(900px 500px at 50% -120px, rgba(212, 175, 99, 0.11), transparent 68%),
+        radial-gradient(600px 420px at 90% 100%, rgba(76, 17, 29, 0.22), transparent 65%),
+        radial-gradient(500px 380px at 6% 85%, rgba(25, 53, 92, 0.16), transparent 65%);
+      background-attachment: fixed;
     }
-    @keyframes cloudDrift {
-      0%, 100% { transform: translateX(0); opacity: 0.55; }
-      50% { transform: translateX(14px); opacity: 0.85; }
+
+    .font-serif-dip { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-mono-dip { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    /* Gold Foil Text */
+    .gold-foil {
+      background: linear-gradient(135deg, #b89146 0%, #f3d999 48%, #c99f51 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    @keyframes stampDrop {
-      0% { transform: scale(1.65) rotate(-18deg); opacity: 0; }
-      65% { transform: scale(0.94) rotate(-8deg); opacity: 1; }
-      100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+
+    /* Keyframe Animations */
+    @keyframes pageUnfold {
+      0% { opacity: 0; transform: perspective(1100px) rotateX(4deg) translateY(18px); }
+      100% { opacity: 1; transform: perspective(1100px) rotateX(0deg) translateY(0); }
     }
-    @keyframes holoShimmer {
+    @keyframes slamStamp {
+      0% { opacity: 0; transform: scale(2.1) rotate(-22deg); filter: blur(1px); }
+      65% { opacity: 0.95; transform: scale(0.92) rotate(-9deg); filter: blur(0); }
+      100% { opacity: 0.92; transform: scale(1) rotate(-11deg); }
+    }
+    @keyframes holoSweep {
       0% { background-position: 0% 0%; }
       100% { background-position: 0% 200%; }
     }
-    @keyframes radarPulse {
-      0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 55%, transparent); }
-      70% { box-shadow: 0 0 0 10px transparent; }
-      100% { box-shadow: 0 0 0 0 transparent; }
+    @keyframes planeGlide {
+      0% { transform: translateX(-14px); opacity: 0.4; }
+      50% { transform: translateX(0px); opacity: 1; }
+      100% { transform: translateX(14px); opacity: 0.4; }
     }
-    @keyframes stepEnter {
-      from { opacity: 0; transform: translateY(14px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    @keyframes flapBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
     }
 
-    .plane-float { animation: planeCruise 5s ease-in-out infinite; }
-    .cloud-float { animation: cloudDrift 8s ease-in-out infinite; }
-    .step-enter { animation: stepEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
-    .stamp-anim { animation: stampDrop 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .radar-dot { animation: radarPulse 2s infinite; }
+    .animate-unfold { animation: pageUnfold 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+    .animate-stamp { animation: slamStamp 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .animate-plane { animation: planeGlide 4.2s ease-in-out infinite; }
+    .animate-blink { animation: flapBlink 1.8s ease-in-out infinite; }
 
-    /* Physical Travel Artifacts */
-    /* 1. Boarding Pass Ticket with side notches & tear perforation */
-    .boarding-pass {
+    /* =====================================================================
+       1. PHYSICAL AIRLINE BOARDING PASS
+       ===================================================================== */
+    .bp-shell {
       position: relative;
-      background: var(--card);
-      border: 1px solid color-mix(in srgb, var(--border) 90%, transparent);
-      border-radius: 24px;
-      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.05);
+      background: var(--paper);
+      color: var(--paper-ink);
+      border-radius: 18px;
+      box-shadow:
+        0 30px 60px -20px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(212, 175, 99, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
       overflow: hidden;
     }
-    .ticket-tear {
-      position: relative;
-      border-top: 2px dashed color-mix(in srgb, var(--border) 95%, transparent);
+    .bp-header {
+      background: linear-gradient(125deg, #101726 0%, #19243a 60%, #111827 100%);
+      color: #f3ede0;
+      border-bottom: 2px solid var(--gold);
     }
-    .ticket-tear::before,
-    .ticket-tear::after {
+    .bp-perforation-v {
+      position: relative;
+      border-left: 2px dashed var(--paper-line);
+      background: var(--paper-stub);
+    }
+    .bp-perforation-v::before,
+    .bp-perforation-v::after {
       content: '';
       position: absolute;
-      top: -11px;
-      width: 22px;
-      height: 22px;
+      left: -13px;
+      width: 24px;
+      height: 24px;
       border-radius: 9999px;
-      background: color-mix(in srgb, var(--secondary) 55%, var(--background));
-      border: 1px solid var(--border);
+      background: var(--desk-bg);
+      box-shadow: inset 0 0 0 1px rgba(212, 175, 99, 0.25);
     }
-    .ticket-tear::before { left: -12px; }
-    .ticket-tear::after { right: -12px; }
-
-    /* 2. Passport Booklet */
-    .passport-book {
-      position: relative;
-      background:
-        radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--warning) 8%, transparent), transparent 55%),
-        repeating-radial-gradient(circle at 80% 70%, color-mix(in srgb, var(--primary) 5%, transparent) 0 1px, transparent 1px 14px),
-        var(--card);
-      border: 1.5px solid color-mix(in srgb, var(--warning) 35%, var(--border));
-      border-radius: 24px;
-      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.22);
-      overflow: hidden;
-    }
-    .passport-ribbon {
-      background: linear-gradient(120deg, #6b1d2b, #8b2638 55%, #5c1623);
-      color: #f8e7c4;
+    .bp-perforation-v::before { top: -13px; }
+    .bp-perforation-v::after { bottom: -13px; }
+    @media (max-width: 767px) {
+      .bp-perforation-v {
+        border-left: none;
+        border-top: 2px dashed var(--paper-line);
+      }
+      .bp-perforation-v::before { top: -13px; left: -13px; }
+      .bp-perforation-v::after { top: -13px; bottom: auto; left: auto; right: -13px; }
     }
 
-    /* 3. Holographic Visa Sticker */
-    .visa-sticker {
-      position: relative;
-      background:
-        linear-gradient(135deg, color-mix(in srgb, var(--primary) 8%, var(--card)), color-mix(in srgb, var(--success) 6%, var(--card)) 55%, color-mix(in srgb, var(--warning) 7%, var(--card)));
-      border: 1.5px solid color-mix(in srgb, var(--primary) 32%, var(--border));
+    .gate-ticket {
+      background: #faf6ec;
+      border: 1px solid #d7ceba;
+      border-radius: 10px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.18s ease, background-color 0.16s ease;
+    }
+    .gate-ticket:hover {
+      transform: translateY(-2px);
+      border-color: #19243a;
+      box-shadow: 0 10px 20px -12px rgba(16, 23, 38, 0.45);
+    }
+    .gate-ticket[aria-pressed="true"] {
+      background: #141c2c;
+      color: #f3ede0;
+      border-color: var(--gold);
+      box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    /* =====================================================================
+       2. PHYSICAL OPEN TURKISH PASSPORT BOOKLET
+       ===================================================================== */
+    .passport-leather {
+      background: linear-gradient(145deg, #5a1523 0%, #440e19 48%, #2e0810 100%);
+      padding: 10px;
       border-radius: 22px;
-      box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.24);
-      overflow: hidden;
+      box-shadow:
+        0 34px 68px -20px rgba(0, 0, 0, 0.8),
+        inset 0 1px 1px rgba(243, 217, 153, 0.35),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(212, 175, 99, 0.32);
     }
-    .holo-strip {
+    .passport-spread {
+      position: relative;
+      background: var(--paper);
+      color: var(--paper-ink);
+      border-radius: 14px;
+      overflow: hidden;
+      background-image:
+        repeating-radial-gradient(circle at 25% 50%, rgba(143, 114, 57, 0.06) 0 1px, transparent 1px 14px),
+        repeating-radial-gradient(circle at 75% 50%, rgba(25, 53, 92, 0.05) 0 1px, transparent 1px 16px);
+    }
+    .passport-spine {
+      background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(48,9,17,0.12) 45%, rgba(20,6,10,0.28) 50%, rgba(48,9,17,0.12) 55%, rgba(0,0,0,0) 100%);
+    }
+    .ink-choice {
+      border: 1px solid #cfc5af;
+      background: rgba(255, 255, 255, 0.42);
+      color: var(--paper-ink);
+      transition: all 0.14s ease;
+    }
+    .ink-choice:hover { border-color: #4c111d; background: rgba(76, 17, 29, 0.06); }
+    .ink-choice[aria-pressed="true"] {
+      background: #4c111d;
+      color: #f6ebd4;
+      border-color: #4c111d;
+      box-shadow: 0 4px 10px -4px rgba(76, 17, 29, 0.55);
+    }
+    .stamp-pad {
+      border: 1.5px dashed #c8beaa;
+      background: rgba(255, 255, 255, 0.34);
+      border-radius: 12px;
+      transition: all 0.18s ease;
+    }
+    .stamp-pad:hover { border-color: #8f7239; background: rgba(255, 255, 255, 0.58); }
+    .stamp-pad[aria-pressed="true"] {
+      border-style: solid;
+      border-color: rgba(156, 36, 39, 0.35);
+      background: rgba(255, 252, 244, 0.72);
+    }
+
+    /* =====================================================================
+       3. AUTHENTIC HOLOGRAPHIC VISA STICKER
+       ===================================================================== */
+    .visa-page {
+      background: var(--visa-paper);
+      color: #16201a;
+      border-radius: 16px;
+      border: 2px solid #b5c3b0;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 30px 60px -20px rgba(0, 0, 0, 0.78),
+        inset 0 0 40px rgba(25, 86, 56, 0.07);
+      background-image:
+        repeating-linear-gradient(45deg, rgba(25, 86, 56, 0.03) 0 1px, transparent 1px 10px),
+        repeating-linear-gradient(-45deg, rgba(143, 114, 57, 0.04) 0 1px, transparent 1px 10px);
+    }
+    .kinegram-foil {
       position: absolute;
-      top: 0; bottom: 0; left: 0;
-      width: 10px;
-      background: linear-gradient(180deg, #38bdf8, #34d399, #fbbf24, #f472b6, #818cf8, #38bdf8);
-      background-size: 100% 200%;
-      animation: holoShimmer 4.5s linear infinite;
+      top: 0; bottom: 0; right: 0;
+      width: 16px;
+      background: linear-gradient(180deg, #c9a654, #7dd3fc, #6ee7b7, #f0abfc, #fde68a, #c9a654);
+      background-size: 100% 220%;
+      animation: holoSweep 5.5s linear infinite;
+      opacity: 0.78;
     }
-    .mrz-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      letter-spacing: 0.14em;
+
+    /* =====================================================================
+       4. MANILA CONSULAR DOCUMENT FOLDER
+       ===================================================================== */
+    .folder-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #e5d8bd;
+      color: #2c2418;
+      padding: 7px 20px 6px 16px;
+      border-radius: 12px 18px 0 0;
+      border: 1px solid #cbbba0;
+      border-bottom: none;
+      font-weight: 700;
       font-size: 12px;
-      opacity: 0.72;
+      letter-spacing: 0.08em;
     }
-
-    /* 4. Travel Folio */
-    .travel-folio {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 24px;
-      box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.2);
+    .manila-body {
+      background: #efe5cf;
+      color: #1c1914;
+      border: 1px solid #cbbba0;
+      border-radius: 0 18px 18px 18px;
+      box-shadow: 0 28px 56px -20px rgba(0, 0, 0, 0.75);
       overflow: hidden;
     }
 
-    /* 5. Airport Departure Board */
-    .departure-board {
-      background: linear-gradient(180deg, #0d1526, #111c33);
-      color: #f1f5f9;
-      border: 1px solid #243554;
-      border-radius: 24px;
-      box-shadow: 0 22px 46px -18px rgba(2, 6, 23, 0.55);
-      overflow: hidden;
-    }
-
-    /* 6. Air-Mail Consular Dossier */
-    .airmail-frame {
-      background: var(--card);
-      border-radius: 24px;
-      padding: 4px;
-      background-image: repeating-linear-gradient(
-        135deg,
-        #dc2626 0px, #dc2626 12px,
-        transparent 12px, transparent 22px,
-        #2563eb 22px, #2563eb 34px,
-        transparent 34px, transparent 44px
-      );
-      box-shadow: 0 18px 38px -18px rgba(0, 0, 0, 0.2);
-    }
-    .airmail-inner {
-      background: var(--card);
-      border-radius: 20px;
-    }
-
-    /* Tactile Cards & Buttons */
-    .stub-card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
+    /* =====================================================================
+       5. SOLARI MECHANICAL SPLIT-FLAP AIRPORT DEPARTURE BOARD
+       ===================================================================== */
+    .solari-chassis {
+      background: linear-gradient(180deg, #12161e 0%, #090b0f 100%);
+      border: 2px solid #2a3242;
       border-radius: 18px;
-      box-shadow: 0 3px 10px -4px rgba(0, 0, 0, 0.08);
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, box-shadow 0.18s ease, background-color 0.16s ease;
+      box-shadow:
+        0 32px 64px -18px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      overflow: hidden;
     }
-    .stub-card:hover {
-      transform: translateY(-3px);
-      border-color: color-mix(in srgb, var(--primary) 60%, var(--border));
-      box-shadow: 0 12px 24px -12px color-mix(in srgb, var(--primary) 35%, rgba(0, 0, 0, 0.22));
+    .flap-tile {
+      position: relative;
+      display: inline-block;
+      background: #171c26;
+      border: 1px solid #2b3344;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      box-shadow: inset 0 -2px 4px rgba(0,0,0,0.6), 0 2px 4px rgba(0,0,0,0.4);
     }
-    .stub-card[aria-pressed="true"] {
-      border-color: var(--primary);
-      background: color-mix(in srgb, var(--primary) 9%, var(--card));
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent), 0 12px 24px -12px rgba(0, 0, 0, 0.2);
+    .flap-tile::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; top: 50%;
+      height: 1px;
+      background: rgba(0, 0, 0, 0.55);
     }
 
-    .btn-primary {
-      background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 90%, white), var(--primary));
-      color: var(--primary-foreground);
-      border: 1px solid color-mix(in srgb, var(--primary) 82%, black);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 6px 16px -4px color-mix(in srgb, var(--primary) 50%, rgba(0, 0, 0, 0.28));
-      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.16s ease;
+    /* =====================================================================
+       6. DIPLOMATIC WAX-SEALED STATIONERY
+       ===================================================================== */
+    .stationery {
+      background: #f6f1e6;
+      color: #1a1c20;
+      border-radius: 14px;
+      border: 1px solid #d5cab3;
+      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+      position: relative;
+      overflow: hidden;
     }
-    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1.5px); }
-    .btn-primary:active { transform: translateY(1px); }
+    .airmail-stripe {
+      height: 6px;
+      background: repeating-linear-gradient(135deg, #9c2427 0 14px, transparent 14px 22px, #19355c 22px 36px, transparent 36px 44px);
+    }
 
-    .btn-secondary {
-      background: var(--card);
-      color: var(--foreground);
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-      transition: background-color 0.15s ease, transform 0.14s ease, border-color 0.15s ease;
+    /* Desk Action Buttons */
+    .btn-brass {
+      background: linear-gradient(180deg, #e3c178 0%, #c69d4c 100%);
+      color: #16120a;
+      border: 1px solid #f2d99b;
+      font-weight: 700;
+      box-shadow: 0 8px 20px -6px rgba(212, 175, 99, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.14s ease, filter 0.14s ease;
     }
-    .btn-secondary:hover { background: var(--secondary); transform: translateY(-1px); }
+    .btn-brass:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-brass:active { transform: translateY(1px); }
 
-    .pill-choice {
-      background: var(--card);
-      color: var(--foreground);
-      border: 1.5px solid var(--border);
-      transition: all 0.15s ease;
+    .btn-desk {
+      background: #171d28;
+      color: #e5e0d5;
+      border: 1px solid #2c3547;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
     }
-    .pill-choice:hover { border-color: color-mix(in srgb, var(--primary) 55%, var(--border)); transform: translateY(-1px); }
-    .pill-choice[aria-pressed="true"] {
-      background: var(--primary);
-      color: var(--primary-foreground);
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--primary) 55%, rgba(0, 0, 0, 0.25));
-    }
+    .btn-desk:hover { background: #202838; border-color: var(--gold-dim); }
 
     .gauge-anim { transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
-    .bar-anim { transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
-    .drop-active { outline: 2px dashed var(--primary); outline-offset: -3px; background: color-mix(in srgb, var(--primary) 10%, var(--card)); }
+    .bar-anim { transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .drop-active { outline: 2px dashed #4c111d; outline-offset: -3px; background: rgba(76, 17, 29, 0.08) !important; }
     svg text { font-size: 12px; }
   </style>
 </head>
 <body class="antialiased min-w-0">
 
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-8">
 
-    <!-- VEASA ANIMATED TRAVEL HEADER -->
-    <header class="boarding-pass mb-6">
-      <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative"
-           style="background: linear-gradient(125deg, #0f172a 0%, #172554 58%, #1e3a8a 100%); color: #f8fafc;">
-        <!-- Subtle decorative cloud & route SVG -->
-        <svg class="absolute right-4 top-2 opacity-20 pointer-events-none cloud-float hidden sm:block" width="160" height="52" viewBox="0 0 160 52" fill="none">
-          <path d="M10 38 Q 60 6 140 26" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <circle cx="10" cy="38" r="3" fill="#38bdf8"/>
-          <circle cx="140" cy="26" r="3" fill="#fbbf24"/>
-        </svg>
-
-        <div class="flex items-center gap-3.5 relative z-10">
-          <!-- Veasa Custom Winged Passport Emblem -->
-          <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 border border-white/20"
-               style="background: linear-gradient(135deg, #38bdf8, #2563eb); box-shadow: 0 8px 20px -6px rgba(56, 189, 248, 0.65);">
-            <svg class="plane-float" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+    <!-- TOP DIPLOMATIC DESK BAR -->
+    <header class="mb-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <!-- Gold-Emblem Crest -->
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+               style="background: linear-gradient(145deg, #4c111d, #2d0810); border: 1px solid rgba(212,175,99,0.55); box-shadow: 0 8px 20px -6px rgba(0,0,0,0.7);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#efd291" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3 12h18"/>
+              <path d="M12 3a14 14 0 0 1 0 18"/>
+              <path d="M12 3a14 14 0 0 0 0 18"/>
             </svg>
           </div>
           <div>
-            <div class="flex items-center gap-2">
-              <span class="text-lg font-bold tracking-tight">Veasa</span>
-              <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-white/15 text-sky-200 border border-white/15">Easy + Visa</span>
+            <div class="flex items-baseline gap-2.5">
+              <span class="font-serif-dip text-2xl sm:text-3xl font-bold tracking-wide gold-foil leading-none">VEASA</span>
+              <span class="text-xs font-mono-dip uppercase tracking-[0.22em] text-slate-400">Easy · Visa</span>
             </div>
-            <div id="header-route" class="text-xs text-slate-300 mt-0.5">IST ✈ Hedef Ülke · Kişisel Vize &amp; Randevu Yolculuğu</div>
+            <div id="desk-route" class="text-xs font-mono-dip text-slate-400 mt-1">IST ✈ HEDEF · DİPLOMATİK VİZE MASASI</div>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 relative z-10 self-start sm:self-auto">
-          <span id="header-step-pill" class="text-xs font-semibold px-3 py-1 rounded-full bg-white/12 text-white border border-white/20 tabular-nums">
-            Adım 1 / 6
-          </span>
+        <div id="desk-step-badge" class="text-xs font-mono-dip px-3 py-1.5 rounded-lg bg-[#141922] border border-[#2a3345] text-[#efd291] self-start sm:self-auto">
+          BÖLÜM I / VI
         </div>
       </div>
 
-      <!-- Flight-Leg 6-Step Progress Bar -->
-      <nav aria-label="Veasa yolculuk adımları" class="px-4 sm:px-5 py-3.5 grid grid-cols-3 sm:grid-cols-6 gap-2 bg-[var(--card)]">
-        <button type="button" data-goto="1" class="stepper-item text-left cursor-pointer">
-          <div class="stepper-bar h-1.5 rounded-full bg-[var(--border)] transition-all"></div>
-          <div class="stepper-label text-xs mt-1.5 truncate">1. Bilet</div>
-        </button>
-        <button type="button" data-goto="2" class="stepper-item text-left cursor-pointer">
-          <div class="stepper-bar h-1.5 rounded-full bg-[var(--border)] transition-all"></div>
-          <div class="stepper-label text-xs mt-1.5 truncate">2. Pasaport</div>
-        </button>
-        <button type="button" data-goto="3" class="stepper-item text-left cursor-pointer">
-          <div class="stepper-bar h-1.5 rounded-full bg-[var(--border)] transition-all"></div>
-          <div class="stepper-label text-xs mt-1.5 truncate">3. Vize</div>
-        </button>
-        <button type="button" data-goto="4" class="stepper-item text-left cursor-pointer">
-          <div class="stepper-bar h-1.5 rounded-full bg-[var(--border)] transition-all"></div>
-          <div class="stepper-label text-xs mt-1.5 truncate">4. Valiz</div>
-        </button>
-        <button type="button" data-goto="5" class="stepper-item text-left cursor-pointer">
-          <div class="stepper-bar h-1.5 rounded-full bg-[var(--border)] transition-all"></div>
-          <div class="stepper-label text-xs mt-1.5 truncate">5. Radar</div>
-        </button>
-        <button type="button" data-goto="6" class="stepper-item text-left cursor-pointer">
-          <div class="stepper-bar h-1.5 rounded-full bg-[var(--border)] transition-all"></div>
-          <div class="stepper-label text-xs mt-1.5 truncate">6. Mektup</div>
-        </button>
+      <!-- Passport Index Bookmark Rail -->
+      <nav aria-label="Veasa aşamaları" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+        <button type="button" data-goto="1" class="rail-tab text-xs font-mono-dip py-2 px-2.5 rounded-lg border text-left truncate cursor-pointer transition">I. Biniş Kartı</button>
+        <button type="button" data-goto="2" class="rail-tab text-xs font-mono-dip py-2 px-2.5 rounded-lg border text-left truncate cursor-pointer transition">II. Pasaport</button>
+        <button type="button" data-goto="3" class="rail-tab text-xs font-mono-dip py-2 px-2.5 rounded-lg border text-left truncate cursor-pointer transition">III. Vize Etiketi</button>
+        <button type="button" data-goto="4" class="rail-tab text-xs font-mono-dip py-2 px-2.5 rounded-lg border text-left truncate cursor-pointer transition">IV. Evrak Dosyası</button>
+        <button type="button" data-goto="5" class="rail-tab text-xs font-mono-dip py-2 px-2.5 rounded-lg border text-left truncate cursor-pointer transition">V. Kalkış Panosu</button>
+        <button type="button" data-goto="6" class="rail-tab text-xs font-mono-dip py-2 px-2.5 rounded-lg border text-left truncate cursor-pointer transition">VI. Zarf &amp; Mektup</button>
       </nav>
     </header>
 
-    <!-- ACTIVE STEP CANVAS -->
-    <main id="step-host" class="min-w-0"></main>
+    <!-- ACTIVE PHYSICAL OBJECT STAGE -->
+    <main id="stage" class="min-w-0"></main>
 
-    <!-- BOTTOM ACTION BAR -->
-    <footer class="mt-7 flex items-center justify-between gap-3 px-1">
-      <button id="btn-prev" type="button" class="btn-secondary text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl inline-flex items-center gap-2 cursor-pointer">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-        <span>Geri</span>
+    <!-- DESK FOOTER CONTROLS -->
+    <footer class="mt-7 pt-4 border-t border-[#1f2634] flex items-center justify-between gap-3">
+      <button id="btn-prev" type="button" class="btn-desk text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl inline-flex items-center gap-2 cursor-pointer">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+        <span>Önceki Adım</span>
       </button>
-      <button id="btn-next" type="button" class="btn-primary text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl inline-flex items-center gap-2 cursor-pointer">
-        <span id="btn-next-label">Devam Et</span>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      <button id="btn-next" type="button" class="btn-brass text-xs sm:text-sm px-5 py-2.5 rounded-xl inline-flex items-center gap-2 cursor-pointer">
+        <span id="btn-next-label">Pasaportu Aç</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
       </button>
     </footer>
+
   </div>
 
   <input id="file-picker" type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" class="hidden" />
 
   <script>
-    // =========================================================================
-    // CUSTOM VECTOR ICONS (ZERO EMOJIS)
-    // =========================================================================
     const ICONS = {
-      plane: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>`,
       check: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
       upload: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`,
       ext: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
       copy: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
-      shield: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
-      clock: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
-      radar: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6a6 6 0 1 0 6 6"/><circle cx="12" cy="12" r="2"/><path d="m12 12 7-7"/></svg>`,
-      briefcase: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>`,
-      chevronDown: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`,
-      chevronUp: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>`,
-      alert: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
-      x: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`
+      plane: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>`,
+      x: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+      down: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>`,
+      up: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>`
     };
 
-    function flagBadge(iso, colors, size = 'md') {
-      const dims = size === 'lg' ? 'w-11 h-11 text-xs' : 'w-9 h-9 text-xs';
-      const stripes = colors.map(col => `<span style="background:${col};flex:1;"></span>`).join('');
-      return `
-        <div class="${dims} rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--secondary)] flex flex-col shrink-0 shadow-sm">
-          <div class="h-2.5 w-full flex">${stripes}</div>
-          <div class="flex-1 flex items-center justify-center font-bold tracking-wider text-[var(--foreground)]">${iso}</div>
-        </div>
-      `;
+    function flagRibbon(colors) {
+      return `<div class="h-1.5 w-10 rounded-full overflow-hidden flex border border-black/15 shrink-0">${colors.map(c => `<span style="background:${c};flex:1;"></span>`).join('')}</div>`;
     }
 
-    // =========================================================================
-    // OFFICIAL 2025/2026 VISA & DESTINATION DATASET (TÜRKİYE)
-    // =========================================================================
+    function barcodeSvg() {
+      const widths = [2,1,3,1,1,2,4,1,2,1,1,3,2,1,2,3,1,1,2,1,3,2,1,2,1,4,1,2,1,2,3,1];
+      let x = 0;
+      const rects = widths.map((w, i) => {
+        const cur = x; x += w + 1.4;
+        return i % 2 === 0 ? `<rect x="${cur.toFixed(1)}" y="0" width="${w}" height="42" fill="#171a20"/>` : '';
+      }).join('');
+      return `<svg viewBox="0 0 ${Math.ceil(x)} 42" class="w-full h-10" aria-hidden="true">${rects}</svg>`;
+    }
+
+    // Authentic Consular SVG Stamps for Step 2 (Passport Page)
+    function consularStampSvg(type) {
+      if (type === 'schengen') {
+        return `<svg class="animate-stamp w-24 h-16 shrink-0" viewBox="0 0 120 74" fill="none">
+          <rect x="3" y="3" width="114" height="68" rx="6" stroke="#19355c" stroke-width="2.6" stroke-dasharray="110 3"/>
+          <rect x="7" y="7" width="106" height="60" rx="3" stroke="#19355c" stroke-width="1"/>
+          <text x="60" y="25" text-anchor="middle" fill="#19355c" font-family="JetBrains Mono" font-weight="700" style="font-size:11px;">SCHENGEN</text>
+          <text x="60" y="42" text-anchor="middle" fill="#19355c" font-family="JetBrains Mono" font-weight="700" style="font-size:10px;">ENTRY · EU</text>
+          <text x="60" y="58" text-anchor="middle" fill="#19355c" font-family="JetBrains Mono" style="font-size:9px;">VERIFIED</text>
+        </svg>`;
+      }
+      if (type === 'usa') {
+        return `<svg class="animate-stamp w-24 h-16 shrink-0" viewBox="0 0 120 74" fill="none">
+          <ellipse cx="60" cy="37" rx="54" ry="31" stroke="#9c2427" stroke-width="2.5"/>
+          <ellipse cx="60" cy="37" rx="48" ry="25" stroke="#9c2427" stroke-width="1" stroke-dasharray="3 2"/>
+          <text x="60" y="29" text-anchor="middle" fill="#9c2427" font-family="JetBrains Mono" font-weight="700" style="font-size:10px;">ADMITTED</text>
+          <text x="60" y="44" text-anchor="middle" fill="#9c2427" font-family="JetBrains Mono" font-weight="700" style="font-size:11px;">U.S.A. B1/B2</text>
+          <text x="60" y="56" text-anchor="middle" fill="#9c2427" font-family="JetBrains Mono" style="font-size:8px;">DHS · CBP</text>
+        </svg>`;
+      }
+      if (type === 'uk') {
+        return `<svg class="animate-stamp w-20 h-16 shrink-0" viewBox="0 0 90 74" fill="none">
+          <circle cx="45" cy="37" r="32" stroke="#19355c" stroke-width="2.4"/>
+          <circle cx="45" cy="37" r="26" stroke="#19355c" stroke-width="1"/>
+          <text x="45" y="33" text-anchor="middle" fill="#19355c" font-family="JetBrains Mono" font-weight="700" style="font-size:10px;">UKVI</text>
+          <text x="45" y="47" text-anchor="middle" fill="#19355c" font-family="JetBrains Mono" font-weight="700" style="font-size:9px;">BORDER</text>
+        </svg>`;
+      }
+      return `<svg class="animate-stamp w-24 h-16 shrink-0" viewBox="0 0 120 74" fill="none">
+        <polygon points="18,4 102,4 116,18 116,56 102,70 18,70 4,56 4,18" stroke="#195638" stroke-width="2.4"/>
+        <text x="60" y="31" text-anchor="middle" fill="#195638" font-family="JetBrains Mono" font-weight="700" style="font-size:11px;">CANADA</text>
+        <text x="60" y="47" text-anchor="middle" fill="#195638" font-family="JetBrains Mono" font-weight="700" style="font-size:9px;">CBSA · TRV</text>
+      </svg>`;
+    }
+
     const COUNTRIES = [
       {
         id: 'uae', iso: 'AE', iata: 'DXB', colors: ['#00732F', '#FFFFFF', '#000000', '#FF0000'],
         name: 'BAE (Dubai)', region: 'Orta Doğu', refusalRate: 3.5, cityRates: { istanbul: 3.5, ankara: 3.5, izmir: 3.5 },
         fee: '~$95', processing: '2–5 iş günü', center: 'Online e-Vize', apptDifficulty: 'Randevusuz',
-        apptInfo: {
-          portalName: 'BAE Resmi e-Vize Portalı (ICP / GDRFA)', portalUrl: 'https://smartservices.icp.gov.ae/',
-          waitTime: 'Randevusuz (Dijital)', releaseWindow: '7/24 online başvuru açılır; 2–5 iş gününde e-posta ile gelir.',
-          tactics: ['Emirates, Etihad veya Flydubai biletiniz varsa havayolunun kendi vize kanalı en hızlı yoldur.', 'Pasaport taramanızın 4 köşesi görünür ve parlamasız olmalıdır.']
-        },
-        statSource: 'BAE Resmi e-Vize Süreci & Sektör Ortalaması (~%3,5 ret)',
-        urls: [
-          { label: 'UAE ICP Resmi e-Vize Portalı', url: 'https://smartservices.icp.gov.ae/' },
-          { label: 'Dubai GDRFA Resmi Vize Sayfası', url: 'https://www.gdrfad.gov.ae/en' }
-        ],
+        apptInfo: { portalName: 'BAE Resmi e-Vize Portalı', portalUrl: 'https://smartservices.icp.gov.ae/', waitTime: 'Randevusuz', releaseWindow: '7/24 online başvuru açılır; 2–5 iş gününde e-posta ile gelir.' },
+        statSource: 'BAE Resmi e-Vize Süreci (~%3,5 ret)',
+        urls: [{ label: 'UAE ICP Resmi e-Vize Portalı', url: 'https://smartservices.icp.gov.ae/' }, { label: 'Dubai GDRFA Resmi Vize Sayfası', url: 'https://www.gdrfad.gov.ae/en' }],
         tips: ['Bordo pasaportla tamamen online e-Vize alınır; konsolosluğa gitmeye gerek yoktur.', 'Havayolu üzerinden yapılan başvurular genelde 48–72 saatte sonuçlanır.'],
-        pitfalls: [
-          { title: 'Pasaport Süresi < 6 Ay', desc: 'Giriş tarihinden itibaren kesin olarak 6 ay geçerli pasaport gerekir.' },
-          { title: 'Bulanık Tarama', desc: 'Pasaport sayfası ve fotoğraf yüksek çözünürlüklü olmalıdır.' }
-        ],
+        pitfalls: [{ title: 'Pasaport Süresi < 6 Ay', desc: 'Giriş tarihinden itibaren kesin olarak 6 ay geçerli pasaport gerekir.' }, { title: 'Bulanık Tarama', desc: 'Pasaport sayfası ve fotoğraf yüksek çözünürlüklü olmalıdır.' }],
         extraDocs: [{ id: 'uae_scan', title: 'Renkli Pasaport Tarama & Dijital Biyometrik Fotoğraf', critical: true, tip: 'Dört köşesi görünür, parlamasız yüksek çözünürlüklü renkli tarama.', url: 'https://www.gdrfad.gov.ae/en' }]
       },
       {
         id: 'spain', iso: 'ES', iata: 'MAD', colors: ['#AA151B', '#F1BF00', '#AA151B'],
         name: 'İspanya', region: 'Schengen', refusalRate: 8.2, cityRates: { istanbul: 8.2, ankara: 9.4, izmir: 8.2 },
         fee: '€90 + BLS', processing: '15–21 iş günü', center: 'BLS International', apptDifficulty: 'Yoğun',
-        apptInfo: {
-          portalName: 'BLS International Türkiye', portalUrl: 'https://turkey.blsspainvisa.com/',
-          waitTime: '2 – 6 hafta', releaseWindow: 'Kotalar genelde ayın ilk iş günlerinde ve hafta içi sabah 09:00–11:00 arası açılır.',
-          tactics: ['BLS sistemi canlı yüz doğrulaması ister; telefon/bilgisayar kameranız hazır olsun.', 'Standart kota doluysa Prime Time / Premium Lounge kategorisinde yakın tarih açılabilir.']
-        },
+        apptInfo: { portalName: 'BLS International Türkiye', portalUrl: 'https://turkey.blsspainvisa.com/', waitTime: '2–6 hafta', releaseWindow: 'Kotalar genelde ayın ilk iş günlerinde ve hafta içi sabah 09:00–11:00 arası açılır.' },
         statSource: 'Avrupa Komisyonu 2025 Schengen İstatistikleri (İstanbul: %8,2)',
-        urls: [
-          { label: 'İspanya İstanbul Başkonsolosluğu', url: 'https://www.exteriores.gob.es/Consulados/estambul/tr/Paginas/index.aspx' },
-          { label: 'BLS International Türkiye', url: 'https://turkey.blsspainvisa.com/' },
-          { label: 'AB Komisyonu Schengen Portalı', url: 'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas_en' }
-        ],
+        urls: [{ label: 'İspanya İstanbul Başkonsolosluğu', url: 'https://www.exteriores.gob.es/Consulados/estambul/tr/Paginas/index.aspx' }, { label: 'BLS International Türkiye', url: 'https://turkey.blsspainvisa.com/' }, { label: 'AB Komisyonu Schengen Portalı', url: 'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas_en' }],
         tips: ['Türkiye çıkışlı en düşük ret oranlı Schengen ülkelerinden biridir (%8,2).', 'Uçak ve otel rezervasyonlarının tamamı PNR kodlu ve dilekçeyle birebir aynı tarihte olmalıdır.', 'İlk giriş ve en uzun konaklama İspanya olmalı; sonraki AB Cascade hakkınızı koruyun.'],
-        pitfalls: [
-          { title: 'Madde 2 — Tarih Tutarsızlığı', desc: 'Otel, uçak ve başvuru formunda 1 günlük bile boşluk bırakmayın.' },
-          { title: 'Madde 3 — Yetersiz Bakiye', desc: 'Günlük min. ~€113 (toplam en az ~€1.020) erişilebilir bakiye gösterin.' }
-        ],
+        pitfalls: [{ title: 'Madde 2 — Tarih Tutarsızlığı', desc: 'Otel, uçak ve başvuru formunda 1 günlük bile boşluk bırakmayın.' }, { title: 'Madde 3 — Yetersiz Bakiye', desc: 'Günlük min. ~€113 (toplam en az ~€1.020) erişilebilir bakiye gösterin.' }],
         extraDocs: [{ id: 'spain_form', title: 'İspanya Schengen Başvuru Formu (İmzalı)', critical: true, tip: 'BLS sitesinden indirilen güncel PDF form; ıslak imzalı olmalıdır.', url: 'https://turkey.blsspainvisa.com/' }]
       },
       {
         id: 'netherlands', iso: 'NL', iata: 'AMS', colors: ['#AE1C28', '#FFFFFF', '#21468B'],
         name: 'Hollanda', region: 'Schengen', refusalRate: 8.6, cityRates: { istanbul: 8.6, ankara: 9.8, izmir: 8.6 },
         fee: '€90 + VFS', processing: '15–30 gün', center: 'VFS Global', apptDifficulty: 'Yoğun',
-        apptInfo: {
-          portalName: 'VFS Global Hollanda Türkiye', portalUrl: 'https://visa.vfsglobal.com/tur/tr/nld/',
-          waitTime: '3 – 7 hafta', releaseWindow: 'Hafta içi sabah 08:30–10:30 arası yeni kotalar ve iptal slotları düşer.',
-          tactics: ['Sık sayfa yenilemek 2 saatlik IP engeline yol açar; güvenli aralıkla kontrol edin.', 'İstanbul dışında Ankara, İzmir, Bursa, Antalya veya Edirne merkezlerini de kontrol edebilirsiniz.']
-        },
+        apptInfo: { portalName: 'VFS Global Hollanda Türkiye', portalUrl: 'https://visa.vfsglobal.com/tur/tr/nld/', waitTime: '3–7 hafta', releaseWindow: 'Hafta içi sabah 08:30–10:30 arası yeni kotalar ve iptal slotları düşer.' },
         statSource: 'Avrupa Komisyonu 2025 Schengen İstatistikleri (İstanbul %8,6 · Ankara %9,8)',
-        urls: [
-          { label: 'NetherlandsWorldwide — Türkiye Vize Rehberi', url: 'https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-turkey' },
-          { label: 'VFS Global Hollanda Türkiye', url: 'https://visa.vfsglobal.com/tur/tr/nld/' }
-        ],
+        urls: [{ label: 'NetherlandsWorldwide — Türkiye', url: 'https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-turkey' }, { label: 'VFS Global Hollanda Türkiye', url: 'https://visa.vfsglobal.com/tur/tr/nld/' }],
         tips: ['2025 yılında ret oranını %11,5’ten %8,6’ya düşürdü ve düzenli gezginlere uzun süreli çok girişli vize veriyor.', 'Dosyalar Lahey’de dijital incelendiği için evrakların okunaklı ve İngilizce açıklamalı olması avantaj sağlar.'],
-        pitfalls: [
-          { title: 'Madde 10 — Belirsiz Rota', desc: 'Tek şehirde 10+ günlük belirsiz planlar yerine net günlük program sunun.' },
-          { title: 'Madde 11 — Dönüş Bağı', desc: 'İşveren izin yazısında işe dönüş tarihiniz açıkça yazmalıdır.' }
-        ],
+        pitfalls: [{ title: 'Madde 10 — Belirsiz Rota', desc: 'Tek şehirde 10+ günlük belirsiz planlar yerine net günlük program sunun.' }, { title: 'Madde 11 — Dönüş Bağı', desc: 'İşveren izin yazısında işe dönüş tarihiniz açıkça yazmalıdır.' }],
         extraDocs: [{ id: 'nl_form', title: 'Hollanda Online Schengen Formu Çıktısı', critical: true, tip: 'NetherlandsWorldwide portalından çevrimiçi doldurulup barkodlu çıktı alınır.', url: 'https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-turkey' }]
       },
       {
         id: 'uk', iso: 'UK', iata: 'LHR', colors: ['#012169', '#FFFFFF', '#C8102E'],
         name: 'İngiltere', region: 'Birleşik Krallık', refusalRate: 8.9, cityRates: { istanbul: 8.9, ankara: 8.9, izmir: 8.9 },
         fee: '£115 (6 Ay)', processing: '15 iş günü', center: 'VFS Global (UKVI)', apptDifficulty: 'Kolay',
-        apptInfo: {
-          portalName: 'GOV.UK + VFS Global UKVI', portalUrl: 'https://www.gov.uk/standard-visitor/apply-standard-visitor-visa',
-          waitTime: '3 – 10 gün', releaseWindow: 'GOV.UK ödemesi tamamlandığı anda VFS takvimi açılır; 1 hafta içinde rahatça tarih bulunur.',
-          tactics: ['Belgeleri randevu öncesi VFS sistemine ücretsiz Self-Upload ile yükleyebilirsiniz.', 'Acil durumlarda Priority Visa (5 iş günü) seçeneği mevcuttur.']
-        },
+        apptInfo: { portalName: 'GOV.UK + VFS Global UKVI', portalUrl: 'https://www.gov.uk/standard-visitor/apply-standard-visitor-visa', waitTime: '3–10 gün', releaseWindow: 'GOV.UK ödemesi tamamlandığı anda VFS takvimi açılır.' },
         statSource: 'UK Home Office İstatistikleri (2025: %10,3 → 2026 H1: %8,9)',
-        urls: [
-          { label: 'GOV.UK — Standard Visitor Visa', url: 'https://www.gov.uk/standard-visitor' },
-          { label: 'GOV.UK — Destekleyici Belgeler Rehberi', url: 'https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents' },
-          { label: 'GOV.UK — Güncel Harçlar', url: 'https://www.gov.uk/visa-fees' }
-        ],
+        urls: [{ label: 'GOV.UK — Standard Visitor Visa', url: 'https://www.gov.uk/standard-visitor' }, { label: 'GOV.UK — Destekleyici Belgeler', url: 'https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents' }, { label: 'GOV.UK — Güncel Harçlar', url: 'https://www.gov.uk/visa-fees' }],
         tips: ['GOV.UK formunda beyan ettiğiniz aylık gelir/harcama, son 6 aylık banka dökümünüzle kuruşu kuruşuna örtüşmelidir.', 'Uçak bileti satın almanız zorunlu değildir (GOV.UK vize çıkmadan bilet almayın der).'],
-        pitfalls: [
-          { title: 'V 4.2 — Açıklamasız Para Girişi', desc: 'Hesaba sonradan yatan kaynağı belirsiz toplu para 1 numaralı ret nedenidir.' },
-          { title: 'Gelir / Bütçe Orantısızlığı', desc: 'Seyahat maliyeti aylık birikiminizle tutarlı olmalıdır.' }
-        ],
+        pitfalls: [{ title: 'V 4.2 — Açıklamasız Para Girişi', desc: 'Hesaba sonradan yatan kaynağı belirsiz toplu para 1 numaralı ret nedenidir.' }, { title: 'Gelir / Bütçe Orantısızlığı', desc: 'Seyahat maliyeti aylık birikiminizle tutarlı olmalıdır.' }],
         extraDocs: [
           { id: 'uk_form', title: 'GOV.UK Online Form & Document Checklist', critical: true, tip: 'Ödeme sonrası GOV.UK hesabından indirilen PDF başvuru özeti.', url: 'https://www.gov.uk/standard-visitor/apply-standard-visitor-visa' },
           { id: 'uk_bank', title: 'Son 6 Aylık Banka Hesap Dökümü (İngilizce)', critical: true, tip: 'İngiltere 3 ay yerine 6 aylık döküm önerir; maaş yatışları net görünmelidir.', url: 'https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents' }
@@ -475,129 +510,66 @@
         id: 'switzerland', iso: 'CH', iata: 'ZRH', colors: ['#D52B1E', '#FFFFFF', '#D52B1E'],
         name: 'İsviçre', region: 'Schengen', refusalRate: 9.8, cityRates: { istanbul: 9.8, ankara: 9.8, izmir: 9.8 },
         fee: '€90 + TLS', processing: '10–15 iş günü', center: 'TLScontact', apptDifficulty: 'Orta',
-        apptInfo: {
-          portalName: 'TLScontact İsviçre Türkiye', portalUrl: 'https://ch.tlscontact.com/tr/',
-          waitTime: '2 – 4 hafta', releaseWindow: 'Önce swiss-visa.ch formu doldurulur, ardından TLScontact hesabından haftalık slot seçilir.',
-          tactics: ['TLScontact hesabını önceden açıp swiss-visa.ch referans numaranızı bağlayın.']
-        },
+        apptInfo: { portalName: 'TLScontact İsviçre Türkiye', portalUrl: 'https://ch.tlscontact.com/tr/', waitTime: '2–4 hafta', releaseWindow: 'Önce swiss-visa.ch formu doldurulur, ardından TLScontact hesabından haftalık slot seçilir.' },
         statSource: 'Avrupa Komisyonu 2025 Schengen İstatistikleri (İstanbul: %9,8)',
-        urls: [
-          { label: 'İsviçre Federal Dışişleri (FDFA) — Türkiye', url: 'https://www.eda.admin.ch/countries/turkey/tr/home/vize/entry-ch.html' },
-          { label: 'TLScontact İsviçre Türkiye', url: 'https://ch.tlscontact.com/tr/' }
-        ],
+        urls: [{ label: 'İsviçre Federal Dışişleri — Türkiye', url: 'https://www.eda.admin.ch/countries/turkey/tr/home/vize/entry-ch.html' }, { label: 'TLScontact İsviçre Türkiye', url: 'https://ch.tlscontact.com/tr/' }],
         tips: ['Günlük en az CHF 100 karşılığı erişilebilir bakiye + konaklama bütçesi gösterin.', 'Belgeleri kronolojik ve düzenli sunmak hızlı onay almanıza yardımcı olur.'],
-        pitfalls: [
-          { title: 'Yetersiz Bütçe', desc: 'İsviçre yaşam maliyetleri yüksektir; düşük bakiye redde yol açar.' },
-          { title: 'Sigorta Kapsam Eksikliği', desc: 'Min. €30.000 teminatlı tüm Schengen kapsamlı poliçe şarttır.' }
-        ],
+        pitfalls: [{ title: 'Yetersiz Bütçe', desc: 'İsviçre yaşam maliyetleri yüksektir; düşük bakiye redde yol açar.' }, { title: 'Sigorta Kapsam Eksikliği', desc: 'Min. €30.000 teminatlı tüm Schengen kapsamlı poliçe şarttır.' }],
         extraDocs: [{ id: 'ch_form', title: 'İsviçre Online Vize Formu (swiss-visa.ch)', critical: true, tip: 'QR kodlu online form çıktısı ve ıslak imza.', url: 'https://www.eda.admin.ch/countries/turkey/tr/home/vize/entry-ch.html' }]
       },
       {
         id: 'greece', iso: 'GR', iata: 'ATH', colors: ['#0D5EAF', '#FFFFFF', '#0D5EAF'],
         name: 'Yunanistan', region: 'Schengen', refusalRate: 11.2, cityRates: { istanbul: 11.2, ankara: 11.8, izmir: 10.5 },
-        fee: '€90 + Kosmos/VFS', processing: '7–15 iş günü', center: 'Kosmos / VFS', apptDifficulty: 'Orta',
-        apptInfo: {
-          portalName: 'Kosmos Vize (İst/İzm) · VFS (Ankara)', portalUrl: 'https://www.kosmosvize.com.tr/',
-          waitTime: '1 – 4 hafta', releaseWindow: 'Kosmos takvimleri dönemsel açılır; yaz sezonu öncesi en az 45 gün önce planlayın.',
-          tactics: ['İstanbul/İzmir Kosmos, Ankara/çevre iller VFS üzerinden başvurur.', 'Kısa Ege Adaları gezisi için feribot acentesinden 7 günlük kapıda vize alınabilir.']
-        },
+        fee: '€90 + Kosmos', processing: '7–15 iş günü', center: 'Kosmos / VFS', apptDifficulty: 'Orta',
+        apptInfo: { portalName: 'Kosmos Vize (İst/İzm) · VFS (Ankara)', portalUrl: 'https://www.kosmosvize.com.tr/', waitTime: '1–4 hafta', releaseWindow: 'Kosmos takvimleri dönemsel açılır; yaz sezonu öncesi en az 45 gün önce planlayın.' },
         statSource: 'Avrupa Komisyonu 2025 Schengen İstatistikleri (İstanbul: %11,2)',
-        urls: [
-          { label: 'Yunanistan Dışişleri Bakanlığı', url: 'https://www.mfa.gr/en/visas/' },
-          { label: 'Kosmos Vize (İstanbul / İzmir)', url: 'https://www.kosmosvize.com.tr/' }
-        ],
+        urls: [{ label: 'Yunanistan Dışişleri Bakanlığı', url: 'https://www.mfa.gr/en/visas/' }, { label: 'Kosmos Vize (İstanbul / İzmir)', url: 'https://www.kosmosvize.com.tr/' }],
         tips: ['Uzun süreli çok girişli vize (Cascade) için standart C tipi Schengen başvurusu yapın.', 'Başvuru sonuçlanana kadar otel rezervasyonunuzu kesinlikle iptal etmeyin.'],
-        pitfalls: [
-          { title: 'Otel İptali', desc: 'Konsolosluk değerlendirme aşamasında otel rezervasyonunu teyit edebilir.' },
-          { title: 'İmzasız Banka Dökümü', desc: 'Islak imza, kaşe ve banka imza sirküleri birlikte sunulmalıdır.' }
-        ],
+        pitfalls: [{ title: 'Otel İptali', desc: 'Konsolosluk değerlendirme aşamasında otel rezervasyonunu teyit edebilir.' }, { title: 'İmzasız Banka Dökümü', desc: 'Islak imza, kaşe ve banka imza sirküleri birlikte sunulmalıdır.' }],
         extraDocs: [{ id: 'gr_form', title: 'Yunanistan Schengen Başvuru Formu', critical: true, tip: 'Kosmos veya VFS portalından güncel form doldurulup imzalanır.', url: 'https://www.kosmosvize.com.tr/' }]
       },
       {
         id: 'germany', iso: 'DE', iata: 'BER', colors: ['#000000', '#DD0000', '#FFCE00'],
         name: 'Almanya', region: 'Schengen', refusalRate: 15.5, cityRates: { istanbul: 15.5, ankara: 16.4, izmir: 15.7 },
         fee: '€90 + iDATA', processing: '15–25 iş günü', center: 'iDATA', apptDifficulty: 'Yoğun',
-        apptInfo: {
-          portalName: 'iDATA Almanya Ön Kayıt & Sıra Sistemi', portalUrl: 'https://www.idata.com.tr/de/tr',
-          waitTime: '3 – 8 hafta (sıra atama)', releaseWindow: 'iDATA Almanya’da ön kayıt ile sıra ataması yapılır; atama e-posta ile bildirilir.',
-          tactics: ['Seyahatten en az 2–3 ay önce iDATA ön kaydınızı oluşturun.', 'Atama e-postası geldiğinde 48 saat içinde onaylamazsanız sıra yanar.']
-        },
+        apptInfo: { portalName: 'iDATA Almanya Ön Kayıt & Sıra Sistemi', portalUrl: 'https://www.idata.com.tr/de/tr', waitTime: '3–8 hafta', releaseWindow: 'iDATA Almanya’da ön kayıt ile sıra ataması yapılır; atama e-posta ile bildirilir.' },
         statSource: 'Avrupa Komisyonu 2025 Schengen İstatistikleri (İstanbul %15,5 · İzmir %15,7)',
-        urls: [
-          { label: 'Almanya Türkiye Temsilcilikleri', url: 'https://tuerkei.diplo.de/tr-tr/service/05-VisaEinreise' },
-          { label: 'iDATA Almanya Yetkili Merkezi', url: 'https://www.idata.com.tr/de/tr' },
-          { label: 'VIDEX Resmi Online Formu', url: 'https://videx.diplo.de/' }
-        ],
+        urls: [{ label: 'Almanya Türkiye Temsilcilikleri', url: 'https://tuerkei.diplo.de/tr-tr/service/05-VisaEinreise' }, { label: 'iDATA Almanya Yetkili Merkezi', url: 'https://www.idata.com.tr/de/tr' }, { label: 'VIDEX Resmi Online Formu', url: 'https://videx.diplo.de/' }],
         tips: ['15 Temmuz 2025 AB C(2025) 4694 Kademeli (Cascade) Vize kuralını aktif uyguluyor.', 'VIDEX barkodlu form ve son 15 günde alınmış barkodlu e-Devlet belgeleri eksiksiz olmalı.'],
-        pitfalls: [
-          { title: 'Madde 10 & 11 — Dönüş Bağları', desc: 'Yeni işe girenler (<6 ay) ek varlık veya güçlü sözleşmeyle bağlarını desteklemelidir.' },
-          { title: 'Eski Tarihli Evrak', desc: 'Barkodlu SGK ve banka ekstresi başvurudan en fazla 7–15 gün önce alınmalıdır.' }
-        ],
+        pitfalls: [{ title: 'Madde 10 & 11 — Dönüş Bağları', desc: 'Yeni işe girenler (<6 ay) ek varlık veya güçlü sözleşmeyle bağlarını desteklemelidir.' }, { title: 'Eski Tarihli Evrak', desc: 'Barkodlu SGK ve banka ekstresi başvurudan en fazla 7–15 gün önce alınmalıdır.' }],
         extraDocs: [{ id: 'de_videx', title: 'VIDEX Barkodlu Schengen Başvuru Formu', critical: true, tip: 'videx.diplo.de üzerinden doldurulup tüm barkod sayfalarıyla yazdırılır.', url: 'https://videx.diplo.de/' }]
       },
       {
         id: 'france', iso: 'FR', iata: 'CDG', colors: ['#0055A4', '#FFFFFF', '#EF4135'],
         name: 'Fransa', region: 'Schengen', refusalRate: 16.1, cityRates: { istanbul: 16.1, ankara: 16.8, izmir: 16.1 },
         fee: '€90 + VFS', processing: '15–20 iş günü', center: 'VFS Global', apptDifficulty: 'Yoğun',
-        apptInfo: {
-          portalName: 'VFS Global Fransa (France-Visas)', portalUrl: 'https://visa.vfsglobal.com/tur/tr/fra/',
-          waitTime: '3 – 6 hafta', releaseWindow: 'Önce France-Visas referans numarası alınır; VFS kotaları hafta içi sabah açılır.',
-          tactics: ['France-Visas formunu (FRA... kodu) randevu aramadan önce oluşturun.', 'Son 5 yılda Schengen vizeniz varsa Renewal / Yenileme kategorisini kontrol edin.']
-        },
+        apptInfo: { portalName: 'VFS Global Fransa (France-Visas)', portalUrl: 'https://visa.vfsglobal.com/tur/tr/fra/', waitTime: '3–6 hafta', releaseWindow: 'Önce France-Visas referans numarası alınır; VFS kotaları hafta içi sabah açılır.' },
         statSource: 'Avrupa Komisyonu 2025 Schengen İstatistikleri (İstanbul: %16,1)',
-        urls: [
-          { label: 'France-Visas Resmi Portalı', url: 'https://france-visas.gouv.fr/en/web/france-visas/' },
-          { label: 'VFS Global Fransa Türkiye', url: 'https://visa.vfsglobal.com/tur/tr/fra/' }
-        ],
+        urls: [{ label: 'France-Visas Resmi Portalı', url: 'https://france-visas.gouv.fr/en/web/france-visas/' }, { label: 'VFS Global Fransa Türkiye', url: 'https://visa.vfsglobal.com/tur/tr/fra/' }],
         tips: ['France-Visas kayıt makbuzu (Récépissé) ve imzalı form VFS randevusuna götürülmelidir.', 'Gün-gün detaylı gezi planı ve net bir İngilizce niyet mektubu büyük fark yaratır.'],
-        pitfalls: [
-          { title: 'Sıkılaşan İnceleme (%13,6 → %16,1)', desc: 'Tutarsız otel rezervasyonları ret sebebidir.' },
-          { title: 'Randevu Yoğunluğu', desc: 'Seyahatten en az 6–8 hafta önce randevu planlayın.' }
-        ],
+        pitfalls: [{ title: 'Sıkılaşan İnceleme (%13,6 → %16,1)', desc: 'Tutarsız otel rezervasyonları ret sebebidir.' }, { title: 'Randevu Yoğunluğu', desc: 'Seyahatten en az 6–8 hafta önce randevu planlayın.' }],
         extraDocs: [{ id: 'fr_fv', title: 'France-Visas Formu & Récépissé Çıktısı', critical: true, tip: 'france-visas.gouv.fr üzerinden doldurulup imzalanmış form.', url: 'https://france-visas.gouv.fr/en/web/france-visas/' }]
       },
       {
         id: 'italy', iso: 'IT', iata: 'FCO', colors: ['#009246', '#FFFFFF', '#CE2B37'],
         name: 'İtalya', region: 'Schengen', refusalRate: 16.2, cityRates: { istanbul: 17.1, ankara: 16.2, izmir: 8.8 },
         fee: '€90 + iDATA', processing: '15–30 iş günü', center: 'iDATA', apptDifficulty: 'Yoğun',
-        apptInfo: {
-          portalName: 'iDATA İtalya Randevu Portalı', portalUrl: 'https://www.idata.com.tr/ita/tr',
-          waitTime: '3 – 7 hafta', releaseWindow: 'İkamet bölgesine göre (İstanbul, Ankara, İzmir, Antalya, Bursa) toplu kota açılır.',
-          tactics: ['İkametgahınızın bağlı olduğu yetki bölgesini doğru seçin.', 'Son 2 yılda sorunsuz Schengen geçmişiniz varsa AB Cascade avantajınız vardır.']
-        },
+        apptInfo: { portalName: 'iDATA İtalya Randevu Portalı', portalUrl: 'https://www.idata.com.tr/ita/tr', waitTime: '3–7 hafta', releaseWindow: 'İkamet bölgesine göre (İstanbul, Ankara, İzmir, Antalya, Bursa) toplu kota açılır.' },
         statSource: 'Avrupa Komisyonu 2025 Schengen İstatistikleri (İzmir %8,8 · Ankara %16,2 · İstanbul %17,1)',
-        urls: [
-          { label: 'VistoperItalia Resmi Portalı', url: 'https://vistoperitalia.esteri.it/home/en' },
-          { label: 'iDATA İtalya Yetkili Merkezi', url: 'https://www.idata.com.tr/ita/tr' }
-        ],
+        urls: [{ label: 'VistoperItalia Resmi Portalı', url: 'https://vistoperitalia.esteri.it/home/en' }, { label: 'iDATA İtalya Yetkili Merkezi', url: 'https://www.idata.com.tr/ita/tr' }],
         tips: ['İtalya AB C(2025) 4694 Cascade kuralını resmen duyurdu.', 'İkamet bölgenize göre İzmir (%8,8) ve İstanbul (%17,1) arasında belirgin ret oranı farkı vardır.'],
-        pitfalls: [
-          { title: 'İstanbul Sıkı Denetimi', desc: '2025’te İstanbul ret oranı %17,1’e çıktı; banka ve iş evrakları eksiksiz olmalı.' },
-          { title: 'Yetki Bölgesi Hatası', desc: 'İkametgahınızın bağlı olduğu konsolosluk bölgesinden başvurun.' }
-        ],
+        pitfalls: [{ title: 'İstanbul Sıkı Denetimi', desc: '2025’te İstanbul ret oranı %17,1’e çıktı; banka ve iş evrakları eksiksiz olmalı.' }, { title: 'Yetki Bölgesi Hatası', desc: 'İkametgahınızın bağlı olduğu konsolosluk bölgesinden başvurun.' }],
         extraDocs: [{ id: 'it_form', title: 'İtalya Schengen Başvuru Formu (iDATA)', critical: true, tip: 'iDATA İtalya sayfasından güncel form doldurulup imzalanır.', url: 'https://www.idata.com.tr/ita/tr' }]
       },
       {
         id: 'usa', iso: 'US', iata: 'JFK', colors: ['#3C3B6E', '#FFFFFF', '#B22234'],
         name: 'ABD', region: 'Kuzey Amerika', refusalRate: 22.25, cityRates: { istanbul: 22.25, ankara: 22.25, izmir: 22.25 },
         fee: '$185 (MRV)', processing: 'Mülakatta karar', center: 'ABD Konsolosluğu', apptDifficulty: 'Çok Yoğun',
-        apptInfo: {
-          portalName: 'ABD Resmi Vize Randevu Portalı', portalUrl: 'https://ais.usvisa-info.com/tr-tr/niv',
-          waitTime: 'Değişken (İptallerle öne çekilebilir)', releaseWindow: 'İlk boş tarih alındıktan sonra hafta içi sabah 07:00–09:00 ve gece 00:00–02:00 iptal slotları kontrol edilir.',
-          tactics: ['Önce DS-160 + $185 MRV ile mevcut ilk tarihi alın, sonra iptallerle öne çekin.', 'Ankara genelde İstanbul’dan daha erken mülakat tarihi verir.']
-        },
+        apptInfo: { portalName: 'ABD Resmi Vize Randevu Portalı', portalUrl: 'https://ais.usvisa-info.com/tr-tr/niv', waitTime: 'Değişken', releaseWindow: 'İlk boş tarih alındıktan sonra hafta içi sabah 07:00–09:00 ve gece 00:00–02:00 iptal slotları kontrol edilir.' },
         statSource: 'U.S. Department of State FY25 Adjusted Refusal Rate (Türkiye: %22,25)',
-        urls: [
-          { label: 'Travel.State.Gov — B1/B2 Ziyaretçi Vizesi', url: 'https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html' },
-          { label: 'DS-160 Resmi Online Formu', url: 'https://ceac.state.gov/genniv/' },
-          { label: 'Global Visa Wait Times', url: 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/global-visa-wait-times.html' },
-          { label: 'ABD Dışişleri FY25 Resmi Raporu (PDF)', url: 'https://travel.state.gov/content/dam/visas/Statistics/Non-Immigrant-Statistics/RefusalRates/FY25.pdf' }
-        ],
+        urls: [{ label: 'Travel.State.Gov — B1/B2 Ziyaretçi Vizesi', url: 'https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html' }, { label: 'DS-160 Resmi Online Formu', url: 'https://ceac.state.gov/genniv/' }, { label: 'Global Visa Wait Times', url: 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/global-visa-wait-times.html' }],
         tips: ['Karar evrak yığınından çok DS-160 tutarlılığı ve 2–3 dakikalık yüz yüze mülakatla verilir.', 'Onaylandığında Türk vatandaşlarına standart 10 Yıl Çok Girişli B1/B2 vizesi verilir.'],
-        pitfalls: [
-          { title: 'INA 214(b) — Geri Dönüş Şüphesi', desc: 'Türkiye’deki iş, gelir ve aile bağlarınızı sözlü olarak net anlatmalısınız.' },
-          { title: 'DS-160 Tutarsızlığı', desc: 'Formdaki maaş/görev bilgileri mülakatta söylediklerinizle birebir örtüşmelidir.' }
-        ],
+        pitfalls: [{ title: 'INA 214(b) — Geri Dönüş Şüphesi', desc: 'Türkiye’deki iş, gelir ve aile bağlarınızı sözlü olarak net anlatmalısınız.' }, { title: 'DS-160 Tutarsızlığı', desc: 'Formdaki maaş/görev bilgileri mülakatta söylediklerinizle birebir örtüşmelidir.' }],
         extraDocs: [
           { id: 'us_ds160', title: 'DS-160 Barkodlu Onay Sayfası', critical: true, tip: 'ceac.state.gov üzerinden doldurulmuş barkodlu onay çıktısı.', url: 'https://ceac.state.gov/genniv/' },
           { id: 'us_appt', title: 'Mülakat Randevu Onayı & $185 Ödeme Makbuzu', critical: true, tip: 'Randevu portalından alınan barkodlu randevu sayfası.', url: 'https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html' }
@@ -606,22 +578,12 @@
       {
         id: 'canada', iso: 'CA', iata: 'YYZ', colors: ['#FF0000', '#FFFFFF', '#FF0000'],
         name: 'Kanada', region: 'Kuzey Amerika', refusalRate: 51.0, cityRates: { istanbul: 51.0, ankara: 51.0, izmir: 51.0 },
-        fee: 'CAD $185', processing: '30–60+ gün', center: 'IRCC + VFS Biyometri', apptDifficulty: 'Kolay',
-        apptInfo: {
-          portalName: 'IRCC Online Başvuru + VFS Biyometri', portalUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html',
-          waitTime: 'Biyometri için 3 – 10 gün', releaseWindow: 'Başvuru 7/24 online yapılır; 24–48 saatte BIL mektubu gelir ve VFS’ten kolayca parmak izi randevusu alınır.',
-          tactics: ['Mülakat yoktur; tüm belgeler IRCC portalına PDF olarak yüklenir.', 'BIL mektubundan sonra 30 gün içinde VFS İstanbul/Ankara’da biyometri verin.']
-        },
+        fee: 'CAD $185', processing: '30–60+ gün', center: 'IRCC + VFS', apptDifficulty: 'Kolay',
+        apptInfo: { portalName: 'IRCC Online Başvuru + VFS Biyometri', portalUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html', waitTime: '3–10 gün', releaseWindow: 'Başvuru 7/24 online yapılır; 24–48 saatte BIL mektubu gelir.' },
         statSource: 'IRCC Resmi Komite Raporu (2025 Global TRV Ret Oranı: %51)',
-        urls: [
-          { label: 'Canada.ca (IRCC) — Visitor Visa', url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html' },
-          { label: 'IRCC İşlem Süreleri', url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html' }
-        ],
+        urls: [{ label: 'Canada.ca (IRCC) — Visitor Visa', url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html' }, { label: 'IRCC İşlem Süreleri', url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html' }],
         tips: ['En yüksek ret oranına (%51) sahip ülkedir; güçlü bir İngilizce Açıklama Mektubu (LOE) şarttır.', 'Aktif ABD vizeniz varsa CAN+ hızlandırılmış değerlendirme avantajı şansınızı ciddi artırır.'],
-        pitfalls: [
-          { title: 'IRPR 179(b) — Zayıf Seyahat Geçmişi', desc: 'Temiz pasaportla yapılan başvurularda ret riski çok yüksektir.' },
-          { title: 'Eksik Açıklama Mektubu', desc: 'Tüm finansal kaynaklarınızı ve Türkiye bağlarınızı LOE mektubunda belgeleyin.' }
-        ],
+        pitfalls: [{ title: 'IRPR 179(b) — Zayıf Seyahat Geçmişi', desc: 'Temiz pasaportla yapılan başvurularda ret riski çok yüksektir.' }, { title: 'Eksik Açıklama Mektubu', desc: 'Tüm finansal kaynaklarınızı ve Türkiye bağlarınızı LOE mektubunda belgeleyin.' }],
         extraDocs: [
           { id: 'ca_imm', title: 'IRCC Portal Formları (IMM 5257 & IMM 5645)', critical: true, tip: 'Önceki vize retleri varsa kesinlikle gizlemeden beyan edin.', url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html' },
           { id: 'ca_loe', title: 'İngilizce Açıklama Mektubu (Letter of Explanation)', critical: true, tip: 'Seyahat planı, bütçe ve Türkiye bağlarınızı kanıtlarıyla anlatan 1–2 sayfalık mektup.', url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html' }
@@ -629,32 +591,12 @@
       }
     ];
 
-    // =========================================================================
-    // STATE
-    // =========================================================================
-    const KEY = 'veasa_state_v1';
+    const KEY = 'veasa_diplomatic_v2';
     const defState = {
-      step: 1,
-      country: 'germany',
-      chartMode: 'countries',
-      docFilter: 'all',
-      expandedDoc: null,
-      profile: {
-        employment: 'employee',
-        purpose: 'tourist',
-        visas: [],
-        schengenLevel: '1',
-        finance: 'medium',
-        passport: 'long',
-        city: 'istanbul'
-      },
-      quickCopy: {
-        firstName: '', lastName: '', passportNo: '', birthDate: '',
-        passportExpiry: '', tcNo: '', email: '', phone: '', departDate: '', returnDate: ''
-      },
-      apptInterval: 30,
-      apptLogs: {},
-      docs: {}
+      step: 1, country: 'germany', chartMode: 'countries', docFilter: 'all', expandedDoc: null,
+      profile: { employment: 'employee', purpose: 'tourist', visas: [], schengenLevel: '1', finance: 'medium', passport: 'long', city: 'istanbul' },
+      quickCopy: { firstName: '', lastName: '', passportNo: '', birthDate: '', passportExpiry: '', tcNo: '', email: '', phone: '', departDate: '', returnDate: '' },
+      apptInterval: 30, docs: {}
     };
 
     let state = (() => {
@@ -664,9 +606,7 @@
         return {
           ...structuredClone(defState), ...s,
           profile: { ...defState.profile, ...(s.profile || {}), visas: Array.isArray(s.profile && s.profile.visas) ? s.profile.visas : [] },
-          quickCopy: { ...defState.quickCopy, ...(s.quickCopy || {}) },
-          apptLogs: s.apptLogs || {},
-          docs: s.docs || {}
+          quickCopy: { ...defState.quickCopy, ...(s.quickCopy || {}) }, docs: s.docs || {}
         };
       } catch { return structuredClone(defState); }
     })();
@@ -680,55 +620,20 @@
 
     const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     const fmtSize = b => !b ? '' : b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(0) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
-
+    const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
     let uploadDocId = null;
-    function getCountry() { return COUNTRIES.find(c => c.id === state.country) || COUNTRIES[0]; }
+    const getCountry = () => COUNTRIES.find(c => c.id === state.country) || COUNTRIES[0];
 
-    // =========================================================================
-    // DOCUMENTS & SCORING
-    // =========================================================================
     function getDocs(country, profile) {
       const docs = [];
-      const isSchengen = country.region === 'Schengen';
-      const isUAE = country.id === 'uae';
-      const isUSA = country.id === 'usa';
-      const src = country.urls[0].url;
-
-      docs.push({
-        id: 'passport', title: 'Pasaport (Min. 6 ay geçerli) + Önceki Vize Fotokopileri', critical: true,
-        tip: profile.visas.length
-          ? 'Mevcut/önceki vizelerinizin tüm sayfa ve giriş-çıkış damgası fotokopilerini mutlaka ekleyin.'
-          : (isSchengen ? 'Dönüşten en az 3 ay (uzun vize için 1–3+ yıl önerilir) geçerli ve 2 boş sayfalı olmalı.' : 'Girişten itibaren en az 6 ay geçerli olmalıdır.'),
-        url: src
-      });
-      docs.push({
-        id: 'photo', title: isUSA ? 'Biyometrik Fotoğraf (5x5 cm)' : '2 Adet Biyometrik Fotoğraf (35x45 mm)', critical: false,
-        tip: 'Son 6 ayda çekilmiş, beyaz fonlu ve önceki vizelerde kullanılmamış olmalıdır.', url: src
-      });
-
+      const isSchengen = country.region === 'Schengen', isUAE = country.id === 'uae', isUSA = country.id === 'usa', src = country.urls[0].url;
+      docs.push({ id: 'passport', title: 'Pasaport (Min. 6 ay geçerli) + Önceki Vize Fotokopileri', critical: true, tip: profile.visas.length ? 'Mevcut/önceki vizelerinizin tüm sayfa ve giriş-çıkış damgası fotokopilerini mutlaka ekleyin.' : 'Dönüşten en az 3–6 ay geçerli ve 2 boş sayfalı olmalıdır.', url: src });
+      docs.push({ id: 'photo', title: isUSA ? 'Biyometrik Fotoğraf (5x5 cm)' : '2 Adet Biyometrik Fotoğraf (35x45 mm)', critical: false, tip: 'Son 6 ayda çekilmiş, beyaz fonlu ve önceki vizelerde kullanılmamış olmalıdır.', url: src });
       country.extraDocs.forEach(d => docs.push(d));
-
       if (!isUAE) {
-        if (!isUSA) {
-          docs.push({
-            id: 'booking', title: country.id === 'uk' ? 'Seyahat Planı & Konaklama Bilgisi' : 'Uçuş & Otel Rezervasyonları (PNR Kodlu)', critical: true,
-            tip: country.id === 'uk' ? 'GOV.UK vize çıkmadan bilet satın almayın der; iptalli otel rezervasyonu yeterlidir.' : 'Tüm günleri kapsayan, form tarihleriyle birebir örtüşen rezervasyonlar.',
-            url: src
-          });
-        }
-        if (isSchengen) {
-          docs.push({
-            id: 'insurance', title: 'Seyahat Sağlık Sigortası (Min. €30.000)', critical: true,
-            tip: 'Tüm Schengen bölgesini kapsayan, gidişten 1 gün önce başlayıp dönüşten 1 gün sonra biten poliçe.',
-            url: 'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en'
-          });
-        }
-        if (country.id !== 'uk') {
-          docs.push({
-            id: 'bank', title: 'Son 3 Aylık Banka Dökümü (Kaşeli, İmzalı + İmza Sirküleri)', critical: true,
-            tip: 'Başvurudan en fazla 7 gün önce alınmalıdır. Son hafta açıklamasız toplu para yatırmayın.', url: src
-          });
-        }
+        if (!isUSA) docs.push({ id: 'booking', title: country.id === 'uk' ? 'Seyahat Planı & Konaklama Bilgisi' : 'Uçuş & Otel Rezervasyonları (PNR Kodlu)', critical: true, tip: country.id === 'uk' ? 'GOV.UK vize çıkmadan bilet almayın der; iptalli otel yeterlidir.' : 'Tüm günleri kapsayan, form tarihleriyle birebir örtüşen rezervasyonlar.', url: src });
+        if (isSchengen) docs.push({ id: 'insurance', title: 'Seyahat Sağlık Sigortası (Min. €30.000)', critical: true, tip: 'Tüm Schengen bölgesini kapsayan, gidişten 1 gün önce başlayıp dönüşten 1 gün sonra biten poliçe.', url: 'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en' });
+        if (country.id !== 'uk') docs.push({ id: 'bank', title: 'Son 3 Aylık Banka Dökümü (Kaşeli, İmzalı + İmza Sirküleri)', critical: true, tip: 'Başvurudan en fazla 7 gün önce alınmalıdır. Son hafta açıklamasız toplu para yatırmayın.', url: src });
         if (profile.employment === 'employee') {
           docs.push({ id: 'emp_letter', title: 'İngilizce İşveren İzin & Çalışma Yazısı', critical: true, tip: 'Antetli kağıtta görev, maaş, izin tarihleri ve işe dönüş taahhüdü yer almalıdır.', url: src });
           docs.push({ id: 'sgk', title: 'Barkodlu SGK Hizmet Dökümü + Son 3 Ay Maaş Bordrosu', critical: true, tip: 'Bordro tutarları banka hesabınıza yatan maaşla eşleşmelidir.', url: src });
@@ -759,21 +664,11 @@
       const docPct = total ? Math.round((done / total) * 100) : 0;
 
       const visas = profile.visas || [];
-      const hasSchengen = visas.includes('schengen');
-      const hasUSA = visas.includes('usa');
-      const hasUK = visas.includes('uk');
-      const hasCanada = visas.includes('canada');
-
-      let visaDelta = 0;
-      const visaLabels = [];
-      if (visas.length === 0) {
-        visaDelta = country.id === 'canada' ? -10 : -4;
-        visaLabels.push('İlk başvuru');
-      } else {
-        if (hasSchengen) {
-          visaDelta += ({ '1': 4, '6m': 6, '1y': 8, '3y': 10 }[profile.schengenLevel] || 4);
-          visaLabels.push({ '1': 'Schengen (Kısa)', '6m': 'Schengen (6 Ay)', '1y': 'Schengen (1 Yıl)', '3y': 'Schengen (3+ Yıl)' }[profile.schengenLevel]);
-        }
+      const hasSchengen = visas.includes('schengen'), hasUSA = visas.includes('usa'), hasUK = visas.includes('uk'), hasCanada = visas.includes('canada');
+      let visaDelta = 0, visaLabels = [];
+      if (!visas.length) { visaDelta = country.id === 'canada' ? -10 : -4; visaLabels.push('İlk başvuru'); }
+      else {
+        if (hasSchengen) { visaDelta += ({ '1': 4, '6m': 6, '1y': 8, '3y': 10 }[profile.schengenLevel] || 4); visaLabels.push({ '1': 'Schengen (Kısa)', '6m': 'Schengen (6 Ay)', '1y': 'Schengen (1 Yıl)', '3y': 'Schengen (3+ Yıl)' }[profile.schengenLevel]); }
         if (hasUSA) { visaDelta += country.id === 'canada' ? 14 : 6; visaLabels.push('ABD'); }
         if (hasUK) { visaDelta += 5; visaLabels.push('İngiltere'); }
         if (hasCanada) { visaDelta += 5; visaLabels.push('Kanada'); }
@@ -782,70 +677,53 @@
 
       const factors = [
         { label: `${country.name} resmi baz kabul oranı`, delta: base, isBase: true, note: `2025/26 ret: %${refusal}` },
-        { label: 'Mevcut / önceki vize geçmişiniz', delta: visaDelta, note: visaLabels.join(' + ') },
+        { label: 'Mevcut / önceki vize damgalarınız', delta: visaDelta, note: visaLabels.join(' + ') },
         { label: 'Finansal güç', delta: { basic: -5, medium: 3, strong: 7 }[profile.finance], note: { basic: 'Temel bütçe', medium: 'Orta (2x masraf)', strong: 'Güçlü (3x+ / varlık)' }[profile.finance] },
         { label: 'Çalışma & dönüş bağları', delta: { employee: 3, owner: 4, retired: 2, student: -2, freelancer: -4 }[profile.employment], note: { employee: 'SGK’lı çalışan', owner: 'Şirket sahibi', retired: 'Emekli', student: 'Öğrenci', freelancer: 'Serbest' }[profile.employment] },
-        { label: 'Belge hazırlık durumu', delta: docPct === 100 ? 6 : docPct >= 75 ? 3 : docPct >= 40 ? 0 : -4, note: `${done}/${total} belge (%${docPct})` }
+        { label: 'Evrak dosyası durumu', delta: docPct === 100 ? 6 : docPct >= 75 ? 3 : docPct >= 40 ? 0 : -4, note: `${done}/${total} belge (%${docPct})` }
       ];
       if (profile.passport === 'short') factors.push({ label: 'Pasaport kalan süresi', delta: -35, note: '6 aydan az!' });
 
       const score = Math.max(8, Math.min(97, Math.round(factors.reduce((a, f) => a + f.delta, 0))));
-
       let duration = { main: '', note: '', steps: null, activeIdx: 0 };
       if (country.region === 'Schengen') {
         if (hasSchengen) {
           const map = {
-            '1': { i: 1, m: '6 Ay Çok Girişli (MEV)', n: 'AB C(2025) 4694 Cascade 2. adım: Önceki Schengen vizesini kurallı kullanıp 1 yıl içinde başvuranlar için.' },
-            '6m': { i: 2, m: '1 Yıl Çok Girişli (MEV)', n: 'AB Cascade 3. adım: 6 aylık vizeden sonra 2 yıl içinde yapılan temiz başvuruda.' },
-            '1y': { i: 3, m: '3 Yıl Çok Girişli (MEV)', n: 'AB Cascade 4. adım: 1 yıllık vizeden sonra 2 yıl içinde yapılan temiz başvuruda.' },
-            '3y': { i: 4, m: '5 Yıl Çok Girişli (MEV)', n: 'AB Cascade en üst kademe: 3 yıllık vizeden sonra 2 yıl içinde yapılan başvuruda.' }
-          }[profile.schengenLevel] || { i: 1, m: '6 Ay Çok Girişli', n: '' };
-          duration = { main: map.m, note: map.n + ((hasUSA || hasUK) ? ' Mevcut ABD/İngiltere vizeniz güvenilirliğinizi ek olarak güçlendirir.' : ''), steps: ['İlk', '6 Ay', '1 Yıl', '3 Yıl', '5 Yıl'], activeIdx: map.i };
+            '1': { i: 1, m: '6 AY · ÇOK GİRİŞLİ (MEV)', n: 'AB C(2025) 4694 Cascade 2. adım: Önceki Schengen vizesini kurallı kullananlar için.' },
+            '6m': { i: 2, m: '1 YIL · ÇOK GİRİŞLİ (MEV)', n: 'AB Cascade 3. adım: 6 aylık vizeden sonra 2 yıl içinde yapılan temiz başvuruda.' },
+            '1y': { i: 3, m: '3 YIL · ÇOK GİRİŞLİ (MEV)', n: 'AB Cascade 4. adım: 1 yıllık vizeden sonra 2 yıl içinde yapılan temiz başvuruda.' },
+            '3y': { i: 4, m: '5 YIL · ÇOK GİRİŞLİ (MEV)', n: 'AB Cascade en üst kademe: 3 yıllık vizeden sonra 2 yıl içinde yapılan başvuruda.' }
+          }[profile.schengenLevel] || { i: 1, m: '6 AY · ÇOK GİRİŞLİ', n: '' };
+          duration = { main: map.m, note: map.n + ((hasUSA || hasUK) ? ' Mevcut ABD/İngiltere damganız dosyanızı ek olarak güçlendirir.' : ''), steps: ['İLK', '6 AY', '1 YIL', '3 YIL', '5 YIL'], activeIdx: map.i };
         } else {
           const strongOther = hasUSA || hasUK || hasCanada;
-          duration = {
-            main: strongOther ? '1 – 3 Ay (İlk Schengen)' : '15 – 45 Gün (İlk Schengen)',
-            note: strongOther ? 'ABD/İngiltere/Kanada geçmişiniz ilk onayı kolaylaştırır; AB Cascade 6 ay için ilk Schengen’i kurallı kullanmanız gerekir.' : 'İlk Schengen vizesi seyahat süresine yakın verilir; temiz kullanınca 6 Ay MEV açılır.',
-            steps: ['İlk', '6 Ay', '1 Yıl', '3 Yıl', '5 Yıl'], activeIdx: 0
-          };
+          duration = { main: strongOther ? '1 – 3 AY (İLK SCHENGEN)' : '15 – 45 GÜN (İLK SCHENGEN)', note: strongOther ? 'ABD/İngiltere/Kanada geçmişiniz ilk onayı kolaylaştırır; AB Cascade 6 ay için ilk Schengen’i kurallı kullanmanız gerekir.' : 'İlk Schengen seyahat süresine yakın verilir; temiz kullanınca 6 Ay MEV açılır.', steps: ['İLK', '6 AY', '1 YIL', '3 YIL', '5 YIL'], activeIdx: 0 };
         }
-      } else if (country.id === 'usa') duration = { main: '10 Yıl Çok Girişli', note: 'Onayda Türk vatandaşlarına standart 10 yıl B1/B2 verilir.' };
-      else if (country.id === 'uk') duration = { main: visas.length ? '6 Ay (veya 2 / 5 Yıl)' : '6 Ay Çok Girişli', note: visas.length ? 'Güçlü geçmişinizle 2 veya 5 yıllık başvuruyu değerlendirebilirsiniz.' : 'İlk başvuruda standart 6 aylık çok girişli vize önerilir.' };
-      else if (country.id === 'canada') duration = { main: profile.passport === 'verylong' ? 'Pasaport Süresine Kadar (5–10 Yıl)' : 'Pasaport Bitişine Kadar', note: hasUSA ? 'Aktif ABD vizenizle CAN+ hızlandırılmış avantajına sahipsiniz.' : 'Pasaport bitişini aşamaz; memur takdirine göre verilir.' };
-      else duration = { main: '30 veya 60 Gün', note: 'Seçilen e-Vize paketine göre tek veya çok girişli.' };
+      } else if (country.id === 'usa') duration = { main: '10 YIL · B1/B2 ÇOK GİRİŞLİ', note: 'Onayda Türk vatandaşlarına standart 10 yıl B1/B2 verilir.' };
+      else if (country.id === 'uk') duration = { main: visas.length ? '6 AY (VEYA 2 / 5 YIL)' : '6 AY · ÇOK GİRİŞLİ', note: visas.length ? 'Güçlü geçmişinizle 2 veya 5 yıllık başvuruyu değerlendirebilirsiniz.' : 'İlk başvuruda standart 6 aylık çok girişli vize önerilir.' };
+      else if (country.id === 'canada') duration = { main: profile.passport === 'verylong' ? 'PASAPORT SÜRESİ (5–10 YIL)' : 'PASAPORT BİTİŞİNE KADAR', note: hasUSA ? 'Aktif ABD vizenizle CAN+ hızlandırılmış avantajına sahipsiniz.' : 'Pasaport bitişini aşamaz; memur takdirine göre verilir.' };
+      else duration = { main: '30 VEYA 60 GÜN', note: 'Seçilen e-Vize paketine göre tek veya çok girişli.' };
 
       return { refusal, base, score, factors, total, done, docPct, duration, visaLabels };
     }
 
-    // =========================================================================
-    // AUTOFILL BOOKMARKLET, TIMER & VEASA LIVE RADAR
-    // =========================================================================
+    // Bookmarklet, Timer & Radar
     function buildAutofillBookmarklet(qc) {
-      const payload = {
-        fn: (qc.firstName || '').trim(), ln: (qc.lastName || '').trim(),
-        full: [qc.firstName || '', qc.lastName || ''].join(' ').trim(),
-        pp: (qc.passportNo || '').trim(), bd: (qc.birthDate || '').trim(),
-        pe: (qc.passportExpiry || '').trim(), tc: (qc.tcNo || '').trim(),
-        em: (qc.email || '').trim(), ph: (qc.phone || '').trim(),
-        dp: (qc.departDate || '').trim(), rt: (qc.returnDate || '').trim()
-      };
-      const fnBody = `(function(){var d=${JSON.stringify(payload)};var setter=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;var filled=0;function setVal(el,val){if(!val||el.disabled||el.readOnly)return;setter.call(el,val);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));el.dispatchEvent(new Event('blur',{bubbles:true}));el.style.outline='2px solid #059669';el.style.outlineOffset='1px';filled++;}function hint(el){var t=[el.name,el.id,el.placeholder,el.getAttribute('aria-label'),el.autocomplete].join(' ');if(el.id){var lb=document.querySelector('label[for="'+CSS.escape(el.id)+'"]');if(lb)t+=' '+lb.textContent;}var p=el.closest('label');if(p)t+=' '+p.textContent;return t.toLowerCase();}document.querySelectorAll('input').forEach(function(el){var tp=(el.type||'text').toLowerCase();if(['hidden','submit','button','checkbox','radio','file','password','image'].indexOf(tp)>=0)return;if(!el.offsetParent)return;var h=hint(el);if(/captcha|turnstile|otp|code|kod|guvenlik|dogrulama/.test(h))return;if(/e-?mail|eposta|e-posta/.test(h)||tp==='email'){setVal(el,d.em);}else if(/phone|tel|gsm|mobile|cep/.test(h)||tp==='tel'){setVal(el,d.ph);}else if(/pass.*exp|bitis|gecerlilik|expiry/.test(h)){setVal(el,d.pe);}else if(/passport|pasaport|belge.*no/.test(h)){setVal(el,d.pp);}else if(/tc|tckn|kimlik|national.*id/.test(h)){setVal(el,d.tc);}else if(/birth|dogum|dob/.test(h)){setVal(el,d.bd);}else if(/return|donus/.test(h)){setVal(el,d.rt);}else if(/depart|travel|gidis|seyahat/.test(h)){setVal(el,d.dp);}else if(/sur.*name|last.*name|soyad|family/.test(h)){setVal(el,d.ln);}else if(/first.*name|given.*name|\bad\b|adiniz|isim/.test(h)&&!/soy/.test(h)){setVal(el,d.fn);}else if(/full.*name|ad.*soyad/.test(h)){setVal(el,d.full);}});var b=document.createElement('div');b.textContent='Veasa Oto-Doldur: '+filled+' alan dolduruldu. CAPTCHA ve onayı siz tamamlayın.';b.style.cssText='position:fixed;bottom:18px;right:18px;z-index:2147483647;background:#0f172a;color:#fff;padding:12px 16px;border-radius:12px;font:600 13px/1.4 system-ui,sans-serif;box-shadow:0 10px 25px rgba(0,0,0,0.3);';document.body.appendChild(b);setTimeout(function(){b.remove();},4500);})();`;
+      const payload = { fn: (qc.firstName || '').trim(), ln: (qc.lastName || '').trim(), full: [qc.firstName || '', qc.lastName || ''].join(' ').trim(), pp: (qc.passportNo || '').trim(), bd: (qc.birthDate || '').trim(), pe: (qc.passportExpiry || '').trim(), tc: (qc.tcNo || '').trim(), em: (qc.email || '').trim(), ph: (qc.phone || '').trim(), dp: (qc.departDate || '').trim(), rt: (qc.returnDate || '').trim() };
+      const fnBody = `(function(){var d=${JSON.stringify(payload)};var setter=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;var filled=0;function setVal(el,val){if(!val||el.disabled||el.readOnly)return;setter.call(el,val);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));el.dispatchEvent(new Event('blur',{bubbles:true}));el.style.outline='2px solid #195638';el.style.outlineOffset='1px';filled++;}function hint(el){var t=[el.name,el.id,el.placeholder,el.getAttribute('aria-label'),el.autocomplete].join(' ');if(el.id){var lb=document.querySelector('label[for="'+CSS.escape(el.id)+'"]');if(lb)t+=' '+lb.textContent;}var p=el.closest('label');if(p)t+=' '+p.textContent;return t.toLowerCase();}document.querySelectorAll('input').forEach(function(el){var tp=(el.type||'text').toLowerCase();if(['hidden','submit','button','checkbox','radio','file','password','image'].indexOf(tp)>=0)return;if(!el.offsetParent)return;var h=hint(el);if(/captcha|turnstile|otp|code|kod|guvenlik|dogrulama/.test(h))return;if(/e-?mail|eposta|e-posta/.test(h)||tp==='email'){setVal(el,d.em);}else if(/phone|tel|gsm|mobile|cep/.test(h)||tp==='tel'){setVal(el,d.ph);}else if(/pass.*exp|bitis|gecerlilik|expiry/.test(h)){setVal(el,d.pe);}else if(/passport|pasaport|belge.*no/.test(h)){setVal(el,d.pp);}else if(/tc|tckn|kimlik|national.*id/.test(h)){setVal(el,d.tc);}else if(/birth|dogum|dob/.test(h)){setVal(el,d.bd);}else if(/return|donus/.test(h)){setVal(el,d.rt);}else if(/depart|travel|gidis|seyahat/.test(h)){setVal(el,d.dp);}else if(/sur.*name|last.*name|soyad|family/.test(h)){setVal(el,d.ln);}else if(/first.*name|given.*name|\bad\b|adiniz|isim/.test(h)&&!/soy/.test(h)){setVal(el,d.fn);}else if(/full.*name|ad.*soyad/.test(h)){setVal(el,d.full);}});var b=document.createElement('div');b.textContent='VEASA: '+filled+' alan dolduruldu. CAPTCHA ve onayı siz tamamlayın.';b.style.cssText='position:fixed;bottom:18px;right:18px;z-index:2147483647;background:#101520;color:#efd291;border:1px solid #d4af63;padding:12px 16px;border-radius:10px;font:600 13px/1.4 system-ui,sans-serif;box-shadow:0 12px 28px rgba(0,0,0,0.45);';document.body.appendChild(b);setTimeout(function(){b.remove();},4500);})();`;
       return 'javascript:' + encodeURIComponent(fnBody);
     }
 
     let timerHandle = null, timerRemaining = (state.apptInterval || 30) * 60, timerRunning = false;
+    const fmtCountdown = sec => `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
     function playChime() {
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.type = 'sine'; osc.frequency.setValueAtTime(880, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(660, ctx.currentTime + 0.25);
-        gain.gain.setValueAtTime(0.14, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
-        osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.45);
+        const ctx = new (window.AudioContext || window.webkitAudioContext)(), osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(784, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(587, ctx.currentTime + 0.3);
+        g.gain.setValueAtTime(0.14, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+        osc.connect(g); g.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.45);
       } catch {}
     }
-    const fmtCountdown = sec => `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
     function toggleTimer() {
       if (timerRunning) { clearInterval(timerHandle); timerHandle = null; timerRunning = false; render(); return; }
       if ('Notification' in window && Notification.permission === 'default') try { Notification.requestPermission(); } catch {}
@@ -855,75 +733,48 @@
         timerRemaining--;
         if (timerRemaining <= 0) {
           clearInterval(timerHandle); timerHandle = null; timerRunning = false; timerRemaining = (state.apptInterval || 30) * 60;
-          playChime();
-          const c = getCountry();
-          if ('Notification' in window && Notification.permission === 'granted') try { new Notification(`Veasa — ${c.name} Kontrol Zamanı`, { body: `${c.apptInfo.portalName} sayfasını kontrol edebilirsiniz.` }); } catch {}
-          render(); return;
+          playChime(); render(); return;
         }
-        const el = document.getElementById('appt-timer-readout');
-        if (el) el.textContent = fmtCountdown(timerRemaining);
+        const el = document.getElementById('appt-timer-readout'); if (el) el.textContent = fmtCountdown(timerRemaining);
       }, 1000);
       render();
     }
 
-    // Veasa Live Radar Feed (completely processed — zero mention of source platforms)
     let radar = { loading: false, error: null, updatedAt: null, stats: { totalSources: 52, activeSources: 0, turkeyCount: 0, openCount: 0 }, alerts: [] };
-    let radarFilter = 'tr'; // 'tr' | 'country' | 'open' | 'all'
-    let seenOpenIds = new Set();
-    let radarPollHandle = null;
-
+    let radarFilter = 'tr', seenOpenIds = new Set(), radarPollHandle = null;
     function fmtRelTime(iso) {
       if (!iso) return '';
-      const diffSec = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
-      if (diffSec < 60) return 'az önce';
-      if (diffSec < 3600) return `${Math.floor(diffSec / 60)} dk önce`;
-      if (diffSec < 86400) {
-        const h = Math.floor(diffSec / 3600), m = Math.floor((diffSec % 3600) / 60);
-        return m > 0 ? `${h} sa ${m} dk önce` : `${h} sa önce`;
-      }
-      return `${Math.floor(diffSec / 86400)} gün önce`;
+      const s = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+      if (s < 60) return 'az önce';
+      if (s < 3600) return `${Math.floor(s / 60)} dk önce`;
+      if (s < 86400) { const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return m ? `${h} sa ${m} dk önce` : `${h} sa önce`; }
+      return `${Math.floor(s / 86400)} gün önce`;
     }
-
-    function fmtClock(iso) {
-      if (!iso) return '--:--';
-      return new Date(iso).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-    }
+    const fmtClock = iso => iso ? new Date(iso).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '--:--';
 
     async function fetchRadar(silent = false) {
       if (location.protocol === 'file:' || location.protocol === 'about:') {
-        radar.error = 'Canlı Randevu Radarı, yayınlanan Veasa web adresinde (hbkoca58-lab.github.io/vizepusula) otomatik çalışır.';
-        if (!silent && state.step === 5) render();
-        return;
+        radar.error = 'Canlı Kalkış Panosu, yayınlanan Veasa web adresinde otomatik güncellenir.';
+        if (!silent && state.step === 5) render(); return;
       }
       if (!silent) { radar.loading = true; if (state.step === 5) render(); }
       try {
         const res = await fetch(`./alerts.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         const incoming = Array.isArray(data.alerts) ? data.alerts : [];
         if (seenOpenIds.size > 0) {
           const fresh = incoming.find(a => a.status === 'open' && !seenOpenIds.has(a.id));
-          if (fresh) {
-            playChime();
-            if ('Notification' in window && Notification.permission === 'granted') {
-              try { new Notification(`Veasa Radar: ${fresh.countryName} Slot Açıldı`, { body: fresh.summary }); } catch {}
-            }
-          }
+          if (fresh) playChime();
         }
         incoming.filter(a => a.status === 'open').forEach(a => seenOpenIds.add(a.id));
-        radar = {
-          loading: false, error: null,
-          updatedAt: data.updatedAt || null,
-          stats: data.stats || { totalSources: 52, activeSources: 0, turkeyCount: 0, openCount: 0 },
-          alerts: incoming
-        };
+        radar = { loading: false, error: null, updatedAt: data.updatedAt || null, stats: data.stats || radar.stats, alerts: incoming };
       } catch {
         radar.loading = false;
-        radar.error = 'Radar verisi şu an güncelleniyor; kısa süre sonra otomatik yenilenecektir.';
+        radar.error = 'Radar verisi şu an güncelleniyor; kısa süre sonra otomatik yansıyacaktır.';
       }
       if (state.step === 5) render();
     }
-
     function ensureRadarPolling() {
       if (radarPollHandle) return;
       fetchRadar(false);
@@ -931,7 +782,7 @@
     }
 
     // =========================================================================
-    // RENDER SHELL & 6 THEMED STEPS
+    // RENDER MASTER
     // =========================================================================
     function render() {
       const country = getCountry();
@@ -939,303 +790,362 @@
       const docState = state.docs[country.id] || {};
       const res = analyze(country, state.profile, docState, docs);
 
-      document.getElementById('header-route').textContent = state.step === 1
-        ? 'IST ✈ Hedef Ülke · Kişisel Vize & Randevu Yolculuğu'
-        : `IST ✈ ${country.iata} (${country.name}) · ${country.center}`;
-      document.getElementById('header-step-pill').textContent = `Adım ${state.step} / 6`;
+      document.getElementById('desk-route').textContent = state.step === 1
+        ? 'IST ✈ HEDEF · DİPLOMATİK VİZE MASASI'
+        : `IST ✈ ${country.iata} (${country.name.toUpperCase()}) · ${country.center.toUpperCase()}`;
+      document.getElementById('desk-step-badge').textContent = `BÖLÜM ${ROMAN[state.step]} / VI`;
 
-      document.querySelectorAll('.stepper-item').forEach(el => {
-        const s = Number(el.dataset.goto);
-        const bar = el.querySelector('.stepper-bar');
-        const lbl = el.querySelector('.stepper-label');
-        if (s < state.step) { bar.style.backgroundColor = 'var(--success)'; lbl.style.color = 'var(--foreground)'; lbl.style.fontWeight = '600'; }
-        else if (s === state.step) { bar.style.backgroundColor = 'var(--primary)'; lbl.style.color = 'var(--foreground)'; lbl.style.fontWeight = '700'; }
-        else { bar.style.backgroundColor = 'var(--border)'; lbl.style.color = 'var(--muted-foreground)'; lbl.style.fontWeight = '400'; }
+      document.querySelectorAll('.rail-tab').forEach(btn => {
+        const s = Number(btn.dataset.goto);
+        if (s === state.step) {
+          btn.style.background = 'linear-gradient(180deg, #4c111d, #340a13)';
+          btn.style.borderColor = '#d4af63';
+          btn.style.color = '#f5e1b0';
+          btn.style.fontWeight = '700';
+        } else if (s < state.step) {
+          btn.style.background = '#151c27';
+          btn.style.borderColor = '#2b5e46';
+          btn.style.color = '#9bd4b5';
+          btn.style.fontWeight = '500';
+        } else {
+          btn.style.background = '#11161f';
+          btn.style.borderColor = '#222a38';
+          btn.style.color = '#7c879b';
+          btn.style.fontWeight = '400';
+        }
       });
 
       document.getElementById('btn-prev').classList.toggle('invisible', state.step === 1);
       document.getElementById('btn-next-label').textContent = {
-        1: 'Pasaport Sayfasına Geç',
-        2: 'Vize Etiketini Oluştur',
-        3: `Valiz & Belgelere Geç (${res.done}/${res.total})`,
-        4: 'Randevu Radarına Geç',
-        5: 'Konsolosluk Mektubuna Geç',
+        1: 'Pasaportu Aç',
+        2: 'Vize Etiketini Bas',
+        3: `Evrak Dosyasını Aç (${res.done}/${res.total})`,
+        4: 'Kalkış Panosuna Geç',
+        5: 'Diplomatik Mektubu Aç',
         6: 'Yeni Rota Seç'
       }[state.step];
 
-      const host = document.getElementById('step-host');
-      if (state.step === 1) host.innerHTML = renderStep1(country);
-      else if (state.step === 2) host.innerHTML = renderStep2(country);
-      else if (state.step === 3) host.innerHTML = renderStep3(country, res);
-      else if (state.step === 4) host.innerHTML = renderStep4(country, docs, docState, res);
-      else if (state.step === 5) host.innerHTML = renderStep5(country);
-      else host.innerHTML = renderStep6(country, res);
+      const stage = document.getElementById('stage');
+      if (state.step === 1) stage.innerHTML = renderStep1(country);
+      else if (state.step === 2) stage.innerHTML = renderStep2(country);
+      else if (state.step === 3) stage.innerHTML = renderStep3(country, res);
+      else if (state.step === 4) stage.innerHTML = renderStep4(country, docs, docState, res);
+      else if (state.step === 5) stage.innerHTML = renderStep5(country);
+      else stage.innerHTML = renderStep6(country, res);
     }
 
-    // STEP 1: BOARDING PASS DESTINATION SELECTOR
-    function renderStep1(selected) {
+    // STEP 1: PHYSICAL AIRLINE BOARDING PASS
+    function renderStep1(sel) {
       const sorted = [...COUNTRIES].sort((a, b) => a.refusalRate - b.refusalRate);
       return `
-        <section class="boarding-pass step-enter">
-          <div class="p-5 sm:p-6 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold uppercase tracking-widest text-[var(--primary)]">Biniş Kartı · Adım 1</span>
-              <span class="text-xs font-mono text-[var(--muted-foreground)]">VEASA-2026 · IST → ${selected.iata}</span>
+        <article class="bp-shell animate-unfold">
+          <div class="bp-header px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="font-serif-dip text-xl font-bold tracking-wider text-[#efd291]">VEASA AIRLINES</span>
+              <span class="text-xs font-mono-dip uppercase tracking-widest text-slate-400 hidden sm:inline">· BOARDING PASS · FIRST CLASS</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Rotanızı seçin, yolculuk başlasın</h1>
-            <p class="text-sm text-[var(--muted-foreground)]">Türkiye çıkışlı en yoğun 11 destinasyon, 2025/2026 resmi ret oranına göre düşükten yükseğe sıralandı.</p>
+            <div class="flex items-center gap-3 font-mono-dip text-sm font-bold">
+              <span class="text-[#efd291]">IST</span>
+              <span class="text-slate-400 animate-plane inline-flex items-center">${ICONS.plane}</span>
+              <span class="text-white">${sel.iata}</span>
+            </div>
           </div>
 
-          <div class="ticket-tear px-5 sm:px-6 py-5">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              ${sorted.map(c => {
-                const sel = c.id === state.country;
-                const rateColor = c.refusalRate <= 10 ? 'var(--success)' : c.refusalRate <= 17 ? 'var(--warning)' : 'var(--error)';
-                return `
-                  <button type="button" data-select-country="${c.id}" aria-pressed="${sel}"
-                    class="stub-card p-4 text-left flex flex-col justify-between gap-3.5 cursor-pointer">
-                    <div class="flex items-start justify-between gap-2">
-                      <div class="flex items-center gap-2.5">
-                        ${flagBadge(c.iso, c.colors)}
-                        <div>
-                          <div class="text-xs font-mono font-semibold text-[var(--muted-foreground)]">IST → ${c.iata}</div>
-                          <div class="text-base font-bold text-[var(--foreground)] leading-tight">${esc(c.name)}</div>
+          <div class="grid grid-cols-1 md:grid-cols-12">
+            <!-- Main Ticket Body -->
+            <div class="md:col-span-8 p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-[#d4cab4]">
+                <div>
+                  <div class="text-xs font-mono-dip uppercase tracking-widest text-[#7a6d56]">DESTİNASYON SEÇİMİ</div>
+                  <h1 class="font-serif-dip text-2xl sm:text-3xl font-bold text-[#171a20] leading-tight mt-0.5">Uçuş Rotanızı Seçin</h1>
+                </div>
+                <span class="text-xs font-mono-dip text-[#5a564c]">2025/26 Resmi Ret Sıralı</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${sorted.map(c => {
+                  const active = c.id === state.country;
+                  const rCol = c.refusalRate <= 10 ? '#195638' : c.refusalRate <= 17 ? '#a16207' : '#9c2427';
+                  return `
+                    <button type="button" data-select-country="${c.id}" aria-pressed="${active}"
+                      class="gate-ticket px-3.5 py-3 text-left flex items-center justify-between gap-2 cursor-pointer">
+                      <div class="space-y-1 min-w-0">
+                        <div class="flex items-center gap-2">
+                          ${flagRibbon(c.colors)}
+                          <span class="text-xs font-mono-dip ${active ? 'text-[#efd291]' : 'text-[#6e6759]'}">IST → ${c.iata}</span>
                         </div>
+                        <div class="text-sm font-bold truncate">${esc(c.name)}</div>
                       </div>
-                      <span class="text-xs font-bold px-2.5 py-0.5 rounded-full tabular-nums shrink-0"
-                        style="background: color-mix(in srgb, ${rateColor} 15%, transparent); color: ${rateColor};">
-                        Ret %${c.refusalRate}
-                      </span>
-                    </div>
-                    <div class="flex items-center justify-between text-xs pt-2.5 border-t border-dashed border-[var(--border)]">
-                      <span class="text-[var(--muted-foreground)]">${c.fee} · ${c.apptDifficulty}</span>
-                      <span class="w-5 h-5 rounded-full border flex items-center justify-center transition ${sel ? 'bg-[var(--primary)] border-[var(--primary)] text-[var(--primary-foreground)]' : 'border-[var(--border)]'}">
-                        ${sel ? ICONS.check : ''}
-                      </span>
-                    </div>
-                  </button>
-                `;
-              }).join('')}
+                      <div class="text-right shrink-0">
+                        <div class="text-xs font-mono-dip font-bold px-2 py-0.5 rounded"
+                          style="color:${active ? '#efd291' : rCol}; background:${active ? 'rgba(212,175,99,0.16)' : 'rgba(0,0,0,0.05)'};">
+                          RET %${c.refusalRate}
+                        </div>
+                        <div class="text-xs ${active ? 'text-slate-300' : 'text-[#6e6759]'} mt-0.5">${c.apptDifficulty}</div>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
             </div>
+
+            <!-- Detachable Boarding Stub -->
+            <aside class="md:col-span-4 bp-perforation-v p-5 sm:p-6 flex flex-col justify-between gap-5">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between border-b border-[#cfc4ac] pb-2.5">
+                  <span class="text-xs font-mono-dip uppercase tracking-widest text-[#6e6759]">BİNİŞ KUPONU</span>
+                  <span class="text-xs font-mono-dip font-bold text-[#4c111d]">${sel.iso}-2026</span>
+                </div>
+
+                <div class="flex items-center justify-between py-2">
+                  <div>
+                    <div class="text-xs font-mono-dip text-[#6e6759]">FROM</div>
+                    <div class="font-mono-dip text-2xl font-bold text-[#171a20]">IST</div>
+                  </div>
+                  <div class="text-[#8f7239]">${ICONS.plane}</div>
+                  <div class="text-right">
+                    <div class="text-xs font-mono-dip text-[#6e6759]">TO</div>
+                    <div class="font-mono-dip text-2xl font-bold text-[#171a20]">${sel.iata}</div>
+                  </div>
+                </div>
+
+                <dl class="grid grid-cols-2 gap-3 text-xs border-t border-b border-[#cfc4ac] py-3">
+                  <div><dt class="font-mono-dip text-[#6e6759]">ÜLKE</dt><dd class="font-bold text-[#171a20] mt-0.5">${esc(sel.name)}</dd></div>
+                  <div><dt class="font-mono-dip text-[#6e6759]">RESMİ RET</dt><dd class="font-mono-dip font-bold text-[#9c2427] mt-0.5">%${sel.refusalRate}</dd></div>
+                  <div><dt class="font-mono-dip text-[#6e6759]">MERKEZ</dt><dd class="font-bold text-[#171a20] mt-0.5">${esc(sel.center)}</dd></div>
+                  <div><dt class="font-mono-dip text-[#6e6759]">HARÇ</dt><dd class="font-mono-dip font-bold text-[#171a20] mt-0.5">${esc(sel.fee)}</dd></div>
+                  <div class="col-span-2"><dt class="font-mono-dip text-[#6e6759]">SONUÇ SÜRESİ</dt><dd class="font-bold text-[#171a20] mt-0.5">${esc(sel.processing)}</dd></div>
+                </dl>
+              </div>
+
+              <div class="space-y-2">
+                ${barcodeSvg()}
+                <div class="text-center font-mono-dip text-xs tracking-[0.22em] text-[#5a564c]">VEASA ${sel.iata} 0084921</div>
+              </div>
+            </aside>
           </div>
-        </section>
+        </article>
       `;
     }
 
-    // STEP 2: PASSPORT BOOKLET (PROFILE & STAMPED MULTI-VISAS)
+    // STEP 2: OPEN BURGUNDY PASSPORT BOOKLET (PROFILE + MULTI-VISA STAMPS)
     function renderStep2(country) {
       const p = state.profile;
       const hasSchengen = p.visas.includes('schengen');
       const noVisa = p.visas.length === 0;
-      const visaOpts = [
-        { id: 'schengen', iso: 'EU', colors: ['#003399', '#FFCC00', '#003399'], label: 'Schengen Vizesi', sub: 'Son 2 yılda kullanılmış' },
-        { id: 'usa', iso: 'US', colors: ['#3C3B6E', '#FFFFFF', '#B22234'], label: 'ABD (B1/B2) Vizesi', sub: 'Aktif veya geçmiş' },
-        { id: 'uk', iso: 'UK', colors: ['#012169', '#FFFFFF', '#C8102E'], label: 'İngiltere Vizesi', sub: 'Aktif veya geçmiş' },
-        { id: 'canada', iso: 'CA', colors: ['#FF0000', '#FFFFFF', '#FF0000'], label: 'Kanada Vizesi', sub: 'Aktif veya geçmiş' }
+      const visaDefs = [
+        { id: 'schengen', title: 'Schengen Vizesi', sub: 'AB · Son 2 yılda kullanılmış' },
+        { id: 'usa', title: 'ABD (B1/B2) Vizesi', sub: 'Aktif veya geçmiş vize' },
+        { id: 'uk', title: 'İngiltere Vizesi', sub: 'UKVI Standard Visitor' },
+        { id: 'canada', title: 'Kanada Vizesi', sub: 'IRCC Visitor / TRV' }
       ];
 
       return `
-        <section class="passport-book step-enter">
-          <div class="passport-ribbon px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div class="text-xs uppercase tracking-[0.2em] opacity-80">PASAPORT SAYFASI · ADIM 2</div>
-              <h1 class="text-xl sm:text-2xl font-bold tracking-tight mt-0.5">Mevcut vize damgalarınız ve profiliniz</h1>
-            </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-white/10 border border-white/20">TUR · ${country.iata}</span>
-          </div>
+        <div class="passport-leather animate-unfold">
+          <div class="passport-spread grid grid-cols-1 md:grid-cols-2 relative">
+            <!-- Center stitched spine shadow on desktop -->
+            <div class="hidden md:block passport-spine absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 pointer-events-none z-10"></div>
 
-          <div class="p-5 sm:p-6 space-y-6">
-            <!-- Stamped Multi-Visa Selector -->
-            <div class="space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 class="text-sm font-bold">Pasaportunuzdaki vizeler (Birden fazla seçebilirsiniz)</h2>
-                  <p class="text-xs text-[var(--muted-foreground)]">Örneğin hem Schengen hem ABD vizeniz varsa ikisini birden damgalayın.</p>
-                </div>
-                <button type="button" data-clear-visas="1" aria-pressed="${noVisa}"
-                  class="pill-choice text-xs font-semibold px-3.5 py-1.5 rounded-full cursor-pointer">İlk Başvurum</button>
+            <!-- LEFT PAGE: PERSONAL DATA -->
+            <section class="p-5 sm:p-7 space-y-5 border-b md:border-b-0 md:border-r border-[#d4cab4]">
+              <div class="flex items-center justify-between border-b border-[#d4cab4] pb-2.5">
+                <span class="font-mono-dip text-xs tracking-widest text-[#6e6759]">PAGE 14 · PROFİL</span>
+                <span class="font-serif-dip text-sm font-bold text-[#4c111d]">TÜRKİYE CUMHURİYETİ · VEASA</span>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                ${visaOpts.map(v => {
+              <div>
+                <h1 class="font-serif-dip text-2xl font-bold text-[#171a20]">Başvuru Sahibi Bilgileri</h1>
+                <p class="text-xs text-[#5a564c] mt-0.5">${esc(country.name)} dosyanız ve kabul puanınız bu sayfaya göre hesaplanır.</p>
+              </div>
+
+              <div class="space-y-4">
+                <div class="space-y-1.5">
+                  <div class="text-xs font-mono-dip uppercase tracking-wider text-[#6e6759]">1. Çalışma Durumu</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${[['employee', "SGK'lı Çalışan"], ['owner', 'Şirket Sahibi'], ['student', 'Öğrenci'], ['retired', 'Emekli'], ['freelancer', 'Serbest']].map(([v, l]) => `
+                      <button type="button" data-set-profile="employment" data-val="${v}" aria-pressed="${p.employment === v}" class="ink-choice text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer">${l}</button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="text-xs font-mono-dip uppercase tracking-wider text-[#6e6759]">2. Seyahat Amacı</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${[['tourist', 'Turistik'], ['business', 'Ticari / İş'], ['visit', 'Aile / Arkadaş']].map(([v, l]) => `
+                      <button type="button" data-set-profile="purpose" data-val="${v}" aria-pressed="${p.purpose === v}" class="ink-choice text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer">${l}</button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="text-xs font-mono-dip uppercase tracking-wider text-[#6e6759]">3. Finansal Yeterlilik</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${[['basic', 'Temel (Masraf)'], ['medium', 'Orta (2x + Maaş)'], ['strong', 'Güçlü (3x+ / Tapu)']].map(([v, l]) => `
+                      <button type="button" data-set-profile="finance" data-val="${v}" aria-pressed="${p.finance === v}" class="ink-choice text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer">${l}</button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-dashed border-[#cfc4ac]">
+                  <div class="space-y-1.5">
+                    <div class="text-xs font-mono-dip uppercase tracking-wider text-[#6e6759]">Pasaport Kalan Süre</div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${[['short', '< 6 Ay'], ['medium', '6 Ay–1 Yıl'], ['long', '1–3 Yıl'], ['verylong', '3–5+ Yıl']].map(([v, l]) => `
+                        <button type="button" data-set-profile="passport" data-val="${v}" aria-pressed="${p.passport === v}" class="ink-choice text-xs font-semibold px-2.5 py-1 rounded cursor-pointer">${l}</button>
+                      `).join('')}
+                    </div>
+                  </div>
+                  <div class="space-y-1.5">
+                    <div class="text-xs font-mono-dip uppercase tracking-wider text-[#6e6759]">Başvuru Şehri</div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${[['istanbul', 'İstanbul'], ['ankara', 'Ankara'], ['izmir', 'İzmir']].map(([v, l]) => `
+                        <button type="button" data-set-profile="city" data-val="${v}" aria-pressed="${p.city === v}" class="ink-choice text-xs font-semibold px-2.5 py-1 rounded cursor-pointer">${l}</button>
+                      `).join('')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- RIGHT PAGE: INTERACTIVE VISA STAMPS -->
+            <section class="p-5 sm:p-7 space-y-4">
+              <div class="flex items-center justify-between border-b border-[#d4cab4] pb-2.5">
+                <span class="font-mono-dip text-xs tracking-widest text-[#6e6759]">PAGE 15 · VİZE DAMGALARI</span>
+                <button type="button" data-clear-visas="1" aria-pressed="${noVisa}" class="ink-choice text-xs font-semibold px-2.5 py-1 rounded cursor-pointer">
+                  Temiz Pasaport
+                </button>
+              </div>
+
+              <div>
+                <h2 class="font-serif-dip text-2xl font-bold text-[#171a20]">Mevcut Vizelerinizi Damgalayın</h2>
+                <p class="text-xs text-[#5a564c] mt-0.5">Birden fazla seçebilirsiniz (ör. hem Schengen hem ABD).</p>
+              </div>
+
+              <div class="space-y-2.5">
+                ${visaDefs.map(v => {
                   const active = p.visas.includes(v.id);
                   return `
                     <button type="button" data-toggle-visa="${v.id}" aria-pressed="${active}"
-                      class="stub-card p-3.5 text-left flex items-center justify-between gap-3 cursor-pointer relative overflow-hidden">
-                      <div class="flex items-center gap-3 min-w-0">
-                        ${flagBadge(v.iso, v.colors)}
-                        <div class="min-w-0">
-                          <div class="text-sm font-bold truncate">${v.label}</div>
-                          <div class="text-xs text-[var(--muted-foreground)] truncate">${v.sub}</div>
-                        </div>
+                      class="stamp-pad w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-3 cursor-pointer min-h-[76px]">
+                      <div>
+                        <div class="text-sm font-bold text-[#171a20]">${v.title}</div>
+                        <div class="text-xs text-[#5a564c]">${v.sub}</div>
                       </div>
-                      ${active ? `
-                        <span class="stamp-anim text-xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md border-2 border-[var(--success)] text-[var(--success)] shrink-0">
-                          DAMGALI
-                        </span>
-                      ` : `<span class="w-5 h-5 rounded-md border border-[var(--border)] shrink-0"></span>`}
+                      ${active ? consularStampSvg(v.id) : `<span class="text-xs font-mono-dip uppercase tracking-wider text-[#8c8371] border border-dashed border-[#b8ae99] px-2.5 py-1 rounded">Damgala</span>`}
                     </button>
                   `;
                 }).join('')}
               </div>
 
               ${hasSchengen ? `
-                <div class="p-4 rounded-2xl border border-[var(--primary)]/30 bg-[var(--secondary)]/60 space-y-2.5">
-                  <div class="text-xs font-bold">Son Schengen vizenizin süresi? <span class="font-normal text-[var(--muted-foreground)]">(AB Cascade kademesi için)</span></div>
-                  <div class="flex flex-wrap gap-2">
-                    ${[['1', 'Tek / Kısa Süreli'], ['6m', '6 Aylık'], ['1y', '1 Yıllık'], ['3y', '3+ Yıllık']].map(([val, lbl]) => `
-                      <button type="button" data-set-profile="schengenLevel" data-val="${val}" aria-pressed="${p.schengenLevel === val}"
-                        class="pill-choice text-xs font-semibold px-3.5 py-1.5 rounded-lg cursor-pointer">${lbl}</button>
+                <div class="p-3.5 rounded-xl bg-[#4c111d]/8 border border-[#4c111d]/25 space-y-2">
+                  <div class="text-xs font-bold text-[#4c111d]">Son Schengen vizenizin süresi? (AB Cascade kademesi)</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${[['1', 'Kısa / Tek'], ['6m', '6 Aylık'], ['1y', '1 Yıllık'], ['3y', '3+ Yıllık']].map(([v, l]) => `
+                      <button type="button" data-set-profile="schengenLevel" data-val="${v}" aria-pressed="${p.schengenLevel === v}" class="ink-choice text-xs font-semibold px-3 py-1 rounded cursor-pointer">${l}</button>
                     `).join('')}
                   </div>
                 </div>
               ` : ''}
-            </div>
-
-            <!-- Profile Fields -->
-            <div class="space-y-5 pt-5 border-t border-dashed border-[var(--border)]">
-              <div class="space-y-2">
-                <h2 class="text-sm font-bold">Çalışma durumunuz</h2>
-                <div class="flex flex-wrap gap-2">
-                  ${[['employee', "SGK'lı Çalışan"], ['owner', 'Şirket Sahibi'], ['student', 'Öğrenci'], ['retired', 'Emekli'], ['freelancer', 'Serbest / Freelancer']].map(([val, lbl]) => `
-                    <button type="button" data-set-profile="employment" data-val="${val}" aria-pressed="${p.employment === val}"
-                      class="pill-choice text-xs sm:text-sm font-medium px-3.5 py-2 rounded-xl cursor-pointer">${lbl}</button>
-                  `).join('')}
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div class="space-y-2">
-                  <h2 class="text-sm font-bold">Seyahat amacınız</h2>
-                  <div class="flex flex-wrap gap-2">
-                    ${[['tourist', 'Turistik'], ['business', 'Ticari / İş'], ['visit', 'Aile / Arkadaş']].map(([val, lbl]) => `
-                      <button type="button" data-set-profile="purpose" data-val="${val}" aria-pressed="${p.purpose === val}"
-                        class="pill-choice text-xs font-medium px-3 py-2 rounded-xl cursor-pointer">${lbl}</button>
-                    `).join('')}
-                  </div>
-                </div>
-                <div class="space-y-2">
-                  <h2 class="text-sm font-bold">Finansal durumunuz</h2>
-                  <div class="flex flex-wrap gap-2">
-                    ${[['basic', 'Temel (Masraf)'], ['medium', 'Orta (2x + Maaş)'], ['strong', 'Güçlü (3x+ / Tapu)']].map(([val, lbl]) => `
-                      <button type="button" data-set-profile="finance" data-val="${val}" aria-pressed="${p.finance === val}"
-                        class="pill-choice text-xs font-medium px-3 py-2 rounded-xl cursor-pointer">${lbl}</button>
-                    `).join('')}
-                  </div>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4 border-t border-[var(--border)]">
-                <div class="space-y-2">
-                  <h2 class="text-sm font-bold">Pasaport kalan süresi</h2>
-                  <div class="flex flex-wrap gap-2">
-                    ${[['short', '< 6 Ay'], ['medium', '6 Ay – 1 Yıl'], ['long', '1 – 3 Yıl'], ['verylong', '3 – 5+ Yıl']].map(([val, lbl]) => `
-                      <button type="button" data-set-profile="passport" data-val="${val}" aria-pressed="${p.passport === val}"
-                        class="pill-choice text-xs font-medium px-3 py-1.5 rounded-lg cursor-pointer">${lbl}</button>
-                    `).join('')}
-                  </div>
-                </div>
-                <div class="space-y-2">
-                  <h2 class="text-sm font-bold">Başvuru şehri</h2>
-                  <div class="flex flex-wrap gap-2">
-                    ${[['istanbul', 'İstanbul'], ['ankara', 'Ankara'], ['izmir', 'İzmir']].map(([val, lbl]) => `
-                      <button type="button" data-set-profile="city" data-val="${val}" aria-pressed="${p.city === val}"
-                        class="pill-choice text-xs font-medium px-3 py-1.5 rounded-lg cursor-pointer">${lbl}</button>
-                    `).join('')}
-                  </div>
-                </div>
-              </div>
-            </div>
+            </section>
           </div>
-        </section>
+        </div>
       `;
     }
 
-    // STEP 3: HOLOGRAPHIC VISA STICKER (PROBABILITY & DURATION)
+    // STEP 3: AUTHENTIC HOLOGRAPHIC VISA STICKER + CONSULAR STATS PLATE
     function renderStep3(country, res) {
-      const color = res.score >= 78 ? 'var(--success)' : res.score >= 58 ? 'var(--warning)' : 'var(--error)';
-      const tier = res.score >= 78 ? 'ÇOK GÜÇLÜ PROFİL' : res.score >= 58 ? 'ORTA · GELİŞTİRİLEBİLİR' : 'YÜKSEK RET RİSKİ';
+      const col = res.score >= 78 ? '#195638' : res.score >= 58 ? '#a16207' : '#9c2427';
+      const tier = res.score >= 78 ? 'YÜKSEK ONAY İHTİMALİ' : res.score >= 58 ? 'ORTA · GELİŞTİRİLEBİLİR' : 'YÜKSEK RET RİSKİ';
       const offset = (251.33 * (1 - res.score / 100)).toFixed(1);
       const sorted = [...COUNTRIES].map(c => ({ ...c, rate: (c.cityRates && c.cityRates[state.profile.city]) || c.refusalRate })).sort((a, b) => a.rate - b.rate);
 
       return `
-        <div class="step-enter space-y-6">
-          <!-- Holographic Visa Sticker -->
-          <section class="visa-sticker pl-6 pr-5 sm:pl-8 sm:pr-6 py-5 space-y-5">
-            <div class="holo-strip"></div>
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
-              <div class="flex items-center gap-3">
-                ${flagBadge(country.iso, country.colors, 'lg')}
-                <div>
-                  <div class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--primary)]">VİZE ETİKETİ ÖNİZLEME · ${country.region.toUpperCase()}</div>
-                  <h1 class="text-xl sm:text-2xl font-bold leading-tight">${esc(country.name)} Kabul &amp; Süre Analizi</h1>
+        <div class="animate-unfold space-y-6">
+          <!-- PHYSICAL HOLOGRAPHIC VISA STICKER -->
+          <article class="visa-page p-5 sm:p-7 pr-8 sm:pr-10 space-y-5">
+            <div class="kinegram-foil"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#b9c7b4] pb-3.5">
+              <div>
+                <div class="flex items-center gap-2.5">
+                  ${flagRibbon(country.colors)}
+                  <span class="font-mono-dip text-xs font-bold uppercase tracking-[0.2em] text-[#195638]">VİZE / VISA · ${country.region.toUpperCase()}</span>
                 </div>
+                <h1 class="font-serif-dip text-2xl sm:text-3xl font-bold text-[#142019] mt-1">${esc(country.name)} Kabul &amp; Süre Etiketi</h1>
               </div>
-              <span class="text-xs font-extrabold tracking-wider px-3 py-1 rounded-full"
-                style="background: color-mix(in srgb, ${color} 16%, transparent); color: ${color};">${tier}</span>
+              <div class="text-right font-mono-dip">
+                <div class="text-xs text-[#9c2427] font-bold tracking-widest">NO. TR-2026-${country.iata}84</div>
+                <div class="text-xs font-bold px-2.5 py-0.5 rounded mt-1 inline-block" style="background:${col}; color:#f4f0e6;">${tier}</div>
+              </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-              <div class="sm:col-span-5 flex flex-col items-center text-center sm:border-r sm:border-[var(--border)] sm:pr-5">
-                <svg viewBox="0 0 200 112" class="w-48 h-28" aria-label="Tahmini kabul ihtimali">
-                  <path d="M 20 98 A 80 80 0 0 1 180 98" fill="none" stroke="var(--border)" stroke-width="14" stroke-linecap="round"></path>
-                  <path d="M 20 98 A 80 80 0 0 1 180 98" fill="none" stroke="${color}" stroke-width="14" stroke-linecap="round"
-                    stroke-dasharray="251.33" stroke-dashoffset="${offset}" class="gauge-anim"></path>
-                  <text x="100" y="84" text-anchor="middle" fill="var(--foreground)" style="font-size: 28px; font-weight: 800;">%${res.score}</text>
-                  <text x="100" y="104" text-anchor="middle" fill="var(--muted-foreground)">Kabul İhtimali</text>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-5 flex flex-col items-center text-center md:border-r border-[#b9c7b4] md:pr-6">
+                <svg viewBox="0 0 200 114" class="w-52 h-28">
+                  <path d="M 20 98 A 80 80 0 0 1 180 98" fill="none" stroke="#c8d4c3" stroke-width="14" stroke-linecap="round"></path>
+                  <path d="M 20 98 A 80 80 0 0 1 180 98" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="${offset}" class="gauge-anim"></path>
+                  <text x="100" y="84" text-anchor="middle" fill="#142019" font-family="JetBrains Mono" style="font-size: 28px; font-weight: 700;">%${res.score}</text>
+                  <text x="100" y="105" text-anchor="middle" fill="#46584b" font-family="JetBrains Mono">KABUL SKORU</text>
                 </svg>
-                <div class="text-xs text-[var(--muted-foreground)] mt-1">Vize geçmişi: <strong class="text-[var(--foreground)]">${esc(res.visaLabels.join(' + '))}</strong></div>
+                <div class="text-xs font-mono-dip text-[#46584b] mt-1">DAMGALAR: <strong class="text-[#142019]">${esc(res.visaLabels.join(' + '))}</strong></div>
               </div>
 
-              <div class="sm:col-span-7 space-y-4">
-                <div>
-                  <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Tahmini Verilecek Vize Süresi</div>
-                  <div class="text-xl font-extrabold text-[var(--foreground)] mt-0.5">${esc(res.duration.main)}</div>
-                  <p class="text-xs text-[var(--muted-foreground)] mt-1">${esc(res.duration.note)}</p>
-                  ${res.duration.steps ? `
-                    <div class="flex items-center gap-1.5 mt-3 flex-wrap">
+              <div class="md:col-span-7 space-y-4">
+                <div class="grid grid-cols-2 gap-3 text-xs border border-[#b9c7b4] rounded-xl p-3.5 bg-white/45">
+                  <div class="col-span-2">
+                    <div class="font-mono-dip text-[#46584b]">TAHMİNİ SÜRE / DURATION</div>
+                    <div class="font-mono-dip text-lg font-bold text-[#142019] mt-0.5">${esc(res.duration.main)}</div>
+                    <p class="text-xs text-[#3f5044] mt-1">${esc(res.duration.note)}</p>
+                  </div>
+                  <div><div class="font-mono-dip text-[#46584b]">RESMİ RET</div><div class="font-mono-dip font-bold text-sm text-[#9c2427]">%${res.refusal}</div></div>
+                  <div><div class="font-mono-dip text-[#46584b]">RESMİ HARÇ</div><div class="font-mono-dip font-bold text-sm text-[#142019]">${esc(country.fee)}</div></div>
+                </div>
+
+                ${res.duration.steps ? `
+                  <div class="space-y-1.5">
+                    <div class="text-xs font-mono-dip text-[#46584b]">AB CASCADE C(2025) 4694 KADEMESİ</div>
+                    <div class="grid grid-cols-5 gap-1.5">
                       ${res.duration.steps.map((s, idx) => `
-                        <span class="text-xs px-2.5 py-1 rounded-lg ${idx === res.duration.activeIdx ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-bold shadow-sm' : 'bg-[var(--secondary)] text-[var(--muted-foreground)]'}">${s}</span>
+                        <div class="text-center font-mono-dip text-xs py-1.5 rounded font-bold ${idx === res.duration.activeIdx ? 'bg-[#195638] text-[#f3ede0]' : 'bg-white/55 text-[#46584b] border border-[#b9c7b4]'}">${s}</div>
                       `).join('')}
                     </div>
-                  ` : ''}
-                </div>
-                <div class="grid grid-cols-3 gap-3 pt-3 border-t border-[var(--border)] text-xs">
-                  <div><div class="text-[var(--muted-foreground)]">2025/26 Ret</div><div class="font-bold text-sm mt-0.5 tabular-nums">%${res.refusal}</div></div>
-                  <div><div class="text-[var(--muted-foreground)]">Harç</div><div class="font-bold text-sm mt-0.5">${esc(country.fee)}</div></div>
-                  <div><div class="text-[var(--muted-foreground)]">Sonuç</div><div class="font-bold text-sm mt-0.5">${esc(country.processing)}</div></div>
-                </div>
+                  </div>
+                ` : ''}
               </div>
             </div>
 
-            <!-- Machine-Readable Zone (MRZ) Visa Footer -->
-            <div class="pt-3 border-t border-dashed border-[var(--border)] mrz-code overflow-hidden whitespace-nowrap select-none">
-              V&lt;${country.iso}VEASA&lt;&lt;TUR&lt;&lt;${country.iata}&lt;&lt;SCORE${res.score}&lt;&lt;2026&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
+            <!-- Authentic 2-Line OCR-B MRZ Zone -->
+            <div class="pt-3 border-t border-dashed border-[#9eb098] font-mono-dip text-xs tracking-[0.18em] text-[#2c3b31] overflow-hidden whitespace-nowrap select-none">
+              <div>V&lt;${country.iso}VEASA&lt;&lt;TUR&lt;&lt;${country.iata}&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+              <div>2026${country.iata}8841TUR${res.score}9M2612179&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;04</div>
             </div>
-          </section>
+          </article>
 
-          <!-- Comparison Chart Card -->
-          <section class="boarding-pass p-5 space-y-4">
+          <!-- DARK DESK STATISTICS PLATE -->
+          <section class="solari-chassis p-5 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 class="text-sm font-bold">${state.chartMode === 'countries' ? '2025/2026 Türkiye Çıkışlı Resmi Ret Oranları' : 'Kabul Puanınızı Etkileyen Faktörler'}</h2>
-                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${state.chartMode === 'countries' ? 'AB Türkiye ortalaması %14,6 · Başka ülkeye tıklayarak anında karşılaştırın' : 'Resmi baz orana vize geçmişiniz, finans ve evrak katkınız'}</p>
+                <h2 class="text-sm font-mono-dip font-bold uppercase tracking-wider text-[#efd291]">
+                  ${state.chartMode === 'countries' ? '2025/2026 TÜRKİYE ÇIKIŞLI RESMİ RET ORANLARI' : 'KABUL SKORUNUZU ETKİLEYEN FAKTÖRLER'}
+                </h2>
+                <p class="text-xs text-slate-400 mt-0.5">${state.chartMode === 'countries' ? 'AB Türkiye ortalaması %14,6 · Karşılaştırmak için ülkeye tıklayın' : 'Resmi baz orana vize damgalarınız, finans ve evrak katkınız'}</p>
               </div>
-              <div class="inline-flex p-1 rounded-xl bg-[var(--secondary)] border border-[var(--border)] self-start">
-                <button type="button" data-chart-mode="countries" class="text-xs font-semibold px-3 py-1 rounded-lg cursor-pointer ${state.chartMode === 'countries' ? 'bg-[var(--card)] text-[var(--foreground)] shadow-sm' : 'text-[var(--muted-foreground)]'}">Ülkeler</button>
-                <button type="button" data-chart-mode="factors" class="text-xs font-semibold px-3 py-1 rounded-lg cursor-pointer ${state.chartMode === 'factors' ? 'bg-[var(--card)] text-[var(--foreground)] shadow-sm' : 'text-[var(--muted-foreground)]'}">Kişisel Etki</button>
+              <div class="inline-flex p-1 rounded-lg bg-[#0a0c10] border border-[#2a3242] self-start">
+                <button type="button" data-chart-mode="countries" class="text-xs font-mono-dip px-3 py-1 rounded cursor-pointer ${state.chartMode === 'countries' ? 'bg-[#d4af63] text-[#0c0f14] font-bold' : 'text-slate-400'}">ÜLKELER</button>
+                <button type="button" data-chart-mode="factors" class="text-xs font-mono-dip px-3 py-1 rounded cursor-pointer ${state.chartMode === 'factors' ? 'bg-[#d4af63] text-[#0c0f14] font-bold' : 'text-slate-400'}">ETKİLER</button>
               </div>
             </div>
 
             ${state.chartMode === 'countries' ? renderCountrySvg(sorted) : `
-              <div class="divide-y divide-[var(--border)]">
+              <div class="divide-y divide-[#222a38]">
                 ${res.factors.map(f => {
                   const sign = f.isBase ? '' : (f.delta >= 0 ? '+' : '');
-                  const c = f.isBase ? 'var(--foreground)' : f.delta >= 0 ? 'var(--success)' : 'var(--error)';
+                  const c = f.isBase ? '#efd291' : f.delta >= 0 ? '#4ade80' : '#f87171';
                   return `
                     <div class="flex items-center justify-between gap-3 py-3 text-xs">
-                      <div><div class="font-semibold">${esc(f.label)}</div><div class="text-[var(--muted-foreground)]">${esc(f.note)}</div></div>
-                      <span class="font-bold tabular-nums px-2.5 py-1 rounded-lg shrink-0" style="color:${c}; background: color-mix(in srgb, ${c} 13%, transparent);">${sign}${f.delta}${f.isBase ? '%' : ' puan'}</span>
+                      <div><div class="font-semibold text-slate-100">${esc(f.label)}</div><div class="text-slate-400">${esc(f.note)}</div></div>
+                      <span class="flap-tile" style="color:${c};">${sign}${f.delta}${f.isBase ? '%' : ' puan'}</span>
                     </div>
                   `;
                 }).join('')}
@@ -1247,122 +1157,115 @@
     }
 
     function renderCountrySvg(sorted) {
-      const rowH = 32, padT = 4, padB = 26, labelW = 114, barMax = 368, rightW = 54;
+      const rowH = 31, padT = 4, padB = 26, labelW = 114, barMax = 370, rightW = 56;
       const totalW = labelW + barMax + rightW, svgH = padT + sorted.length * rowH + padB;
       const avgX = labelW + (14.6 / 55) * barMax;
       const rows = sorted.map((c, i) => {
         const y = padT + i * rowH, w = Math.max(8, (c.rate / 55) * barMax), sel = c.id === state.country;
-        const fill = sel ? 'var(--primary)' : c.rate <= 10 ? 'var(--success)' : c.rate <= 17 ? 'var(--warning)' : 'var(--error)';
+        const fill = sel ? '#d4af63' : c.rate <= 10 ? '#34d399' : c.rate <= 17 ? '#f0b341' : '#f87171';
         return `
           <g class="chart-row cursor-pointer" data-select-country="${c.id}">
-            ${sel ? `<rect x="0" y="${y + 1}" width="${totalW}" height="${rowH - 2}" rx="8" fill="var(--secondary)"></rect>` : ''}
-            <text x="10" y="${y + 20}" fill="var(--foreground)" font-weight="${sel ? '700' : '500'}">${esc(c.name)}</text>
-            <rect x="${labelW}" y="${y + 9}" width="${barMax}" height="14" rx="5" fill="var(--secondary)"></rect>
-            <rect x="${labelW}" y="${y + 9}" width="${w.toFixed(1)}" height="14" rx="5" fill="${fill}" opacity="${sel ? '1' : '0.84'}"></rect>
-            <text x="${labelW + w + 8}" y="${y + 20}" fill="var(--foreground)" font-weight="${sel ? '700' : '600'}">%${c.rate}</text>
+            ${sel ? `<rect x="0" y="${y + 1}" width="${totalW}" height="${rowH - 2}" rx="6" fill="#1b2230"></rect>` : ''}
+            <text x="10" y="${y + 20}" fill="${sel ? '#efd291' : '#cbd5e1'}" font-family="Inter" font-weight="${sel ? '700' : '500'}">${esc(c.name)}</text>
+            <rect x="${labelW}" y="${y + 9}" width="${barMax}" height="13" rx="4" fill="#171d29"></rect>
+            <rect x="${labelW}" y="${y + 9}" width="${w.toFixed(1)}" height="13" rx="4" fill="${fill}"></rect>
+            <text x="${labelW + w + 8}" y="${y + 20}" fill="${sel ? '#efd291' : '#e2e8f0'}" font-family="JetBrains Mono" font-weight="700">%${c.rate}</text>
           </g>
         `;
       }).join('');
-      return `<div class="w-full overflow-x-auto"><svg viewBox="0 0 ${totalW} ${svgH}" class="w-full min-w-[440px] h-auto">${rows}<line x1="${avgX.toFixed(1)}" y1="${padT}" x2="${avgX.toFixed(1)}" y2="${svgH - padB}" stroke="var(--muted-foreground)" stroke-dasharray="3 3" stroke-width="1.2"></line><text x="${avgX.toFixed(1)}" y="${svgH - 6}" text-anchor="middle" fill="var(--muted-foreground)">AB TR Ort. %14,6</text></svg></div>`;
+      return `<div class="w-full overflow-x-auto"><svg viewBox="0 0 ${totalW} ${svgH}" class="w-full min-w-[440px] h-auto">${rows}<line x1="${avgX.toFixed(1)}" y1="${padT}" x2="${avgX.toFixed(1)}" y2="${svgH - padB}" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1"></line><text x="${avgX.toFixed(1)}" y="${svgH - 6}" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono">AB TR ORT %14,6</text></svg></div>`;
     }
 
-    // STEP 4: TRAVEL DOCUMENT FOLIO (LUGGAGE PROGRESS & DRAG-DROP)
+    // STEP 4: MANILA CONSULAR DOCUMENT FOLDER
     function renderStep4(country, docs, docState, res) {
       const list = docs.filter(d => {
         const done = !!(docState[d.id] && (docState[d.id].checked || docState[d.id].fileName));
         return state.docFilter === 'pending' ? !done : state.docFilter === 'done' ? done : true;
       });
-
       return `
-        <section class="travel-folio step-enter">
-          <div class="p-5 sm:p-6 space-y-4 bg-[var(--secondary)]/45 border-b border-[var(--border)]">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <span class="w-10 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0">${ICONS.briefcase}</span>
+        <div class="animate-unfold">
+          <div class="folder-tab font-mono-dip">
+            <span>DOSYA NO: VEASA-${country.iso}-2026</span>
+            <span class="text-[#4c111d]">· ${res.done}/${res.total}</span>
+          </div>
+          <section class="manila-body">
+            <div class="p-5 sm:p-6 border-b border-[#d4c6ab] space-y-4 bg-[#e7dbc2]">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Seyahat Dosyası · Adım 4</div>
-                  <h1 class="text-xl sm:text-2xl font-bold">${esc(country.name)} Evrak Valiziniz</h1>
+                  <h1 class="font-serif-dip text-2xl sm:text-3xl font-bold text-[#1c1914]">${esc(country.name)} Konsolosluk Evrak Dosyası</h1>
+                  <p class="text-xs text-[#574e3e] mt-0.5">Belgeyi satıra sürükleyin veya Yükle’ye basın; otomatik <strong>TAMAM</strong> damgası vurulur ve kabul skorunuz (%${res.score}) artar.</p>
+                </div>
+                <div class="flex items-center gap-1.5 self-start sm:self-auto">
+                  ${[['all', 'Tümü'], ['pending', 'Eksikler'], ['done', 'Tamamlanan']].map(([k, l]) => `
+                    <button type="button" data-doc-filter="${k}" aria-pressed="${state.docFilter === k}" class="ink-choice text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer">${l}</button>
+                  `).join('')}
                 </div>
               </div>
-              <div class="flex items-center gap-1.5 self-start sm:self-auto">
-                ${[['all', 'Tümü'], ['pending', 'Eksikler'], ['done', 'Hazır']].map(([k, l]) => `
-                  <button type="button" data-doc-filter="${k}" aria-pressed="${state.docFilter === k}"
-                    class="pill-choice text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer">${l}</button>
-                `).join('')}
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs font-mono-dip text-[#4c3f2e]">
+                  <span>HAZIRLIK ORANI: %${res.docPct}</span>
+                  ${res.done > 0 ? `<button type="button" data-reset-docs="1" class="underline hover:text-[#9c2427] cursor-pointer">Dosyayı Sıfırla</button>` : ''}
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-[#d7cab0] overflow-hidden">
+                  <div class="h-full bg-[#195638] bar-anim" style="width:${res.docPct}%"></div>
+                </div>
               </div>
             </div>
 
-            <!-- Animated Flight Progress Track -->
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-semibold">${res.done} / ${res.total} belge hazır (%${res.docPct}) · Kabul ihtimaliniz: <strong>%${res.score}</strong></span>
-                ${res.done > 0 ? `<button type="button" data-reset-docs="1" class="text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer">Sıfırla</button>` : ''}
-              </div>
-              <div class="relative w-full h-3 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
-                <div class="h-full rounded-full bg-[var(--success)] bar-anim" style="width:${res.docPct}%"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="divide-y divide-[var(--border)]">
-            ${list.length === 0 ? `<div class="p-8 text-center text-xs text-[var(--muted-foreground)]">Bu filtrede belge bulunmuyor.</div>` : list.map(d => {
-              const entry = docState[d.id] || {};
-              const done = !!(entry.checked || entry.fileName);
-              const open = state.expandedDoc === d.id;
-              return `
-                <div class="doc-row p-4 transition" data-doc-id="${d.id}">
-                  <div class="flex items-center gap-3">
-                    <button type="button" class="doc-check-btn w-5 h-5 rounded-md border flex items-center justify-center shrink-0 cursor-pointer transition ${done ? 'bg-[var(--success)] border-[var(--success)] text-white' : 'border-[var(--border)] bg-[var(--background)]'}" data-doc-id="${d.id}">
-                      ${done ? ICONS.check : ''}
-                    </button>
-                    <button type="button" class="doc-toggle flex-1 min-w-0 text-left cursor-pointer" data-doc-id="${d.id}">
-                      <div class="flex items-center gap-2">
-                        <span class="text-sm font-medium truncate ${done ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${esc(d.title)}</span>
-                        ${d.critical && !done ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full shrink-0" style="background: color-mix(in srgb, var(--error) 12%, transparent); color: var(--error);">Zorunlu</span>` : ''}
-                      </div>
-                    </button>
-                    <div class="flex items-center gap-2 shrink-0">
-                      ${entry.fileName ? `
-                        <span class="inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)] max-w-[170px]">
-                          <span class="text-[var(--success)]">${ICONS.check}</span>
-                          <span class="truncate font-medium" title="${esc(entry.fileName)}">${esc(entry.fileName)}</span>
-                          <button type="button" class="remove-file text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer" data-doc-id="${d.id}">${ICONS.x}</button>
-                        </span>
-                      ` : `
-                        <button type="button" class="upload-btn btn-secondary text-xs font-semibold px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 cursor-pointer" data-doc-id="${d.id}">
-                          ${ICONS.upload}<span>Yükle</span>
-                        </button>
-                      `}
-                      <button type="button" class="doc-toggle text-[var(--muted-foreground)] hover:text-[var(--foreground)] p-1 cursor-pointer" data-doc-id="${d.id}">
-                        ${open ? ICONS.chevronUp : ICONS.chevronDown}
+            <div class="divide-y divide-[#d9cdb4]">
+              ${list.length === 0 ? `<div class="p-8 text-center text-xs text-[#5a564c]">Bu filtrede evrak bulunmuyor.</div>` : list.map(d => {
+                const entry = docState[d.id] || {}, done = !!(entry.checked || entry.fileName), open = state.expandedDoc === d.id;
+                return `
+                  <div class="doc-row p-4 transition" data-doc-id="${d.id}">
+                    <div class="flex items-center gap-3">
+                      <button type="button" class="doc-check-btn w-5 h-5 rounded border flex items-center justify-center shrink-0 cursor-pointer ${done ? 'bg-[#195638] border-[#195638] text-white' : 'border-[#a99b82] bg-white/70'}" data-doc-id="${d.id}">
+                        ${done ? ICONS.check : ''}
                       </button>
-                    </div>
-                  </div>
-                  ${open ? `
-                    <div class="mt-3 ml-8 pt-3 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                      <p class="text-[var(--muted-foreground)]">${esc(d.tip)}</p>
-                      <div class="flex items-center gap-3 shrink-0">
-                        ${entry.dataUrl ? `<a href="${entry.dataUrl}" download="${esc(entry.fileName)}" class="text-[var(--link)] hover:underline">İndir (${fmtSize(entry.fileSize)})</a>` : ''}
-                        <a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline inline-flex items-center gap-1">Resmi Kaynak ${ICONS.ext}</a>
+                      <button type="button" class="doc-toggle flex-1 min-w-0 text-left cursor-pointer" data-doc-id="${d.id}">
+                        <div class="flex items-center gap-2">
+                          <span class="text-sm font-semibold truncate ${done ? 'line-through text-[#7a7160]' : 'text-[#1c1914]'}">${esc(d.title)}</span>
+                          ${d.critical && !done ? `<span class="text-xs font-mono-dip font-bold px-1.5 py-0.5 rounded bg-[#9c2427]/12 text-[#9c2427] shrink-0">ZORUNLU</span>` : ''}
+                        </div>
+                      </button>
+                      <div class="flex items-center gap-2 shrink-0">
+                        ${entry.fileName ? `
+                          <span class="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded bg-white/80 border border-[#cbbba0] max-w-[170px]">
+                            <span class="text-[#195638] font-bold">TAMAM</span>
+                            <span class="truncate text-[#3b3428]" title="${esc(entry.fileName)}">${esc(entry.fileName)}</span>
+                            <button type="button" class="remove-file text-[#7a7160] hover:text-[#9c2427] cursor-pointer" data-doc-id="${d.id}">${ICONS.x}</button>
+                          </span>
+                        ` : `
+                          <button type="button" class="upload-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#171a20] text-[#f3ede0] hover:bg-[#4c111d] inline-flex items-center gap-1.5 cursor-pointer transition" data-doc-id="${d.id}">
+                            ${ICONS.upload}<span>Yükle</span>
+                          </button>
+                        `}
+                        <button type="button" class="doc-toggle text-[#574e3e] p-1 cursor-pointer" data-doc-id="${d.id}">${open ? ICONS.up : ICONS.down}</button>
                       </div>
                     </div>
-                  ` : ''}
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </section>
+                    ${open ? `
+                      <div class="mt-3 ml-8 pt-2.5 border-t border-dashed border-[#cbbba0] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                        <p class="text-[#4a4234]">${esc(d.tip)}</p>
+                        <div class="flex items-center gap-3 shrink-0">
+                          ${entry.dataUrl ? `<a href="${entry.dataUrl}" download="${esc(entry.fileName)}" class="text-[#19355c] font-semibold hover:underline">İndir (${fmtSize(entry.fileSize)})</a>` : ''}
+                          <a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" class="text-[#4c111d] font-semibold hover:underline inline-flex items-center gap-1">Resmi Kaynak ${ICONS.ext}</a>
+                        </div>
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
       `;
     }
 
-    // STEP 5: AIRPORT DEPARTURE BOARD — VEASA LIVE RADAR (ZERO TELEGRAM MENTION!)
+    // STEP 5: SOLARI MECHANICAL AIRPORT DEPARTURE BOARD (ZERO TELEGRAM MENTION!)
     function renderStep5(country) {
       ensureRadarPolling();
-      const a = country.apptInfo;
-      const qc = state.quickCopy;
+      const a = country.apptInfo, qc = state.quickCopy;
       const bookmarkletHref = buildAutofillBookmarklet(qc);
       const filledCount = Object.values(qc).filter(v => String(v || '').trim().length > 0).length;
-
       const filtered = radar.alerts.filter(item => {
         if (radarFilter === 'tr') return item.isTurkey;
         if (radarFilter === 'country') return item.countryId === country.id;
@@ -1371,94 +1274,69 @@
       }).slice(0, 15);
 
       return `
-        <div class="step-enter space-y-6">
-
-          <!-- AIRPORT DEPARTURE BOARD: VEASA LIVE RADAR -->
-          <section class="departure-board">
-            <div class="px-5 py-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0">${ICONS.radar}</span>
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 radar-dot"></span>
-                    <h1 class="text-base sm:text-lg font-bold tracking-wide uppercase font-mono">VEASA CANLI RANDEVU RADARI</h1>
-                  </div>
-                  <p class="text-xs text-slate-400 mt-0.5 font-mono">
-                    ${radar.stats.totalSources || 52} kaynak izleniyor · ${radar.updatedAt ? `Son tarama: ${fmtRelTime(radar.updatedAt)}` : 'Her 10 dk otomatik tarama'}
-                  </p>
+        <div class="animate-unfold space-y-6">
+          <section class="solari-chassis">
+            <div class="px-5 py-4 border-b border-[#232b3a] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#0e121a]">
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-blink"></span>
+                  <h1 class="font-mono-dip text-base sm:text-lg font-bold tracking-[0.14em] text-[#f0b341]">VEASA CANLI RANDEVU PANOSU</h1>
                 </div>
+                <p class="font-mono-dip text-xs text-slate-400 mt-1">
+                  ${radar.stats.totalSources || 52} KAYNAK TARANIYOR · ${radar.updatedAt ? `SON TARAMA: ${fmtRelTime(radar.updatedAt).toUpperCase()}` : 'OTOMATİK TARAMA AKTİF'}
+                </p>
               </div>
               <div class="flex items-center gap-2 self-start sm:self-auto">
-                <button type="button" id="refresh-radar-btn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 cursor-pointer transition">
-                  ${radar.loading ? 'Taranıyor...' : 'Şimdi Yenile'}
+                <button type="button" id="refresh-radar-btn" class="btn-desk text-xs font-mono-dip px-3 py-1.5 rounded-lg cursor-pointer">
+                  ${radar.loading ? 'TARANIYOR...' : 'YENİLE'}
                 </button>
-                <a href="${esc(a.portalUrl)}" target="_blank" rel="noopener noreferrer"
-                  class="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 inline-flex items-center gap-1.5 transition">
-                  <span>Resmi Portal</span>${ICONS.ext}
+                <a href="${esc(a.portalUrl)}" target="_blank" rel="noopener noreferrer" class="btn-brass text-xs font-mono-dip px-3.5 py-1.5 rounded-lg inline-flex items-center gap-1.5">
+                  <span>RESMİ PORTAL</span>${ICONS.ext}
                 </a>
               </div>
             </div>
 
-            <!-- Board Filter Strip -->
-            <div class="px-5 py-3 bg-slate-900/70 border-b border-slate-800 flex items-center gap-2 flex-wrap">
+            <div class="px-5 py-3 bg-[#0a0d13] border-b border-[#1f2634] flex items-center gap-2 flex-wrap">
               ${[
-                ['tr', `Türkiye Çıkışlı (${radar.alerts.filter(x => x.isTurkey).length})`],
-                ['country', `Sadece ${country.name}`],
-                ['open', `Açık Slotlar (${radar.alerts.filter(x => x.status === 'open').length})`],
-                ['all', `Tüm Radar (${radar.alerts.length})`]
-              ].map(([k, lbl]) => `
-                <button type="button" data-radar-filter="${k}"
-                  class="text-xs font-mono font-semibold px-3 py-1 rounded-lg border cursor-pointer transition ${radarFilter === k ? 'bg-amber-400 text-slate-950 border-amber-400' : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:border-slate-500'}">
-                  ${esc(lbl)}
-                </button>
+                ['tr', `TÜRKİYE (${radar.alerts.filter(x => x.isTurkey).length})`],
+                ['country', `${country.name.toUpperCase()}`],
+                ['open', `AÇIK SLOTLAR (${radar.alerts.filter(x => x.status === 'open').length})`],
+                ['all', `TÜM RADAR (${radar.alerts.length})`]
+              ].map(([k, l]) => `
+                <button type="button" data-radar-filter="${k}" class="text-xs font-mono-dip px-3 py-1 rounded border cursor-pointer transition ${radarFilter === k ? 'bg-[#f0b341] text-[#0c0f14] border-[#f0b341] font-bold' : 'bg-[#141923] text-slate-300 border-[#283142] hover:border-[#d4af63]'}">${esc(l)}</button>
               `).join('')}
             </div>
 
-            <!-- Board Rows -->
             <div class="p-4 sm:p-5">
-              ${radar.error ? `
-                <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300">${esc(radar.error)}</div>
-              ` : filtered.length === 0 ? `
-                <div class="p-6 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-xs text-slate-400">
-                  ${radar.loading ? 'Randevu radarı taranıyor...' : 'Bu filtrede şu an aktif randevu hareketi görünmüyor. "Türkiye Çıkışlı" veya "Tüm Radar" filtresine geçebilirsiniz.'}
+              ${radar.error ? `<div class="p-4 rounded-xl bg-[#121722] border border-[#252f42] text-xs font-mono-dip text-slate-300">${esc(radar.error)}</div>` : filtered.length === 0 ? `
+                <div class="p-6 rounded-xl bg-[#10141e] border border-[#222a38] text-center text-xs font-mono-dip text-slate-400">
+                  ${radar.loading ? 'PANODAKİ SLOTLAR TARANIYOR...' : 'BU FİLTREDE ŞU AN AKTİF SLOT GÖRÜNMÜYOR. TÜRKİYE VEYA TÜM RADAR SEKMESİNE BAKIN.'}
                 </div>
               ` : `
-                <div class="divide-y divide-slate-800/90 max-h-96 overflow-y-auto pr-1">
+                <div class="divide-y divide-[#1d2433] max-h-96 overflow-y-auto pr-1">
                   ${filtered.map(item => {
                     const isOpen = item.status === 'open';
-                    const isClosed = item.status === 'closed';
-                    const pillCls = isOpen
-                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                      : isClosed
-                        ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
-                        : 'bg-sky-500/20 text-sky-300 border-sky-500/40';
-                    const pillText = isOpen ? 'SLOT AÇILDI' : isClosed ? 'DOLDU' : 'HAREKET';
-                    const matchedCountry = COUNTRIES.find(c => c.id === item.countryId);
-                    const portalHref = matchedCountry ? matchedCountry.apptInfo.portalUrl : a.portalUrl;
+                    const matched = COUNTRIES.find(c => c.id === item.countryId);
+                    const href = matched ? matched.apptInfo.portalUrl : a.portalUrl;
                     return `
                       <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                        <div class="space-y-1 min-w-0">
+                        <div class="space-y-1.5 min-w-0">
                           <div class="flex items-center gap-2 flex-wrap">
-                            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded border ${pillCls}">${pillText}</span>
-                            <span class="text-sm font-bold text-white">${esc(item.countryName)}</span>
-                            <span class="text-xs font-mono text-amber-300">${esc(item.city)}</span>
-                            <span class="text-xs text-slate-400">· ${esc(item.center)}</span>
+                            <span class="flap-tile text-xs" style="color:${isOpen ? '#4ade80' : '#f87171'};">${isOpen ? 'AÇILDI' : 'DOLDU'}</span>
+                            <span class="flap-tile text-xs text-white">${esc(item.countryName.toUpperCase())}</span>
+                            <span class="flap-tile text-xs text-[#f0b341]">${esc(item.city.toUpperCase())}</span>
+                            ${item.earliestDate ? `<span class="flap-tile text-xs text-emerald-300">TARİH: ${esc(item.earliestDate)}</span>` : ''}
                           </div>
-                          <div class="flex items-center gap-3 flex-wrap text-xs text-slate-300">
-                            <span>${esc(item.category)}</span>
-                            ${item.earliestDate ? `<span class="font-mono font-bold text-emerald-300">En Yakın Tarih: ${esc(item.earliestDate)}</span>` : ''}
-                            ${item.confirmations > 1 ? `<span class="text-slate-400">· ${item.confirmations} kaynak doğruladı</span>` : ''}
+                          <div class="text-xs font-mono-dip text-slate-400">
+                            ${esc(item.center)} · ${esc(item.category)}${item.confirmations > 1 ? ` · ${item.confirmations} KAYNAK DOĞRULADI` : ''}
                           </div>
                         </div>
                         <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-                          <div class="text-left sm:text-right font-mono">
-                            <div class="text-xs font-semibold text-amber-300">${fmtRelTime(item.detectedAt)}</div>
+                          <div class="text-left sm:text-right font-mono-dip">
+                            <div class="text-xs font-bold text-[#f0b341]">${fmtRelTime(item.detectedAt)}</div>
                             <div class="text-xs text-slate-400">${fmtClock(item.detectedAt)}</div>
                           </div>
-                          <a href="${esc(portalHref)}" target="_blank" rel="noopener noreferrer"
-                            class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 inline-flex items-center gap-1">
-                            <span>Git</span>${ICONS.ext}
-                          </a>
+                          <a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="btn-desk text-xs font-mono-dip px-2.5 py-1.5 rounded inline-flex items-center gap-1">GİT ${ICONS.ext}</a>
                         </div>
                       </div>
                     `;
@@ -1468,64 +1346,53 @@
             </div>
           </section>
 
-          <!-- VEASA AUTOFILL & SAFE TIMER CARD -->
-          <section class="boarding-pass p-5 space-y-5">
+          <!-- AUTOFILL & TIMER ON DARK DESK -->
+          <section class="solari-chassis p-5 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 class="text-sm font-bold">Veasa Tek Tıkla Form Doldurucu (iDATA · VFS · BLS · VIDEX)</h2>
-                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Randevu açıldığında oturum süresi dolmadan formu saniyeler içinde doldurun. Verileriniz sadece tarayıcınızda saklanır.</p>
+                <h2 class="font-mono-dip text-sm font-bold text-[#efd291] uppercase tracking-wider">VEASA HIZLI FORM DOLDURUCU (iDATA · VFS · BLS · VIDEX)</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Randevu açıldığında oturum düşmeden formu saniyeler içinde doldurur. Bilgiler yalnızca kendi tarayıcınızda saklanır.</p>
               </div>
-              <span id="qc-filled-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--secondary)] border border-[var(--border)]">${filledCount} / 10 alan</span>
+              <span id="qc-filled-badge" class="flap-tile text-xs text-[#efd291]">${filledCount}/10</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               ${[
-                ['firstName', 'Ad', 'AHMET'], ['lastName', 'Soyad', 'YILMAZ'],
-                ['passportNo', 'Pasaport No', 'U12345678'], ['passportExpiry', 'Pasaport Bitiş', '15.08.2032'],
-                ['birthDate', 'Doğum Tarihi', '10.05.1992'], ['tcNo', 'T.C. Kimlik No', '11 haneli'],
-                ['email', 'E-posta', 'ad@ornek.com'], ['phone', 'Telefon', '+90 5XX XXX XX XX'],
-                ['departDate', 'Gidiş Tarihi', '12.06.2026'], ['returnDate', 'Dönüş Tarihi', '19.06.2026']
-              ].map(([field, label, ph]) => `
+                ['firstName', 'AD', 'AHMET'], ['lastName', 'SOYAD', 'YILMAZ'],
+                ['passportNo', 'PASAPORT NO', 'U12345678'], ['passportExpiry', 'PASAPORT BİTİŞ', '15.08.2032'],
+                ['birthDate', 'DOĞUM TARİHİ', '10.05.1992'], ['tcNo', 'T.C. KİMLİK NO', '11 haneli'],
+                ['email', 'E-POSTA', 'ad@ornek.com'], ['phone', 'TELEFON', '+90 5XX XXX XX XX'],
+                ['departDate', 'GİDİŞ TARİHİ', '12.06.2026'], ['returnDate', 'DÖNÜŞ TARİHİ', '19.06.2026']
+              ].map(([f, l, ph]) => `
                 <div class="space-y-1">
-                  <label class="text-xs text-[var(--muted-foreground)]">${label}</label>
+                  <label class="font-mono-dip text-xs text-slate-400">${l}</label>
                   <div class="flex items-center gap-1.5">
-                    <input type="text" data-qc="${field}" value="${esc(qc[field] || '')}" placeholder="${ph}"
-                      class="flex-1 min-w-0 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-3 py-2" />
-                    <button type="button" data-copy-qc="${field}" class="btn-secondary p-2 rounded-lg shrink-0 cursor-pointer" title="Kopyala">${ICONS.copy}</button>
+                    <input type="text" data-qc="${f}" value="${esc(qc[f] || '')}" placeholder="${ph}"
+                      class="flex-1 min-w-0 text-xs font-mono-dip rounded-lg border border-[#2a3345] bg-[#0b0e14] text-slate-100 px-3 py-2 focus:outline-none focus:border-[#d4af63]" />
+                    <button type="button" data-copy-qc="${f}" class="btn-desk p-2 rounded-lg shrink-0 cursor-pointer" title="Kopyala">${ICONS.copy}</button>
                   </div>
                 </div>
               `).join('')}
             </div>
 
-            <div class="ticket-tear pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="text-xs text-[var(--muted-foreground)]">
-                Mavi butonu tarayıcınızın <strong>Yer İmleri çubuğuna sürükleyin</strong>; resmi form sayfasındayken tıklayıp saniyeler içinde doldurun.
-              </div>
+            <div class="pt-4 border-t border-[#222a38] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="text-xs text-slate-400">Altın butonu tarayıcınızın <strong class="text-slate-200">Yer İmleri çubuğuna sürükleyin</strong>; resmi form sayfasında tıklayıp saniyeler içinde doldurun.</div>
               <div class="flex items-center gap-2 shrink-0 flex-wrap">
-                <a id="bookmarklet-drag-link" href="${bookmarkletHref}" onclick="event.preventDefault();" draggable="true"
-                  class="btn-primary text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 cursor-grab">
-                  ${ICONS.shield}<span>Veasa Oto-Doldur</span>
-                </a>
-                <button type="button" id="copy-bookmarklet-btn" class="btn-secondary text-xs font-medium px-3 py-2 rounded-xl inline-flex items-center gap-1.5 cursor-pointer">
-                  ${ICONS.copy}<span>Kopyala</span>
-                </button>
+                <a id="bookmarklet-drag-link" href="${bookmarkletHref}" onclick="event.preventDefault();" draggable="true" class="btn-brass text-xs px-3.5 py-2 rounded-lg inline-flex items-center gap-1.5 cursor-grab">VEASA OTO-DOLDUR</a>
+                <button type="button" id="copy-bookmarklet-btn" class="btn-desk text-xs px-3 py-2 rounded-lg inline-flex items-center gap-1.5 cursor-pointer">${ICONS.copy}<span>Kopyala</span></button>
               </div>
             </div>
 
-            <!-- Safe Interval Chime Timer -->
-            <div class="pt-4 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-xs font-semibold">Güvenli Kontrol Hatırlatıcısı:</span>
+            <div class="pt-4 border-t border-[#222a38] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-mono-dip text-slate-400 mr-1">GÜVENLİ ARALIK:</span>
                 ${[15, 30, 45, 60].map(m => `
-                  <button type="button" data-set-interval="${m}" aria-pressed="${state.apptInterval === m}"
-                    class="pill-choice text-xs font-medium px-2.5 py-1 rounded-lg cursor-pointer">${m} dk</button>
+                  <button type="button" data-set-interval="${m}" class="text-xs font-mono-dip px-2.5 py-1 rounded border cursor-pointer ${state.apptInterval === m ? 'bg-[#d4af63] text-[#0c0f14] border-[#d4af63] font-bold' : 'bg-[#141923] text-slate-300 border-[#283142]'}">${m} dk</button>
                 `).join('')}
               </div>
               <div class="flex items-center gap-2">
-                <span id="appt-timer-readout" class="text-base font-mono font-bold px-3 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)]">${fmtCountdown(timerRemaining)}</span>
-                <button type="button" id="toggle-timer-btn" class="${timerRunning ? 'btn-secondary' : 'btn-primary'} text-xs font-semibold px-3.5 py-2 rounded-xl cursor-pointer">
-                  ${timerRunning ? 'Durdur' : 'Başlat'}
-                </button>
+                <span id="appt-timer-readout" class="flap-tile text-base text-[#f0b341]">${fmtCountdown(timerRemaining)}</span>
+                <button type="button" id="toggle-timer-btn" class="${timerRunning ? 'btn-desk' : 'btn-brass'} text-xs font-mono-dip px-3.5 py-2 rounded-lg cursor-pointer">${timerRunning ? 'DURDUR' : 'BAŞLAT'}</button>
               </div>
             </div>
           </section>
@@ -1533,65 +1400,71 @@
       `;
     }
 
-    // STEP 6: AIR-MAIL CONSULAR DOSSIER
+    // STEP 6: WAX-SEALED DIPLOMATIC STATIONERY
     function renderStep6(country, res) {
       const letter = buildLetter(country, state.profile);
       return `
-        <div class="step-enter space-y-6">
-          <div class="airmail-frame">
-            <div class="airmail-inner p-5 sm:p-6 space-y-5">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
-                <div>
-                  <div class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--primary)]">PAR AVION · KONSOLOSLUK DOSYASI · ADIM 6</div>
-                  <h1 class="text-xl sm:text-2xl font-bold mt-0.5">${esc(country.name)} Kabul Rehberi &amp; Niyet Mektubu</h1>
-                </div>
-                <button id="copy-letter-btn" type="button" class="btn-primary text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 cursor-pointer">
+        <article class="stationery animate-unfold">
+          <div class="airmail-stripe"></div>
+          <div class="p-5 sm:p-8 space-y-6 relative">
+            <!-- Red Consular Wax Seal SVG -->
+            <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[#d5cab3] pb-4">
+              <div>
+                <div class="font-mono-dip text-xs uppercase tracking-[0.22em] text-[#9c2427] font-bold">PAR AVION · KONSOLOSLUK DOSYASI</div>
+                <h1 class="font-serif-dip text-2xl sm:text-3xl font-bold text-[#171a20] mt-1">${esc(country.name)} Kabul Stratejisi &amp; Niyet Mektubu</h1>
+              </div>
+              <svg width="56" height="56" viewBox="0 0 64 64" class="shrink-0" aria-hidden="true">
+                <circle cx="32" cy="32" r="28" fill="#8b1d24" stroke="#611016" stroke-width="2"/>
+                <circle cx="32" cy="32" r="21" fill="none" stroke="#e5b869" stroke-width="1.2" stroke-dasharray="2 2"/>
+                <text x="32" y="36" text-anchor="middle" fill="#f4dcb0" font-family="Cormorant Garamond" font-weight="700" style="font-size:13px;">VEASA</text>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-white/60 border border-[#d5cab3] space-y-2.5">
+                <div class="font-mono-dip text-xs font-bold uppercase tracking-wider text-[#195638]">Kabul Oranını Artıran Kurallar</div>
+                <ul class="space-y-2 text-xs text-[#22252a]">${country.tips.map(t => `<li class="flex items-start gap-2"><span class="text-[#195638] mt-0.5 shrink-0">${ICONS.check}</span><span>${esc(t)}</span></li>`).join('')}</ul>
+              </div>
+              <div class="p-4 rounded-xl bg-white/60 border border-[#d5cab3] space-y-2.5">
+                <div class="font-mono-dip text-xs font-bold uppercase tracking-wider text-[#9c2427]">En Sık Ret Nedenleri</div>
+                <div class="space-y-2.5">${country.pitfalls.map(p => `<div><div class="text-xs font-bold text-[#9c2427]">${esc(p.title)}</div><p class="text-xs text-[#4f4b42]">${esc(p.desc)}</p></div>`).join('')}</div>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs font-mono-dip text-[#5a564c]">NİYET MEKTUBU (${esc(res.visaLabels.join(' + '))})</div>
+                <button id="copy-letter-btn" type="button" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-[#171a20] text-[#efd291] hover:bg-[#4c111d] inline-flex items-center gap-1.5 cursor-pointer transition">
                   ${ICONS.copy}<span>Mektubu Kopyala</span>
                 </button>
               </div>
+              <textarea id="cover-letter" rows="10" class="w-full text-xs font-mono-dip rounded-xl border border-[#cfc4ac] bg-white/80 text-[#171a20] p-4 leading-relaxed">${esc(letter)}</textarea>
+            </div>
 
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="p-4 rounded-2xl bg-[var(--secondary)]/60 border border-[var(--border)] space-y-2.5">
-                  <div class="flex items-center gap-2 text-sm font-bold"><span class="text-[var(--success)]">${ICONS.shield}</span>Kabul Oranını Artıran İpuçları</div>
-                  <ul class="space-y-2 text-xs">${country.tips.map(t => `<li class="flex items-start gap-2"><span class="text-[var(--success)] mt-0.5 shrink-0">${ICONS.check}</span><span>${esc(t)}</span></li>`).join('')}</ul>
-                </div>
-                <div class="p-4 rounded-2xl bg-[var(--secondary)]/60 border border-[var(--border)] space-y-2.5">
-                  <div class="flex items-center gap-2 text-sm font-bold"><span class="text-[var(--error)]">${ICONS.alert}</span>En Sık Ret Nedenleri</div>
-                  <div class="space-y-2.5">${country.pitfalls.map(p => `<div><div class="text-xs font-bold text-[var(--error)]">${esc(p.title)}</div><p class="text-xs text-[var(--muted-foreground)]">${esc(p.desc)}</p></div>`).join('')}</div>
-                </div>
+            <div class="pt-4 border-t border-dashed border-[#c7bba3] space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-mono-dip font-bold uppercase tracking-wider text-[#171a20]">Doğrulanmış Resmi Kaynaklar</span>
+                <span class="text-[#5a564c]">${esc(country.statSource)}</span>
               </div>
-
-              <div class="space-y-2">
-                <div class="text-xs font-semibold text-[var(--muted-foreground)]">Kişiselleştirilmiş İngilizce Niyet Mektubu (${res.visaLabels.join(' + ')})</div>
-                <textarea id="cover-letter" rows="10" class="w-full text-xs font-mono rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] p-3.5 leading-relaxed">${esc(letter)}</textarea>
-              </div>
-
-              <div class="pt-4 border-t border-[var(--border)] space-y-2">
-                <div class="flex items-center justify-between text-xs">
-                  <span class="font-bold">Doğrulanmış Resmi Kaynaklar</span>
-                  <span class="text-[var(--muted-foreground)]">${esc(country.statSource)}</span>
-                </div>
-                <div class="divide-y divide-[var(--border)]">
-                  ${country.urls.map(u => `
-                    <a href="${esc(u.url)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between py-2 text-xs text-[var(--link)] hover:underline">
-                      <span>${esc(u.label)}</span>
-                      <span class="inline-flex items-center gap-1">Resmi Sayfa ${ICONS.ext}</span>
-                    </a>
-                  `).join('')}
-                </div>
+              <div class="divide-y divide-[#dfd5c0]">
+                ${country.urls.map(u => `
+                  <a href="${esc(u.url)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between py-2 text-xs font-semibold text-[#19355c] hover:underline">
+                    <span>${esc(u.label)}</span>
+                    <span class="inline-flex items-center gap-1">Resmi Sayfa ${ICONS.ext}</span>
+                  </a>
+                `).join('')}
               </div>
             </div>
           </div>
-        </div>
+          <div class="airmail-stripe"></div>
+        </article>
       `;
     }
 
     function buildLetter(country, p) {
       const fullName = [state.quickCopy.firstName || '', state.quickCopy.lastName || ''].join(' ').trim();
-      const name = fullName || '[Adınız Soyadınız]';
-      const pass = state.quickCopy.passportNo || '[Pasaport No]';
-      const depart = state.quickCopy.departDate || '[Gidiş Tarihi]';
-      const ret = state.quickCopy.returnDate || '[Dönüş Tarihi]';
+      const name = fullName || '[Adınız Soyadınız]', pass = state.quickCopy.passportNo || '[Pasaport No]';
+      const depart = state.quickCopy.departDate || '[Gidiş Tarihi]', ret = state.quickCopy.returnDate || '[Dönüş Tarihi]';
       const emp = {
         employee: 'I am employed full-time in Türkiye with approved annual leave for this trip (employment letter, SGK records, and payslips enclosed).',
         owner: 'I own a registered business in Türkiye (company registration, tax plate, and financial statements enclosed).',
@@ -1604,126 +1477,66 @@
       if (p.visas.includes('usa')) visaParts.push('a valid/previous US B1/B2 visa');
       if (p.visas.includes('uk')) visaParts.push('a UK visitor visa');
       if (p.visas.includes('canada')) visaParts.push('a Canadian visitor visa');
-      const travelHistoryLine = visaParts.length ? `\nI have an established international travel record, including ${visaParts.join(', ')}, all used in full compliance with immigration rules.` : '';
+      const travelLine = visaParts.length ? `\nI have an established international travel record, including ${visaParts.join(', ')}, all used in full compliance with immigration rules.` : '';
       const cascadeLine = (country.region === 'Schengen' && p.visas.includes('schengen')) ? ' In accordance with European Commission Decision C(2025) 4694, I kindly request consideration for a longer-validity multiple-entry Schengen visa.' : '';
-      return `To the Visa Section, Consulate of ${country.name} in Türkiye\n\nSubject: Short-Stay Visa Application — ${name} (Passport: ${pass})\n\nDear Visa Officer,\n\nI am applying for a visitor visa to travel to ${country.name} from ${depart} to ${ret}. ${emp}${travelHistoryLine}${cascadeLine}\n\nAll travel, accommodation, and daily expenses are fully covered by my enclosed financial funds. I confirm my strong ties to Türkiye and my commitment to return before the visa expires.\n\nSincerely,\n${name} · ${state.quickCopy.phone || '[Telefon]'} · ${state.quickCopy.email || '[E-posta]'}`;
+      return `To the Visa Section, Consulate of ${country.name} in Türkiye\n\nSubject: Short-Stay Visa Application — ${name} (Passport: ${pass})\n\nDear Visa Officer,\n\nI am applying for a visitor visa to travel to ${country.name} from ${depart} to ${ret}. ${emp}${travelLine}${cascadeLine}\n\nAll travel, accommodation, and daily expenses are fully covered by my enclosed financial funds. I confirm my strong ties to Türkiye and my commitment to return before the visa expires.\n\nSincerely,\n${name} · ${state.quickCopy.phone || '[Telefon]'} · ${state.quickCopy.email || '[E-posta]'}`;
     }
 
-    // =========================================================================
-    // EVENTS
-    // =========================================================================
-    function goStep(s) {
-      state.step = Math.max(1, Math.min(6, s));
-      save(); render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    function goStep(s) { state.step = Math.max(1, Math.min(6, s)); save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
-    document.querySelectorAll('.stepper-item').forEach(b => b.addEventListener('click', () => goStep(Number(b.dataset.goto))));
+    document.querySelectorAll('.rail-tab').forEach(b => b.addEventListener('click', () => goStep(Number(b.dataset.goto))));
     document.getElementById('btn-prev').addEventListener('click', () => goStep(state.step - 1));
     document.getElementById('btn-next').addEventListener('click', () => goStep(state.step === 6 ? 1 : state.step + 1));
 
-    const host = document.getElementById('step-host');
-
-    host.addEventListener('input', e => {
-      const field = e.target.dataset && e.target.dataset.qc;
-      if (field) {
-        state.quickCopy[field] = e.target.value;
-        save();
-        const link = document.getElementById('bookmarklet-drag-link');
-        if (link) link.setAttribute('href', buildAutofillBookmarklet(state.quickCopy));
-        const badge = document.getElementById('qc-filled-badge');
-        if (badge) badge.textContent = `${Object.values(state.quickCopy).filter(v => String(v || '').trim().length > 0).length} / 10 alan`;
+    const stage = document.getElementById('stage');
+    stage.addEventListener('input', e => {
+      const f = e.target.dataset && e.target.dataset.qc;
+      if (f) {
+        state.quickCopy[f] = e.target.value; save();
+        const link = document.getElementById('bookmarklet-drag-link'); if (link) link.setAttribute('href', buildAutofillBookmarklet(state.quickCopy));
+        const b = document.getElementById('qc-filled-badge'); if (b) b.textContent = `${Object.values(state.quickCopy).filter(v => String(v || '').trim().length > 0).length}/10`;
       }
     });
 
-    host.addEventListener('click', async e => {
+    stage.addEventListener('click', async e => {
       const cBtn = e.target.closest('[data-select-country]');
       if (cBtn) { state.country = cBtn.dataset.selectCountry; state.expandedDoc = null; save(); render(); return; }
-
       const vBtn = e.target.closest('[data-toggle-visa]');
-      if (vBtn) {
-        const id = vBtn.dataset.toggleVisa, idx = state.profile.visas.indexOf(id);
-        if (idx >= 0) state.profile.visas.splice(idx, 1); else state.profile.visas.push(id);
-        save(); render(); return;
-      }
-
+      if (vBtn) { const id = vBtn.dataset.toggleVisa, i = state.profile.visas.indexOf(id); if (i >= 0) state.profile.visas.splice(i, 1); else state.profile.visas.push(id); save(); render(); return; }
       if (e.target.closest('[data-clear-visas]')) { state.profile.visas = []; save(); render(); return; }
-
       const pBtn = e.target.closest('[data-set-profile]');
       if (pBtn) { state.profile[pBtn.dataset.setProfile] = pBtn.dataset.val; save(); render(); return; }
-
       const cmBtn = e.target.closest('[data-chart-mode]');
       if (cmBtn) { state.chartMode = cmBtn.dataset.chartMode; save(); render(); return; }
-
       const fBtn = e.target.closest('[data-doc-filter]');
       if (fBtn) { state.docFilter = fBtn.dataset.docFilter; save(); render(); return; }
-
       if (e.target.closest('[data-reset-docs]')) { delete state.docs[state.country]; save(); render(); return; }
-
       const chk = e.target.closest('.doc-check-btn');
-      if (chk) {
-        const id = chk.dataset.docId;
-        state.docs[state.country] = state.docs[state.country] || {};
-        const prev = state.docs[state.country][id] || {};
-        state.docs[state.country][id] = (prev.checked || prev.fileName) ? { checked: false } : { ...prev, checked: true };
-        save(); render(); return;
-      }
-
+      if (chk) { const id = chk.dataset.docId; state.docs[state.country] = state.docs[state.country] || {}; const prev = state.docs[state.country][id] || {}; state.docs[state.country][id] = (prev.checked || prev.fileName) ? { checked: false } : { ...prev, checked: true }; save(); render(); return; }
       const up = e.target.closest('.upload-btn');
       if (up) { uploadDocId = up.dataset.docId; const p = document.getElementById('file-picker'); p.value = ''; p.click(); return; }
-
       const rm = e.target.closest('.remove-file');
       if (rm) { if (state.docs[state.country]) delete state.docs[state.country][rm.dataset.docId]; save(); render(); return; }
-
       const tg = e.target.closest('.doc-toggle');
       if (tg) { state.expandedDoc = state.expandedDoc === tg.dataset.docId ? null : tg.dataset.docId; render(); return; }
-
       if (e.target.closest('#refresh-radar-btn')) { fetchRadar(false); return; }
-
       const rfBtn = e.target.closest('[data-radar-filter]');
       if (rfBtn) { radarFilter = rfBtn.dataset.radarFilter; render(); return; }
-
       const cpQc = e.target.closest('[data-copy-qc]');
-      if (cpQc) {
-        const val = state.quickCopy[cpQc.dataset.copyQc] || ''; if (!val) return;
-        try { await navigator.clipboard.writeText(val); } catch {}
-        const orig = cpQc.innerHTML; cpQc.innerHTML = ICONS.check;
-        setTimeout(() => { cpQc.innerHTML = orig; }, 1100);
-        return;
-      }
-
+      if (cpQc) { const val = state.quickCopy[cpQc.dataset.copyQc] || ''; if (!val) return; try { await navigator.clipboard.writeText(val); } catch {} const o = cpQc.innerHTML; cpQc.innerHTML = ICONS.check; setTimeout(() => { cpQc.innerHTML = o; }, 1100); return; }
       const cpBm = e.target.closest('#copy-bookmarklet-btn');
-      if (cpBm) {
-        try { await navigator.clipboard.writeText(buildAutofillBookmarklet(state.quickCopy)); } catch {}
-        const sp = cpBm.querySelector('span'); if (sp) sp.textContent = 'Kopyalandı';
-        setTimeout(() => { if (sp) sp.textContent = 'Kopyala'; }, 1400);
-        return;
-      }
-
+      if (cpBm) { try { await navigator.clipboard.writeText(buildAutofillBookmarklet(state.quickCopy)); } catch {} const sp = cpBm.querySelector('span'); if (sp) sp.textContent = 'Kopyalandı'; setTimeout(() => { if (sp) sp.textContent = 'Kopyala'; }, 1400); return; }
       if (e.target.closest('#toggle-timer-btn')) { toggleTimer(); return; }
-
       const intBtn = e.target.closest('[data-set-interval]');
       if (intBtn) { state.apptInterval = Number(intBtn.dataset.setInterval); if (!timerRunning) timerRemaining = state.apptInterval * 60; save(); render(); return; }
-
       const cpLet = e.target.closest('#copy-letter-btn');
-      if (cpLet) {
-        const txt = document.getElementById('cover-letter').value;
-        try { await navigator.clipboard.writeText(txt); } catch { document.getElementById('cover-letter').select(); document.execCommand('copy'); }
-        const sp = cpLet.querySelector('span'); if (sp) sp.textContent = 'Kopyalandı';
-        setTimeout(() => { if (sp) sp.textContent = 'Mektubu Kopyala'; }, 1500);
-      }
+      if (cpLet) { const txt = document.getElementById('cover-letter').value; try { await navigator.clipboard.writeText(txt); } catch { document.getElementById('cover-letter').select(); document.execCommand('copy'); } const sp = cpLet.querySelector('span'); if (sp) sp.textContent = 'Kopyalandı'; setTimeout(() => { if (sp) sp.textContent = 'Mektubu Kopyala'; }, 1500); }
     });
 
-    host.addEventListener('dragover', e => { const r = e.target.closest('.doc-row'); if (!r) return; e.preventDefault(); r.classList.add('drop-active'); });
-    host.addEventListener('dragleave', e => { const r = e.target.closest('.doc-row'); if (r) r.classList.remove('drop-active'); });
-    host.addEventListener('drop', e => {
-      const r = e.target.closest('.doc-row'); if (!r) return; e.preventDefault(); r.classList.remove('drop-active');
-      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) attachFile(r.dataset.docId, f);
-    });
-
-    document.getElementById('file-picker').addEventListener('change', e => {
-      const f = e.target.files && e.target.files[0]; if (f && uploadDocId) attachFile(uploadDocId, f); uploadDocId = null;
-    });
+    stage.addEventListener('dragover', e => { const r = e.target.closest('.doc-row'); if (!r) return; e.preventDefault(); r.classList.add('drop-active'); });
+    stage.addEventListener('dragleave', e => { const r = e.target.closest('.doc-row'); if (r) r.classList.remove('drop-active'); });
+    stage.addEventListener('drop', e => { const r = e.target.closest('.doc-row'); if (!r) return; e.preventDefault(); r.classList.remove('drop-active'); const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) attachFile(r.dataset.docId, f); });
+    document.getElementById('file-picker').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (f && uploadDocId) attachFile(uploadDocId, f); uploadDocId = null; });
 
     function attachFile(docId, file) {
       state.docs[state.country] = state.docs[state.country] || {};
