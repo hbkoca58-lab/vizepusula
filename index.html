@@ -43,22 +43,6 @@
         --chart-2: #38bdf8;
       }
     }
-    :root[data-theme="dark"] {
-      --background: #0b1120;
-      --card: #111a2e;
-      --border: #23304c;
-      --foreground: #f1f5f9;
-      --muted-foreground: #94a3b8;
-      --primary: #3b82f6;
-      --primary-foreground: #ffffff;
-      --secondary: #18233c;
-      --secondary-foreground: #e2e8f0;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --error: #f87171;
-      --link: #60a5fa;
-      --chart-2: #38bdf8;
-    }
     body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
 
     * { box-sizing: border-box; }
@@ -697,12 +681,19 @@
         city: 'istanbul'
       },
       quickCopy: {
-        fullName: '',
+        firstName: '',
+        lastName: '',
         passportNo: '',
+        birthDate: '',
+        passportExpiry: '',
+        tcNo: '',
         email: '',
         phone: '',
-        targetDate: ''
+        departDate: '',
+        returnDate: ''
       },
+      apptInterval: 30,
+      apptLogs: {},
       docs: {}
     };
 
@@ -719,6 +710,7 @@
             visas: Array.isArray(s.profile && s.profile.visas) ? s.profile.visas : []
           },
           quickCopy: { ...defState.quickCopy, ...(s.quickCopy || {}) },
+          apptLogs: s.apptLogs || {},
           docs: s.docs || {}
         };
       } catch { return structuredClone(defState); }
@@ -1349,22 +1341,119 @@
       `;
     }
 
-    // STEP 5: APPOINTMENT ASSISTANT (NEW!)
+    // =========================================================================
+    // HUMAN-IN-THE-LOOP AUTOFILL BOOKMARKLET & SAFE REMINDER TIMER
+    // =========================================================================
+    function buildAutofillBookmarklet(qc) {
+      const payload = {
+        fn: (qc.firstName || '').trim(),
+        ln: (qc.lastName || '').trim(),
+        full: [qc.firstName || '', qc.lastName || ''].join(' ').trim(),
+        pp: (qc.passportNo || '').trim(),
+        bd: (qc.birthDate || '').trim(),
+        pe: (qc.passportExpiry || '').trim(),
+        tc: (qc.tcNo || '').trim(),
+        em: (qc.email || '').trim(),
+        ph: (qc.phone || '').trim(),
+        dp: (qc.departDate || '').trim(),
+        rt: (qc.returnDate || '').trim()
+      };
+      const fnBody = `(function(){var d=${JSON.stringify(payload)};var setter=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;var filled=0;function setVal(el,val){if(!val||el.disabled||el.readOnly)return;setter.call(el,val);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));el.dispatchEvent(new Event('blur',{bubbles:true}));el.style.outline='2px solid #059669';el.style.outlineOffset='1px';filled++;}function hint(el){var t=[el.name,el.id,el.placeholder,el.getAttribute('aria-label'),el.autocomplete].join(' ');if(el.id){var lb=document.querySelector('label[for="'+CSS.escape(el.id)+'"]');if(lb)t+=' '+lb.textContent;}var p=el.closest('label');if(p)t+=' '+p.textContent;return t.toLowerCase();}document.querySelectorAll('input').forEach(function(el){var tp=(el.type||'text').toLowerCase();if(['hidden','submit','button','checkbox','radio','file','password','image'].indexOf(tp)>=0)return;if(!el.offsetParent)return;var h=hint(el);if(/captcha|turnstile|otp|code|kod|guvenlik|dogrulama/.test(h))return;if(/e-?mail|eposta|e-posta/.test(h)||tp==='email'){setVal(el,d.em);}else if(/phone|tel|gsm|mobile|cep/.test(h)||tp==='tel'){setVal(el,d.ph);}else if(/pass.*exp|bitis|gecerlilik|expiry/.test(h)){setVal(el,d.pe);}else if(/passport|pasaport|belge.*no/.test(h)){setVal(el,d.pp);}else if(/tc|tckn|kimlik|national.*id/.test(h)){setVal(el,d.tc);}else if(/birth|dogum|dob/.test(h)){setVal(el,d.bd);}else if(/return|donus/.test(h)){setVal(el,d.rt);}else if(/depart|travel|gidis|seyahat/.test(h)){setVal(el,d.dp);}else if(/sur.*name|last.*name|soyad|family/.test(h)){setVal(el,d.ln);}else if(/first.*name|given.*name|\bad\b|adiniz|isim/.test(h)&&!/soy/.test(h)){setVal(el,d.fn);}else if(/full.*name|ad.*soyad/.test(h)){setVal(el,d.full);}});var b=document.createElement('div');b.textContent='VizePusula: '+filled+' alan dolduruldu. CAPTCHA ve onayı siz tamamlayın.';b.style.cssText='position:fixed;bottom:18px;right:18px;z-index:2147483647;background:#0f172a;color:#fff;padding:12px 16px;border-radius:12px;font:600 13px/1.4 system-ui,sans-serif;box-shadow:0 10px 25px rgba(0,0,0,0.3);';document.body.appendChild(b);setTimeout(function(){b.remove();},4500);})();`;
+      return 'javascript:' + encodeURIComponent(fnBody);
+    }
+
+    let timerHandle = null;
+    let timerRemaining = (state.apptInterval || 30) * 60;
+    let timerRunning = false;
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(660, ctx.currentTime + 0.25);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.45);
+      } catch {}
+    }
+
+    function fmtCountdown(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerDom() {
+      const el = document.getElementById('appt-timer-readout');
+      if (el) el.textContent = fmtCountdown(timerRemaining);
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+        timerRunning = false;
+        render();
+        return;
+      }
+      if ('Notification' in window && Notification.permission === 'default') {
+        try { Notification.requestPermission(); } catch {}
+      }
+      if (timerRemaining <= 0) timerRemaining = (state.apptInterval || 30) * 60;
+      timerRunning = true;
+      timerHandle = setInterval(() => {
+        timerRemaining--;
+        if (timerRemaining <= 0) {
+          clearInterval(timerHandle);
+          timerHandle = null;
+          timerRunning = false;
+          timerRemaining = (state.apptInterval || 30) * 60;
+          playChime();
+          const c = getCountry();
+          if ('Notification' in window && Notification.permission === 'granted') {
+            try { new Notification(`VizePusula — ${c.name} Randevu Kontrol Zamanı`, { body: `${c.apptInfo.portalName} sayfasını güvenli aralıkla kontrol edebilirsiniz.` }); } catch {}
+          }
+          render();
+          return;
+        }
+        updateTimerDom();
+      }, 1000);
+      render();
+    }
+
+    function updateBookmarkletHref() {
+      const link = document.getElementById('bookmarklet-drag-link');
+      if (link) link.setAttribute('href', buildAutofillBookmarklet(state.quickCopy));
+      const filledCount = Object.values(state.quickCopy).filter(v => String(v || '').trim().length > 0).length;
+      const badge = document.getElementById('qc-filled-badge');
+      if (badge) badge.textContent = `${filledCount} / 10 alan hazır`;
+    }
+
+    // STEP 5: APPOINTMENT COCKPIT + HUMAN-IN-THE-LOOP AUTOFILL
     function renderStep5(country) {
       const a = country.apptInfo;
       const qc = state.quickCopy;
+      const logs = (state.apptLogs[country.id] || []).slice(0, 6);
       const diffColor = country.apptDifficulty === 'Kolay' || country.apptDifficulty === 'Randevusuz'
         ? 'var(--success)'
         : country.apptDifficulty === 'Orta' ? 'var(--warning)' : 'var(--error)';
+      const bookmarkletHref = buildAutofillBookmarklet(qc);
+      const filledCount = Object.values(qc).filter(v => String(v || '').trim().length > 0).length;
 
       return `
         <div class="step-fade space-y-6">
           <div class="space-y-1.5">
-            <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">${esc(country.name)} Randevu Asistanı</h1>
-            <p class="text-sm text-[var(--muted-foreground)]">Resmi randevu portalı, kota açılış düzeni ve slot yakaladığınızda saniyeler içinde doldurmanız için hızlı kopyalama kartı.</p>
+            <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">${esc(country.name)} Randevu Kokpiti &amp; Oto-Doldur</h1>
+            <p class="text-sm text-[var(--muted-foreground)]">Bilgilerinizi bir kez buraya kaydedin; resmi portalda tek tıkla otomatik doldurun, güvenli aralık sayacıyla IP engeli yemeden takip edin.</p>
           </div>
 
-          <!-- Official Portal & Release Window -->
+          <!-- 1. Official Portal & Anti-Kick Checklist -->
           <section class="surface-card rounded-2xl p-5 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-center gap-3">
@@ -1395,26 +1484,46 @@
               </div>
             </div>
 
-            <div class="space-y-2 pt-1">
-              <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Randevu Yakalama Taktikleri</div>
-              <ul class="space-y-2 text-xs text-[var(--foreground)]">
-                ${a.tactics.map(t => `<li class="flex items-start gap-2"><span class="text-[var(--success)] mt-0.5 shrink-0">${ICONS.check}</span><span>${esc(t)}</span></li>`).join('')}
-              </ul>
+            <!-- Session-drop prevention -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs">
+              ${[
+                ['Sistemden Atılmamak İçin', 'Tek tarayıcı sekmesi kullanın; VPN, proxy ve reklam engelleyiciyi (AdBlock) portalda kapalı tutun.'],
+                ['Oturum Süresi Dolmadan', 'Ön ödeme kartınız ve 3D Secure telefonunuz elde olsun; aşağıdaki Oto-Doldur ile formu 1 saniyede doldurun.']
+              ].map(([t, d]) => `
+                <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
+                  <div class="font-semibold text-[var(--foreground)]">${t}</div>
+                  <p class="text-[var(--muted-foreground)] mt-0.5">${d}</p>
+                </div>
+              `).join('')}
             </div>
+
+            <ul class="space-y-1.5 text-xs text-[var(--foreground)] pt-1">
+              ${a.tactics.map(t => `<li class="flex items-start gap-2"><span class="text-[var(--success)] mt-0.5 shrink-0">${ICONS.check}</span><span>${esc(t)}</span></li>`).join('')}
+            </ul>
           </section>
 
-          <!-- Fast-Fill Quick Copy Card (for when a slot opens!) -->
+          <!-- 2. Human-in-the-Loop Autofill Bookmarklet -->
           <section class="surface-card rounded-2xl p-5 space-y-4">
-            <div>
-              <h2 class="text-sm font-semibold">Hızlı Randevu Doldurma Kartı</h2>
-              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Bilgileriniz yalnızca bu tarayıcıda saklanır. Kota açıldığında vakit kaybetmeden tek tıkla kopyalayıp resmi portala yapıştırabilirsiniz.</p>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-semibold">1. Kişisel Oto-Doldur Asistanı (iDATA · VFS · BLS · VIDEX)</h2>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Verileriniz yalnızca kendi tarayıcınızda kalır. Resmi portalda forma geldiğinizde tek tıkla doldurur, CAPTCHA ve onayı siz yaparsınız.</p>
+              </div>
+              <span id="qc-filled-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)]">${filledCount} / 10 alan hazır</span>
             </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               ${[
-                ['fullName', 'Ad Soyad (Pasaporttaki gibi)', 'ÖR. AHMET YILMAZ'],
+                ['firstName', 'Ad (Pasaporttaki gibi)', 'AHMET'],
+                ['lastName', 'Soyad (Pasaporttaki gibi)', 'YILMAZ'],
                 ['passportNo', 'Pasaport Numarası', 'U12345678'],
+                ['passportExpiry', 'Pasaport Bitiş Tarihi', '15.08.2032'],
+                ['birthDate', 'Doğum Tarihi', '10.05.1992'],
+                ['tcNo', 'T.C. Kimlik No (Opsiyonel)', '11 haneli'],
                 ['email', 'E-posta Adresi', 'ad@ornek.com'],
-                ['phone', 'Telefon Numarası', '+90 5XX XXX XX XX']
+                ['phone', 'Telefon Numarası', '+90 5XX XXX XX XX'],
+                ['departDate', 'Planlanan Gidiş Tarihi', '12.06.2026'],
+                ['returnDate', 'Planlanan Dönüş Tarihi', '19.06.2026']
               ].map(([field, label, ph]) => `
                 <div class="space-y-1">
                   <label class="text-xs text-[var(--muted-foreground)]">${label}</label>
@@ -1428,8 +1537,77 @@
                 </div>
               `).join('')}
             </div>
+
+            <!-- Draggable Bookmarklet Action Box -->
+            <div class="surface-tint rounded-xl p-4 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-0.5">
+                  <div class="text-xs font-semibold text-[var(--foreground)]">Tarayıcı Yer İmi Aracınız Hazır</div>
+                  <p class="text-xs text-[var(--muted-foreground)]">Mavi butonu tarayıcınızın <strong>Yer İmleri (Bookmarks) çubuğuna sürükleyip bırakın</strong>. iDATA / VFS / BLS formundayken ona tıklayın.</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0 flex-wrap">
+                  <a id="bookmarklet-drag-link" href="${bookmarkletHref}" onclick="event.preventDefault();" draggable="true"
+                    class="btn-primary text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 cursor-grab"
+                    title="Yer imleri çubuğuna sürükleyip bırakın">
+                    ${ICONS.shield}
+                    <span>VizePusula Oto-Doldur</span>
+                  </a>
+                  <button type="button" id="copy-bookmarklet-btn" class="btn-secondary text-xs font-medium px-3 py-2 rounded-xl inline-flex items-center gap-1.5 cursor-pointer">
+                    ${ICONS.copy}
+                    <span>Kodu Kopyala</span>
+                  </button>
+                </div>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">
+                Not: Bu araç yalnızca kendi doldurduğunuz kişisel alanları yazar; CAPTCHA, giriş doğrulaması veya onay butonuna dokunmaz.
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Safe Interval Check Reminder & Log -->
+          <section class="surface-card rounded-2xl p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-sm font-semibold">2. Güvenli Aralık Kontrol Zamanlayıcısı &amp; Günlük</h2>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Sık sayfa yenilemek VFS/iDATA’da IP engeline yol açar. Güvenli aralık seçin; süre dolunca sesli/masaüstü uyarı verir.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span id="appt-timer-readout" class="text-lg font-bold tabular-nums px-3 py-1 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">${fmtCountdown(timerRemaining)}</span>
+                <button type="button" id="toggle-timer-btn" class="${timerRunning ? 'btn-secondary' : 'btn-primary'} text-xs font-semibold px-3.5 py-2 rounded-xl cursor-pointer">
+                  ${timerRunning ? 'Durdur' : 'Hatırlatıcıyı Başlat'}
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border)]">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs text-[var(--muted-foreground)] mr-1">Kontrol Aralığı:</span>
+                ${[15, 30, 45, 60].map(m => `
+                  <button type="button" data-set-interval="${m}" aria-pressed="${state.apptInterval === m}"
+                    class="pill-choice text-xs font-medium px-2.5 py-1 rounded-lg cursor-pointer">${m} dk</button>
+                `).join('')}
+              </div>
+
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" data-log-check="Boşluk Yok" class="btn-secondary text-xs font-medium px-2.5 py-1.5 rounded-lg cursor-pointer">Kontrol: Boşluk Yok</button>
+                <button type="button" data-log-check="Boşluk Görüldü" class="btn-secondary text-xs font-medium px-2.5 py-1.5 rounded-lg cursor-pointer" style="color: var(--warning);">Boşluk Görüldü</button>
+                <button type="button" data-log-check="Randevu Alındı" class="btn-secondary text-xs font-medium px-2.5 py-1.5 rounded-lg cursor-pointer" style="color: var(--success);">Randevu Alındı</button>
+              </div>
+            </div>
+
+            ${logs.length ? `
+              <div class="divide-y divide-[var(--border)] border-t border-[var(--border)] pt-1">
+                ${logs.map(l => `
+                  <div class="flex items-center justify-between py-2 text-xs">
+                    <span class="font-medium" style="color:${l.status === 'Randevu Alındı' ? 'var(--success)' : l.status === 'Boşluk Görüldü' ? 'var(--warning)' : 'var(--foreground)'}">${esc(l.status)}</span>
+                    <span class="text-[var(--muted-foreground)] tabular-nums">${esc(l.time)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
             <p class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
-              Not: VFS, iDATA, BLS ve ABD portalları CAPTCHA ve kimlik doğrulaması kullandığı için otomatik bot ile randevu kapmak mümkün değildir (hesap engeline yol açar). Bu ekran resmi portalda en hızlı ve hatasız başvuruyu yapmanız için tasarlanmıştır.
+              Şeffaflık notu: iDATA, VFS ve BLS siteleri Cloudflare Turnstile ve CAPTCHA kullandığı için arka planda otomatik slot kovalayan botlar çalışmaz ve hesabınızı/pasaportunuzu engelletebilir. Bu kokpit, <strong>insan + hızlı oto-doldur + güvenli zamanlayıcı</strong> ile en güvenli ve hızlı sonucu almanız için tasarlanmıştır.
             </p>
           </section>
         </div>
@@ -1506,8 +1684,11 @@
     }
 
     function buildLetter(country, p) {
-      const name = state.quickCopy.fullName || '[Adınız Soyadınız]';
+      const fullName = [state.quickCopy.firstName || '', state.quickCopy.lastName || ''].join(' ').trim();
+      const name = fullName || '[Adınız Soyadınız]';
       const pass = state.quickCopy.passportNo || '[Pasaport No]';
+      const depart = state.quickCopy.departDate || '[Gidiş Tarihi]';
+      const ret = state.quickCopy.returnDate || '[Dönüş Tarihi]';
       const emp = {
         employee: 'I am employed full-time in Türkiye with approved annual leave for this trip (employment letter, SGK records, and payslips enclosed).',
         owner: 'I own a registered business in Türkiye (company registration, tax plate, and financial statements enclosed).',
@@ -1536,7 +1717,7 @@ Subject: Short-Stay Visa Application — ${name} (Passport: ${pass})
 
 Dear Visa Officer,
 
-I am applying for a visitor visa to travel to ${country.name} from [Gidiş Tarihi] to [Dönüş Tarihi]. ${emp}${travelHistoryLine}${cascadeLine}
+I am applying for a visitor visa to travel to ${country.name} from ${depart} to ${ret}. ${emp}${travelHistoryLine}${cascadeLine}
 
 All travel, accommodation, and daily expenses are fully covered by my enclosed financial funds. I confirm my strong ties to Türkiye and my commitment to return before the visa expires.
 
@@ -1570,6 +1751,7 @@ ${name} · ${state.quickCopy.phone || '[Telefon]'} · ${state.quickCopy.email ||
       if (field) {
         state.quickCopy[field] = e.target.value;
         save();
+        updateBookmarkletHref();
       }
     });
 
@@ -1631,6 +1813,38 @@ ${name} · ${state.quickCopy.phone || '[Telefon]'} · ${state.quickCopy.email ||
         cpQc.innerHTML = ICONS.check;
         setTimeout(() => { cpQc.innerHTML = orig; }, 1100);
         return;
+      }
+
+      const cpBm = e.target.closest('#copy-bookmarklet-btn');
+      if (cpBm) {
+        const code = buildAutofillBookmarklet(state.quickCopy);
+        try { await navigator.clipboard.writeText(code); } catch {}
+        const sp = cpBm.querySelector('span');
+        if (sp) sp.textContent = 'Kopyalandı';
+        setTimeout(() => { if (sp) sp.textContent = 'Kodu Kopyala'; }, 1500);
+        return;
+      }
+
+      if (e.target.closest('#toggle-timer-btn')) {
+        toggleTimer();
+        return;
+      }
+
+      const intBtn = e.target.closest('[data-set-interval]');
+      if (intBtn) {
+        state.apptInterval = Number(intBtn.dataset.setInterval);
+        if (!timerRunning) timerRemaining = state.apptInterval * 60;
+        save(); render(); return;
+      }
+
+      const logBtn = e.target.closest('[data-log-check]');
+      if (logBtn) {
+        const now = new Date();
+        const ts = now.toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+        state.apptLogs[state.country] = state.apptLogs[state.country] || [];
+        state.apptLogs[state.country].unshift({ status: logBtn.dataset.logCheck, time: ts });
+        state.apptLogs[state.country] = state.apptLogs[state.country].slice(0, 10);
+        save(); render(); return;
       }
 
       const cpLet = e.target.closest('#copy-letter-btn');
