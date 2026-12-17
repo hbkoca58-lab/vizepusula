@@ -44,13 +44,24 @@
       min-height: 100vh;
     }
 
-    /* Smoked Leather Diplomatic Desk Background */
+    /* Living Cartographic Flight-Map Desk Background */
     body {
+      background-color: #080b10;
       background-image:
-        radial-gradient(900px 500px at 50% -120px, rgba(212, 175, 99, 0.11), transparent 68%),
-        radial-gradient(600px 420px at 90% 100%, rgba(76, 17, 29, 0.22), transparent 65%),
-        radial-gradient(500px 380px at 6% 85%, rgba(25, 53, 92, 0.16), transparent 65%);
+        radial-gradient(1000px 540px at 50% -140px, rgba(212, 175, 99, 0.14), transparent 68%),
+        radial-gradient(640px 440px at 92% 96%, rgba(92, 20, 34, 0.28), transparent 62%),
+        radial-gradient(560px 420px at 8% 84%, rgba(25, 53, 92, 0.22), transparent 64%);
       background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    .world-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.42;
     }
 
     .font-serif-dip { font-family: 'Cormorant Garamond', Georgia, serif; }
@@ -58,15 +69,15 @@
 
     /* Gold Foil Text */
     .gold-foil {
-      background: linear-gradient(135deg, #b89146 0%, #f3d999 48%, #c99f51 100%);
+      background: linear-gradient(135deg, #b89146 0%, #f7e1a7 45%, #c99f51 78%, #f3d999 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     /* Keyframe Animations */
     @keyframes pageUnfold {
-      0% { opacity: 0; transform: perspective(1100px) rotateX(4deg) translateY(18px); }
-      100% { opacity: 1; transform: perspective(1100px) rotateX(0deg) translateY(0); }
+      0% { opacity: 0; transform: perspective(1200px) rotateX(5deg) translateY(22px) scale(0.985); }
+      100% { opacity: 1; transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1); }
     }
     @keyframes slamStamp {
       0% { opacity: 0; transform: scale(2.1) rotate(-22deg); filter: blur(1px); }
@@ -86,11 +97,114 @@
       0%, 100% { opacity: 1; }
       50% { opacity: 0.35; }
     }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 48; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes radarSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes bookOpen {
+      0% { transform: perspective(600px) rotateY(0deg); }
+      100% { transform: perspective(600px) rotateY(-135deg); }
+    }
+    @keyframes scanBar {
+      0% { transform: translateY(-28px); opacity: 0.2; }
+      50% { opacity: 1; }
+      100% { transform: translateY(28px); opacity: 0.2; }
+    }
+    @keyframes sealPress {
+      0% { transform: scale(1.7); opacity: 0; }
+      65% { transform: scale(0.92); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes subtlePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 99, 0.45); }
+      60% { box-shadow: 0 0 0 10px rgba(212, 175, 99, 0); }
+    }
 
-    .animate-unfold { animation: pageUnfold 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+    .animate-unfold { animation: pageUnfold 0.46s cubic-bezier(0.22, 1, 0.36, 1); }
     .animate-stamp { animation: slamStamp 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .animate-plane { animation: planeGlide 4.2s ease-in-out infinite; }
     .animate-blink { animation: flapBlink 1.8s ease-in-out infinite; }
+    .route-dash { stroke-dasharray: 6 6; animation: dashFlow 2.8s linear infinite; }
+    .radar-spin { animation: radarSpin 1.1s linear infinite; }
+    .book-leaf { transform-origin: left center; animation: bookOpen 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .scan-beam { animation: scanBar 0.55s ease-in-out infinite alternate; }
+    .seal-press { animation: sealPress 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .waypoint-active-ring { animation: subtlePulse 2.2s infinite; }
+
+    /* Cinematic Step Transition Overlay */
+    #veasa-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(7, 10, 15, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    #veasa-loader.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Flight-Path Journey Bar */
+    .journey-shell {
+      position: relative;
+      background: linear-gradient(180deg, rgba(20, 25, 34, 0.86), rgba(12, 15, 22, 0.9));
+      border: 1px solid rgba(212, 175, 99, 0.22);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .journey-plane-marker {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      transition: left 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 0 8px rgba(239, 210, 145, 0.75));
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    /* Embossed Passenger Arrival Card (Step 5 Form) */
+    .arrival-card {
+      background: var(--paper);
+      color: var(--paper-ink);
+      border-radius: 18px;
+      border: 1px solid #cfc4ac;
+      box-shadow: 0 28px 56px -20px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+      background-image: repeating-linear-gradient(0deg, rgba(143, 114, 57, 0.03) 0 1px, transparent 1px 28px);
+    }
+    .dip-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px solid #bfb49d;
+      color: #171a20;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 2px;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .dip-input:focus {
+      outline: none;
+      border-bottom-color: #4c111d;
+      background: rgba(212, 175, 99, 0.1);
+    }
+    .dip-input::placeholder {
+      color: #9b917d;
+      font-weight: 400;
+    }
 
     /* =====================================================================
        1. PHYSICAL AIRLINE BOARDING PASS
@@ -124,7 +238,7 @@
       width: 24px;
       height: 24px;
       border-radius: 9999px;
-      background: var(--desk-bg);
+      background: #080b10;
       box-shadow: inset 0 0 0 1px rgba(212, 175, 99, 0.25);
     }
     .bp-perforation-v::before { top: -13px; }
@@ -309,25 +423,26 @@
       background: repeating-linear-gradient(135deg, #9c2427 0 14px, transparent 14px 22px, #19355c 22px 36px, transparent 36px 44px);
     }
 
-    /* Desk Action Buttons */
+    /* Sculptural Desk Action Buttons */
     .btn-brass {
-      background: linear-gradient(180deg, #e3c178 0%, #c69d4c 100%);
-      color: #16120a;
-      border: 1px solid #f2d99b;
+      background: linear-gradient(180deg, #ebd08f 0%, #c69b49 100%);
+      color: #141008;
+      border: 1px solid #f7e2ad;
       font-weight: 700;
-      box-shadow: 0 8px 20px -6px rgba(212, 175, 99, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      transition: transform 0.14s ease, filter 0.14s ease;
+      box-shadow: 0 10px 24px -6px rgba(212, 175, 99, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease, box-shadow 0.18s ease;
     }
-    .btn-brass:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-brass:hover { filter: brightness(1.06); transform: translateY(-2px); box-shadow: 0 14px 28px -6px rgba(212, 175, 99, 0.62); }
     .btn-brass:active { transform: translateY(1px); }
 
     .btn-desk {
-      background: #171d28;
+      background: rgba(20, 26, 36, 0.88);
       color: #e5e0d5;
-      border: 1px solid #2c3547;
-      transition: background-color 0.14s ease, border-color 0.14s ease;
+      border: 1px solid #2e384b;
+      backdrop-filter: blur(8px);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.14s ease;
     }
-    .btn-desk:hover { background: #202838; border-color: var(--gold-dim); }
+    .btn-desk:hover { background: #20293a; border-color: var(--gold); transform: translateY(-1px); }
 
     .gauge-anim { transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
     .bar-anim { transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -337,59 +452,155 @@
 </head>
 <body class="antialiased min-w-0">
 
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-8">
+  <!-- LIVING ANIMATED WORLD FLIGHT-MAP BACKGROUND -->
+  <div class="world-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+      <defs>
+        <linearGradient id="arcGold" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#d4af63" stop-opacity="0.05"/>
+          <stop offset="50%" stop-color="#efd291" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#d4af63" stop-opacity="0.05"/>
+        </linearGradient>
+      </defs>
+      <!-- Subtle cartographic longitude/latitude curves -->
+      <g stroke="#2a3548" stroke-width="0.7" fill="none" opacity="0.55">
+        <ellipse cx="720" cy="450" rx="680" ry="340"/>
+        <ellipse cx="720" cy="450" rx="520" ry="340"/>
+        <ellipse cx="720" cy="450" rx="340" ry="340"/>
+        <ellipse cx="720" cy="450" rx="160" ry="340"/>
+        <line x1="0" y1="220" x2="1440" y2="220"/>
+        <line x1="0" y1="450" x2="1440" y2="450"/>
+        <line x1="0" y1="680" x2="1440" y2="680"/>
+      </g>
+      <!-- Animated Flight Arcs radiating from IST -->
+      <path id="flightArc1" d="M 860 440 Q 620 220 310 340" fill="none" stroke="url(#arcGold)" stroke-width="1.4" class="route-dash"/>
+      <path id="flightArc2" d="M 860 440 Q 740 280 560 250" fill="none" stroke="url(#arcGold)" stroke-width="1.2" class="route-dash"/>
+      <path id="flightArc3" d="M 860 440 Q 1040 480 1210 560" fill="none" stroke="url(#arcGold)" stroke-width="1.2" class="route-dash"/>
+      <!-- Glowing origin & destination beacons -->
+      <circle cx="860" cy="440" r="4" fill="#efd291"/>
+      <circle cx="860" cy="440" r="11" fill="none" stroke="#d4af63" stroke-opacity="0.45"/>
+      <circle cx="310" cy="340" r="3" fill="#d4af63"/>
+      <circle cx="560" cy="250" r="3" fill="#d4af63"/>
+      <circle cx="1210" cy="560" r="3" fill="#d4af63"/>
+      <!-- Tiny glowing plane gliding along Transatlantic arc -->
+      <circle r="3.2" fill="#f7e1a7">
+        <animateMotion dur="14s" repeatCount="indefinite" path="M 860 440 Q 620 220 310 340"/>
+      </circle>
+      <circle r="2.6" fill="#efd291">
+        <animateMotion dur="10s" repeatCount="indefinite" path="M 860 440 Q 740 280 560 250"/>
+      </circle>
+    </svg>
+  </div>
 
-    <!-- TOP DIPLOMATIC DESK BAR -->
-    <header class="mb-6 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-3.5">
-          <!-- Gold-Emblem Crest -->
-          <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
-               style="background: linear-gradient(145deg, #4c111d, #2d0810); border: 1px solid rgba(212,175,99,0.55); box-shadow: 0 8px 20px -6px rgba(0,0,0,0.7);">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#efd291" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"/>
-              <path d="M3 12h18"/>
-              <path d="M12 3a14 14 0 0 1 0 18"/>
-              <path d="M12 3a14 14 0 0 0 0 18"/>
-            </svg>
-          </div>
+  <!-- CINEMATIC STEP TRANSITION OVERLAY -->
+  <div id="veasa-loader" aria-hidden="true">
+    <div id="veasa-loader-inner" class="text-center space-y-4 px-6"></div>
+  </div>
+
+  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-8">
+
+    <!-- BESPOKE VEASA BRAND + ANIMATED FLIGHT-PATH JOURNEY BAR -->
+    <header class="mb-7 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- Custom Winged-V Luxury Monogram Logo -->
+        <a href="#top" onclick="event.preventDefault(); goStep(1);" class="inline-flex items-center gap-4 group">
+          <svg width="52" height="52" viewBox="0 0 64 64" fill="none" class="shrink-0 drop-shadow-[0_8px_18px_rgba(212,175,99,0.32)] transition-transform duration-300 group-hover:scale-105">
+            <defs>
+              <linearGradient id="veasaGold" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f7e2ab"/>
+                <stop offset="50%" stop-color="#d4af63"/>
+                <stop offset="100%" stop-color="#8f6b29"/>
+              </linearGradient>
+              <linearGradient id="veasaBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#5a1523"/>
+                <stop offset="100%" stop-color="#1b080e"/>
+              </linearGradient>
+            </defs>
+            <!-- Shield / Seal base -->
+            <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#veasaBg)" stroke="url(#veasaGold)" stroke-width="1.8"/>
+            <!-- Orbital Flight Arc -->
+            <path d="M12 41 C22 22, 42 16, 53 20" stroke="url(#veasaGold)" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.85"/>
+            <!-- Stylized Winged V Monogram -->
+            <path d="M17 19 L31 46 L47 18" stroke="url(#veasaGold)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M23 19 L31 35 L39 19" stroke="#f7e2ab" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+            <!-- North Star / Compass Spark at wingtip -->
+            <path d="M51 14 L52.3 17.7 L56 19 L52.3 20.3 L51 24 L49.7 20.3 L46 19 L49.7 17.7 Z" fill="#f7e2ab"/>
+          </svg>
           <div>
             <div class="flex items-baseline gap-2.5">
-              <span class="font-serif-dip text-2xl sm:text-3xl font-bold tracking-wide gold-foil leading-none">VEASA</span>
-              <span class="text-xs font-mono-dip uppercase tracking-[0.22em] text-slate-400">Easy · Visa</span>
+              <span class="font-serif-dip text-3xl sm:text-4xl font-bold tracking-[0.14em] gold-foil leading-none">VEASA</span>
             </div>
-            <div id="desk-route" class="text-xs font-mono-dip text-slate-400 mt-1">IST ✈ HEDEF · DİPLOMATİK VİZE MASASI</div>
+            <div id="desk-route" class="text-xs font-mono-dip tracking-[0.18em] text-[#b7aa92] mt-1 uppercase">EASY + VISA · IST ✈ HEDEF</div>
           </div>
-        </div>
+        </a>
 
-        <div id="desk-step-badge" class="text-xs font-mono-dip px-3 py-1.5 rounded-lg bg-[#141922] border border-[#2a3345] text-[#efd291] self-start sm:self-auto">
-          BÖLÜM I / VI
+        <!-- Live Route Stamp Pill -->
+        <div id="desk-live-pill" class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-[#121722]/90 border border-[#d4af63]/30 self-start sm:self-auto">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-blink"></span>
+          <span id="desk-step-badge" class="text-xs font-mono-dip tracking-wider text-[#efd291]">IST ✈ BER · HAZIR</span>
         </div>
       </div>
 
-      <!-- Passport Index Bookmark Rail -->
-      <nav aria-label="Veasa aşamaları" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
-        <button type="button" data-goto="1" class="rail-tab text-xs font-mono-dip py-2 px-2.5 rounded-lg border text-left truncate cursor-pointer transition">I. Biniş Kartı</button>
-        <button type="button" data-goto="2" class="rail-tab text-xs font-mono-dip py-2 px-2.5 rounded-lg border text-left truncate cursor-pointer transition">II. Pasaport</button>
-        <button type="button" data-goto="3" class="rail-tab text-xs font-mono-dip py-2 px-2.5 rounded-lg border text-left truncate cursor-pointer transition">III. Vize Etiketi</button>
-        <button type="button" data-goto="4" class="rail-tab text-xs font-mono-dip py-2 px-2.5 rounded-lg border text-left truncate cursor-pointer transition">IV. Evrak Dosyası</button>
-        <button type="button" data-goto="5" class="rail-tab text-xs font-mono-dip py-2 px-2.5 rounded-lg border text-left truncate cursor-pointer transition">V. Kalkış Panosu</button>
-        <button type="button" data-goto="6" class="rail-tab text-xs font-mono-dip py-2 px-2.5 rounded-lg border text-left truncate cursor-pointer transition">VI. Zarf &amp; Mektup</button>
+      <!-- ANIMATED FLIGHT-ROUTE JOURNEY BAR (Replaces old 1-2-3 tabs!) -->
+      <nav aria-label="Veasa yolculuk rotası" class="journey-shell px-4 sm:px-7 py-4">
+        <div class="relative pt-2 pb-1">
+          <!-- Base Flight Track Line -->
+          <div class="absolute left-[8%] right-[8%] top-[19px] h-[2px] bg-[#263042] rounded-full"></div>
+          <!-- Lit Gold Flight Path -->
+          <div id="journey-fill" class="absolute left-[8%] top-[19px] h-[2px] rounded-full transition-all duration-500"
+               style="width: 0%; background: linear-gradient(90deg, #8f7239, #efd291);"></div>
+          <!-- Animated Gliding Gold Airplane Marker -->
+          <div id="journey-plane" class="journey-plane-marker text-[#efd291]" style="left: 8%; top: 19px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="transform: rotate(90deg);">
+              <path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+            </svg>
+          </div>
+
+          <!-- 6 Waypoint Stops -->
+          <div class="grid grid-cols-6 relative z-10">
+            <button type="button" data-goto="1" class="rail-tab flex flex-col items-center gap-2 cursor-pointer group">
+              <span class="wp-dot w-4 h-4 rounded-full border-2 transition-all"></span>
+              <span class="wp-lbl text-xs font-mono-dip tracking-tight text-center transition-colors">Bilet</span>
+            </button>
+            <button type="button" data-goto="2" class="rail-tab flex flex-col items-center gap-2 cursor-pointer group">
+              <span class="wp-dot w-4 h-4 rounded-full border-2 transition-all"></span>
+              <span class="wp-lbl text-xs font-mono-dip tracking-tight text-center transition-colors">Pasaport</span>
+            </button>
+            <button type="button" data-goto="3" class="rail-tab flex flex-col items-center gap-2 cursor-pointer group">
+              <span class="wp-dot w-4 h-4 rounded-full border-2 transition-all"></span>
+              <span class="wp-lbl text-xs font-mono-dip tracking-tight text-center transition-colors">Vize</span>
+            </button>
+            <button type="button" data-goto="4" class="rail-tab flex flex-col items-center gap-2 cursor-pointer group">
+              <span class="wp-dot w-4 h-4 rounded-full border-2 transition-all"></span>
+              <span class="wp-lbl text-xs font-mono-dip tracking-tight text-center transition-colors">Dosya</span>
+            </button>
+            <button type="button" data-goto="5" class="rail-tab flex flex-col items-center gap-2 cursor-pointer group">
+              <span class="wp-dot w-4 h-4 rounded-full border-2 transition-all"></span>
+              <span class="wp-lbl text-xs font-mono-dip tracking-tight text-center transition-colors">Radar</span>
+            </button>
+            <button type="button" data-goto="6" class="rail-tab flex flex-col items-center gap-2 cursor-pointer group">
+              <span class="wp-dot w-4 h-4 rounded-full border-2 transition-all"></span>
+              <span class="wp-lbl text-xs font-mono-dip tracking-tight text-center transition-colors">Mektup</span>
+            </button>
+          </div>
+        </div>
       </nav>
     </header>
 
     <!-- ACTIVE PHYSICAL OBJECT STAGE -->
     <main id="stage" class="min-w-0"></main>
 
-    <!-- DESK FOOTER CONTROLS -->
-    <footer class="mt-7 pt-4 border-t border-[#1f2634] flex items-center justify-between gap-3">
-      <button id="btn-prev" type="button" class="btn-desk text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl inline-flex items-center gap-2 cursor-pointer">
+    <!-- SCULPTURAL DESK FOOTER CONTROLS -->
+    <footer class="mt-8 flex items-center justify-between gap-3">
+      <button id="btn-prev" type="button" class="btn-desk text-xs sm:text-sm font-medium px-4 py-3 rounded-xl inline-flex items-center gap-2 cursor-pointer">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
-        <span>Önceki Adım</span>
+        <span>Önceki Durak</span>
       </button>
-      <button id="btn-next" type="button" class="btn-brass text-xs sm:text-sm px-5 py-2.5 rounded-xl inline-flex items-center gap-2 cursor-pointer">
+      <button id="btn-next" type="button" class="btn-brass text-xs sm:text-sm px-6 py-3 rounded-xl inline-flex items-center gap-2.5 cursor-pointer">
         <span id="btn-next-label">Pasaportu Aç</span>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="transform: rotate(90deg);">
+          <path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+        </svg>
       </button>
     </footer>
 
@@ -790,28 +1001,43 @@
       const docState = state.docs[country.id] || {};
       const res = analyze(country, state.profile, docState, docs);
 
+      const STEP_LABELS = ['', 'Biniş Kartı', 'Pasaport', 'Vize Etiketi', 'Evrak Dosyası', 'Canlı Radar', 'Mühürlü Mektup'];
       document.getElementById('desk-route').textContent = state.step === 1
-        ? 'IST ✈ HEDEF · DİPLOMATİK VİZE MASASI'
+        ? 'EASY + VISA · IST ✈ HEDEF SEÇİMİ'
         : `IST ✈ ${country.iata} (${country.name.toUpperCase()}) · ${country.center.toUpperCase()}`;
-      document.getElementById('desk-step-badge').textContent = `BÖLÜM ${ROMAN[state.step]} / VI`;
+      document.getElementById('desk-step-badge').textContent = `IST ✈ ${country.iata} · ${STEP_LABELS[state.step].toUpperCase()}`;
+
+      const pct = (state.step - 1) * 16.8;
+      const fillEl = document.getElementById('journey-fill');
+      const planeEl = document.getElementById('journey-plane');
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (planeEl) planeEl.style.left = `${8 + pct}%`;
 
       document.querySelectorAll('.rail-tab').forEach(btn => {
         const s = Number(btn.dataset.goto);
+        const dot = btn.querySelector('.wp-dot');
+        const lbl = btn.querySelector('.wp-lbl');
+        if (!dot || !lbl) return;
+        dot.classList.remove('waypoint-active-ring');
         if (s === state.step) {
-          btn.style.background = 'linear-gradient(180deg, #4c111d, #340a13)';
-          btn.style.borderColor = '#d4af63';
-          btn.style.color = '#f5e1b0';
-          btn.style.fontWeight = '700';
+          dot.style.background = '#efd291';
+          dot.style.borderColor = '#4c111d';
+          dot.style.transform = 'scale(1.18)';
+          dot.classList.add('waypoint-active-ring');
+          lbl.style.color = '#f5e1b0';
+          lbl.style.fontWeight = '700';
         } else if (s < state.step) {
-          btn.style.background = '#151c27';
-          btn.style.borderColor = '#2b5e46';
-          btn.style.color = '#9bd4b5';
-          btn.style.fontWeight = '500';
+          dot.style.background = '#2ea86f';
+          dot.style.borderColor = '#163d2b';
+          dot.style.transform = 'scale(1)';
+          lbl.style.color = '#9bd4b5';
+          lbl.style.fontWeight = '500';
         } else {
-          btn.style.background = '#11161f';
-          btn.style.borderColor = '#222a38';
-          btn.style.color = '#7c879b';
-          btn.style.fontWeight = '400';
+          dot.style.background = '#131924';
+          dot.style.borderColor = '#344156';
+          dot.style.transform = 'scale(0.92)';
+          lbl.style.color = '#7c879b';
+          lbl.style.fontWeight = '400';
         }
       });
 
@@ -1346,53 +1572,59 @@
             </div>
           </section>
 
-          <!-- AUTOFILL & TIMER ON DARK DESK -->
-          <section class="solari-chassis p-5 space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
+          <!-- EMBOSSED PASSENGER ARRIVAL CARD (AUTOFILL & SAFE-INTERVAL TIMER) -->
+          <section class="arrival-card">
+            <div class="px-5 sm:px-7 py-4 bg-[#171d29] text-[#f3ede0] border-b-2 border-[#d4af63] flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 class="font-mono-dip text-sm font-bold text-[#efd291] uppercase tracking-wider">VEASA HIZLI FORM DOLDURUCU (iDATA · VFS · BLS · VIDEX)</h2>
-                <p class="text-xs text-slate-400 mt-0.5">Randevu açıldığında oturum düşmeden formu saniyeler içinde doldurur. Bilgiler yalnızca kendi tarayıcınızda saklanır.</p>
+                <div class="text-xs font-mono-dip uppercase tracking-[0.2em] text-[#efd291]">YOLCU BİLGİ KARTI · PASSENGER ARRIVAL CARD</div>
+                <p class="text-xs text-slate-300 mt-0.5">Randevu açıldığında oturum düşmeden iDATA, VFS, BLS ve VIDEX formlarını tek tıkla doldurur. Veriler yalnızca tarayıcınızda kalır.</p>
               </div>
-              <span id="qc-filled-badge" class="flap-tile text-xs text-[#efd291]">${filledCount}/10</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-xs font-mono-dip text-slate-400">DOLULUK</span>
+                <span id="qc-filled-badge" class="font-mono-dip text-xs font-bold px-2.5 py-1 rounded bg-[#4c111d] border border-[#d4af63] text-[#f5e1b0]">${filledCount}/10</span>
+              </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              ${[
-                ['firstName', 'AD', 'AHMET'], ['lastName', 'SOYAD', 'YILMAZ'],
-                ['passportNo', 'PASAPORT NO', 'U12345678'], ['passportExpiry', 'PASAPORT BİTİŞ', '15.08.2032'],
-                ['birthDate', 'DOĞUM TARİHİ', '10.05.1992'], ['tcNo', 'T.C. KİMLİK NO', '11 haneli'],
-                ['email', 'E-POSTA', 'ad@ornek.com'], ['phone', 'TELEFON', '+90 5XX XXX XX XX'],
-                ['departDate', 'GİDİŞ TARİHİ', '12.06.2026'], ['returnDate', 'DÖNÜŞ TARİHİ', '19.06.2026']
-              ].map(([f, l, ph]) => `
-                <div class="space-y-1">
-                  <label class="font-mono-dip text-xs text-slate-400">${l}</label>
-                  <div class="flex items-center gap-1.5">
-                    <input type="text" data-qc="${f}" value="${esc(qc[f] || '')}" placeholder="${ph}"
-                      class="flex-1 min-w-0 text-xs font-mono-dip rounded-lg border border-[#2a3345] bg-[#0b0e14] text-slate-100 px-3 py-2 focus:outline-none focus:border-[#d4af63]" />
-                    <button type="button" data-copy-qc="${f}" class="btn-desk p-2 rounded-lg shrink-0 cursor-pointer" title="Kopyala">${ICONS.copy}</button>
+            <div class="p-5 sm:p-7 space-y-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-7 gap-y-4">
+                ${[
+                  ['firstName', 'AD · GIVEN NAME', 'AHMET'], ['lastName', 'SOYAD · SURNAME', 'YILMAZ'],
+                  ['passportNo', 'PASAPORT NO · PASSPORT NO', 'U12345678'], ['passportExpiry', 'PASAPORT BİTİŞ · EXPIRY', '15.08.2032'],
+                  ['birthDate', 'DOĞUM TARİHİ · DATE OF BIRTH', '10.05.1992'], ['tcNo', 'T.C. KİMLİK NO · NATIONAL ID', '11 haneli'],
+                  ['email', 'E-POSTA · EMAIL', 'ad@ornek.com'], ['phone', 'TELEFON · MOBILE', '+90 5XX XXX XX XX'],
+                  ['departDate', 'GİDİŞ TARİHİ · DEPARTURE', '12.06.2026'], ['returnDate', 'DÖNÜŞ TARİHİ · RETURN', '19.06.2026']
+                ].map(([f, l, ph]) => `
+                  <div class="space-y-1">
+                    <label class="font-mono-dip text-xs uppercase tracking-wider text-[#6e6452] block">${l}</label>
+                    <div class="flex items-center gap-2">
+                      <input type="text" data-qc="${f}" value="${esc(qc[f] || '')}" placeholder="${ph}" class="dip-input" />
+                      <button type="button" data-copy-qc="${f}" class="p-1.5 rounded-lg border border-[#cbbba0] bg-white/60 text-[#4c111d] hover:bg-[#4c111d] hover:text-[#f5e1b0] shrink-0 cursor-pointer transition" title="Kopyala">${ICONS.copy}</button>
+                    </div>
                   </div>
-                </div>
-              `).join('')}
-            </div>
-
-            <div class="pt-4 border-t border-[#222a38] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="text-xs text-slate-400">Altın butonu tarayıcınızın <strong class="text-slate-200">Yer İmleri çubuğuna sürükleyin</strong>; resmi form sayfasında tıklayıp saniyeler içinde doldurun.</div>
-              <div class="flex items-center gap-2 shrink-0 flex-wrap">
-                <a id="bookmarklet-drag-link" href="${bookmarkletHref}" onclick="event.preventDefault();" draggable="true" class="btn-brass text-xs px-3.5 py-2 rounded-lg inline-flex items-center gap-1.5 cursor-grab">VEASA OTO-DOLDUR</a>
-                <button type="button" id="copy-bookmarklet-btn" class="btn-desk text-xs px-3 py-2 rounded-lg inline-flex items-center gap-1.5 cursor-pointer">${ICONS.copy}<span>Kopyala</span></button>
-              </div>
-            </div>
-
-            <div class="pt-4 border-t border-[#222a38] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs font-mono-dip text-slate-400 mr-1">GÜVENLİ ARALIK:</span>
-                ${[15, 30, 45, 60].map(m => `
-                  <button type="button" data-set-interval="${m}" class="text-xs font-mono-dip px-2.5 py-1 rounded border cursor-pointer ${state.apptInterval === m ? 'bg-[#d4af63] text-[#0c0f14] border-[#d4af63] font-bold' : 'bg-[#141923] text-slate-300 border-[#283142]'}">${m} dk</button>
                 `).join('')}
               </div>
-              <div class="flex items-center gap-2">
-                <span id="appt-timer-readout" class="flap-tile text-base text-[#f0b341]">${fmtCountdown(timerRemaining)}</span>
-                <button type="button" id="toggle-timer-btn" class="${timerRunning ? 'btn-desk' : 'btn-brass'} text-xs font-mono-dip px-3.5 py-2 rounded-lg cursor-pointer">${timerRunning ? 'DURDUR' : 'BAŞLAT'}</button>
+
+              <div class="pt-5 border-t border-dashed border-[#c7ba9f] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-xs text-[#4a4234] leading-relaxed">
+                  Altın mühürlü butonu tarayıcınızın <strong class="text-[#171a20]">Yer İmleri çubuğuna sürükleyin</strong>; resmi randevu formunda tıklayıp saniyeler içinde doldurun.
+                </div>
+                <div class="flex items-center gap-2 shrink-0 flex-wrap">
+                  <a id="bookmarklet-drag-link" href="${bookmarkletHref}" onclick="event.preventDefault();" draggable="true" class="btn-brass text-xs font-mono-dip px-4 py-2.5 rounded-xl inline-flex items-center gap-1.5 cursor-grab">VEASA OTO-DOLDUR</a>
+                  <button type="button" id="copy-bookmarklet-btn" class="text-xs font-mono-dip font-semibold px-3.5 py-2.5 rounded-xl bg-[#171d29] text-[#f3ede0] hover:bg-[#4c111d] inline-flex items-center gap-1.5 cursor-pointer transition">${ICONS.copy}<span>Kopyala</span></button>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-[#ece3cf] border border-[#d0c3a8] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-mono-dip font-bold text-[#5a503f] mr-1">GÜVENLİ KONTROL ARALIĞI:</span>
+                  ${[15, 30, 45, 60].map(m => `
+                    <button type="button" data-set-interval="${m}" class="text-xs font-mono-dip px-2.5 py-1 rounded-lg border cursor-pointer transition ${state.apptInterval === m ? 'bg-[#4c111d] text-[#f5e1b0] border-[#4c111d] font-bold' : 'bg-white/60 text-[#3f3729] border-[#c8bca3] hover:border-[#4c111d]'}">${m} dk</button>
+                  `).join('')}
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <span id="appt-timer-readout" class="flap-tile text-base text-[#f0b341]">${fmtCountdown(timerRemaining)}</span>
+                  <button type="button" id="toggle-timer-btn" class="${timerRunning ? 'bg-[#171d29] text-[#f3ede0] border border-[#2d374a]' : 'btn-brass'} text-xs font-mono-dip font-bold px-4 py-2 rounded-xl cursor-pointer transition">${timerRunning ? 'DURDUR' : 'BAŞLAT'}</button>
+                </div>
               </div>
             </div>
           </section>
@@ -1482,7 +1714,96 @@
       return `To the Visa Section, Consulate of ${country.name} in Türkiye\n\nSubject: Short-Stay Visa Application — ${name} (Passport: ${pass})\n\nDear Visa Officer,\n\nI am applying for a visitor visa to travel to ${country.name} from ${depart} to ${ret}. ${emp}${travelLine}${cascadeLine}\n\nAll travel, accommodation, and daily expenses are fully covered by my enclosed financial funds. I confirm my strong ties to Türkiye and my commitment to return before the visa expires.\n\nSincerely,\n${name} · ${state.quickCopy.phone || '[Telefon]'} · ${state.quickCopy.email || '[E-posta]'}`;
     }
 
-    function goStep(s) { state.step = Math.max(1, Math.min(6, s)); save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    let transitionTimer = null;
+    function getTransitionScene(step, country) {
+      const scenes = {
+        1: {
+          title: 'BİNİŞ KARTI HAZIRLANIYOR',
+          sub: `IST ✈ ${country.iata} · ROTA PLANLAYICI`,
+          art: `<div class="relative w-24 h-24 mx-auto flex items-center justify-center rounded-full border border-[#d4af63]/40 bg-[#121824]">
+                  <svg width="42" height="42" viewBox="0 0 24 24" fill="#efd291" class="animate-plane" style="transform: rotate(90deg);">
+                    <path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                  </svg>
+                </div>`
+        },
+        2: {
+          title: 'PASAPORT AÇILIYOR',
+          sub: 'VİZE GEÇMİŞİ & PROFİL DAMGALARI',
+          art: `<div class="relative w-20 h-24 mx-auto" style="perspective: 600px;">
+                  <div class="absolute inset-0 rounded-r-xl bg-[#f3ede0] border border-[#d4af63]/60 shadow-xl"></div>
+                  <div class="book-leaf absolute inset-0 rounded-r-xl bg-gradient-to-br from-[#5d1524] to-[#2e0911] border border-[#d4af63] flex flex-col items-center justify-center shadow-2xl">
+                    <div class="w-8 h-8 rounded-full border border-[#efd291]/80 flex items-center justify-center text-[9px] font-serif-dip font-bold text-[#efd291]">TR</div>
+                    <div class="w-8 h-0.5 bg-[#d4af63]/70 mt-2"></div>
+                  </div>
+                </div>`
+        },
+        3: {
+          title: 'HOLOGRAFİK VİZE ANALİZİ',
+          sub: `${country.name.toUpperCase()} · KABUL & SÜRE HESABI`,
+          art: `<div class="relative w-28 h-20 mx-auto rounded-xl border border-[#d4af63]/70 bg-gradient-to-br from-[#131d2c] to-[#0b1019] overflow-hidden flex items-center justify-center shadow-2xl">
+                  <div class="font-mono-dip text-xs font-bold tracking-[0.22em] text-[#efd291]">VISA · ${country.iata}</div>
+                  <div class="scan-beam absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#7dd3fc] to-transparent shadow-[0_0_14px_#7dd3fc]"></div>
+                </div>`
+        },
+        4: {
+          title: 'KONSOLOSLUK DOSYASI AÇILIYOR',
+          sub: `${country.name.toUpperCase()} · RESMİ EVRAK LİSTESİ`,
+          art: `<div class="relative w-24 h-20 mx-auto rounded-xl bg-[#efe5cf] border-2 border-[#cbbba0] flex items-center justify-center shadow-2xl">
+                  <div class="animate-stamp border-2 border-[#9c2427] text-[#9c2427] px-2.5 py-1 rounded font-mono-dip text-[10px] font-bold tracking-widest">DOSYA</div>
+                </div>`
+        },
+        5: {
+          title: 'VEASA RADAR TARANIYOR',
+          sub: '52 KAYNAK · CANLI RANDEVU PANOSU',
+          art: `<div class="relative w-24 h-24 mx-auto rounded-full border border-[#d4af63]/50 bg-[#0d121c] flex items-center justify-center overflow-hidden shadow-2xl">
+                  <div class="absolute inset-3 rounded-full border border-[#d4af63]/25"></div>
+                  <div class="absolute inset-7 rounded-full border border-[#d4af63]/20"></div>
+                  <div class="radar-spin absolute inset-0" style="background: conic-gradient(from 0deg, rgba(239,210,145,0.45) 0deg, rgba(239,210,145,0) 75deg, transparent 360deg);"></div>
+                  <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></div>
+                </div>`
+        },
+        6: {
+          title: 'DİPLOMATİK MÜHÜR BASILIYOR',
+          sub: 'NİYET MEKTUBU & STRATEJİ',
+          art: `<div class="seal-press w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-[#8f1d28] to-[#4a0b12] border-2 border-[#d4af63] flex items-center justify-center shadow-[0_12px_28px_rgba(143,29,40,0.65)]">
+                  <span class="font-serif-dip text-2xl font-bold text-[#f7e2ab] tracking-wider">V</span>
+                </div>`
+        }
+      };
+      return scenes[step] || scenes[1];
+    }
+
+    function goStep(s) {
+      const target = Math.max(1, Math.min(6, s));
+      if (target === state.step) return;
+      const loader = document.getElementById('veasa-loader');
+      const inner = document.getElementById('veasa-loader-inner');
+      if (transitionTimer) clearTimeout(transitionTimer);
+
+      if (loader && inner) {
+        const sc = getTransitionScene(target, getCountry());
+        inner.innerHTML = `
+          ${sc.art}
+          <div class="space-y-1">
+            <div class="font-serif-dip text-xl sm:text-2xl font-bold tracking-[0.16em] gold-foil">${sc.title}</div>
+            <div class="font-mono-dip text-xs tracking-[0.2em] text-slate-400">${sc.sub}</div>
+          </div>
+        `;
+        loader.classList.add('show');
+        transitionTimer = setTimeout(() => {
+          state.step = target;
+          save();
+          render();
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          setTimeout(() => loader.classList.remove('show'), 90);
+        }, 420);
+      } else {
+        state.step = target;
+        save();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
 
     document.querySelectorAll('.rail-tab').forEach(b => b.addEventListener('click', () => goStep(Number(b.dataset.goto))));
     document.getElementById('btn-prev').addEventListener('click', () => goStep(state.step - 1));
