@@ -1435,8 +1435,69 @@
       if (badge) badge.textContent = `${filledCount} / 10 alan hazır`;
     }
 
-    // STEP 5: APPOINTMENT COCKPIT + HUMAN-IN-THE-LOOP AUTOFILL
+    // =========================================================================
+    // LIVE TELEGRAM CHANNEL ALERTS FEED (alerts.json synced via GitHub Actions)
+    // =========================================================================
+    let liveFeed = { loading: false, error: null, updatedAt: null, channels: [], alerts: [] };
+    let feedFilter = 'all'; // 'all' | 'country' | 'open'
+    let seenOpenIds = new Set();
+    let feedPollHandle = null;
+
+    function fmtRelTime(iso) {
+      if (!iso) return '';
+      const diffSec = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+      if (diffSec < 60) return 'az önce';
+      if (diffSec < 3600) return `${Math.floor(diffSec / 60)} dk önce`;
+      if (diffSec < 86400) return `${Math.floor(diffSec / 3600)} sa önce`;
+      return new Date(iso).toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    }
+
+    async function fetchLiveAlerts(silent = false) {
+      if (location.protocol === 'file:' || location.protocol === 'about:') {
+        liveFeed.error = 'Canlı Telegram akışı yayınlanan link (hbkoca58-lab.github.io/vizepusula) üzerinden otomatik güncellenir.';
+        if (!silent && state.step === 5) render();
+        return;
+      }
+      if (!silent) { liveFeed.loading = true; if (state.step === 5) render(); }
+      try {
+        const res = await fetch(`./alerts.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const incoming = Array.isArray(data.alerts) ? data.alerts : [];
+        // Notify if a brand new 'open' alert appears after initial load
+        if (seenOpenIds.size > 0) {
+          const brandNewOpen = incoming.find(a => a.status === 'open' && !seenOpenIds.has(a.id));
+          if (brandNewOpen) {
+            playChime();
+            if ('Notification' in window && Notification.permission === 'granted') {
+              try { new Notification(`Randevu Açıldı: ${brandNewOpen.countryName}`, { body: brandNewOpen.text.slice(0, 140) }); } catch {}
+            }
+          }
+        }
+        incoming.filter(a => a.status === 'open').forEach(a => seenOpenIds.add(a.id));
+        liveFeed = {
+          loading: false,
+          error: null,
+          updatedAt: data.updatedAt || null,
+          channels: Array.isArray(data.channels) ? data.channels : [],
+          alerts: incoming
+        };
+      } catch (err) {
+        liveFeed.loading = false;
+        liveFeed.error = 'Akış şu an yüklenemedi; GitHub Actions ilk senkronizasyonu tamamlayınca otomatik görünecektir.';
+      }
+      if (state.step === 5) render();
+    }
+
+    function ensureFeedPolling() {
+      if (feedPollHandle) return;
+      fetchLiveAlerts(false);
+      feedPollHandle = setInterval(() => fetchLiveAlerts(true), 60000);
+    }
+
+    // STEP 5: APPOINTMENT COCKPIT + LIVE TELEGRAM FEED + HUMAN-IN-THE-LOOP AUTOFILL
     function renderStep5(country) {
+      ensureFeedPolling();
       const a = country.apptInfo;
       const qc = state.quickCopy;
       const logs = (state.apptLogs[country.id] || []).slice(0, 6);
@@ -1446,12 +1507,92 @@
       const bookmarkletHref = buildAutofillBookmarklet(qc);
       const filledCount = Object.values(qc).filter(v => String(v || '').trim().length > 0).length;
 
+      const filteredAlerts = liveFeed.alerts.filter(item => {
+        if (feedFilter === 'country') return item.countryId === country.id;
+        if (feedFilter === 'open') return item.status === 'open';
+        return true;
+      }).slice(0, 12);
+
       return `
         <div class="step-fade space-y-6">
           <div class="space-y-1.5">
-            <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">${esc(country.name)} Randevu Kokpiti &amp; Oto-Doldur</h1>
-            <p class="text-sm text-[var(--muted-foreground)]">Bilgilerinizi bir kez buraya kaydedin; resmi portalda tek tıkla otomatik doldurun, güvenli aralık sayacıyla IP engeli yemeden takip edin.</p>
+            <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">${esc(country.name)} Randevu Kokpiti &amp; Canlı Telegram Akışı</h1>
+            <p class="text-sm text-[var(--muted-foreground)]">Açık Telegram kanallarındaki randevu duyuruları otomatik düşer; boşluk geldiğinde Oto-Doldur ile formu saniyeler içinde tamamlayın.</p>
           </div>
+
+          <!-- 0. LIVE TELEGRAM CHANNEL ALERTS -->
+          <section class="surface-card rounded-2xl p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[var(--success)] shrink-0" style="box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 20%, transparent);"></span>
+                <div>
+                  <h2 class="text-sm font-semibold">Canlı Telegram Randevu Akışı</h2>
+                  <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+                    ${liveFeed.updatedAt ? `Son senkron: ${fmtRelTime(liveFeed.updatedAt)}` : 'GitHub Actions ile her 10 dakikada otomatik taranır'}
+                    ${liveFeed.channels.length ? ` · ${liveFeed.channels.map(c => '@' + c.username).join(', ')}` : ''}
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 flex-wrap">
+                <button type="button" id="refresh-feed-btn" class="btn-secondary text-xs font-medium px-3 py-1.5 rounded-lg cursor-pointer">
+                  ${liveFeed.loading ? 'Yenileniyor...' : 'Yenile'}
+                </button>
+                <a href="https://github.com/hbkoca58-lab/vizepusula/edit/main/channels.json" target="_blank" rel="noopener noreferrer"
+                  class="btn-secondary text-xs font-medium px-3 py-1.5 rounded-lg inline-flex items-center gap-1">
+                  <span>Kanal Ekle</span>
+                  ${ICONS.ext}
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 flex-wrap">
+              ${[
+                ['all', `Tüm Ülkeler (${liveFeed.alerts.length})`],
+                ['country', `Sadece ${country.name}`],
+                ['open', 'Sadece Açık Slotlar']
+              ].map(([k, lbl]) => `
+                <button type="button" data-feed-filter="${k}" aria-pressed="${feedFilter === k}"
+                  class="pill-choice text-xs font-medium px-3 py-1.5 rounded-lg cursor-pointer">${esc(lbl)}</button>
+              `).join('')}
+            </div>
+
+            ${liveFeed.error ? `
+              <div class="p-3.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+                ${esc(liveFeed.error)}
+              </div>
+            ` : filteredAlerts.length === 0 ? `
+              <div class="p-5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-center text-xs text-[var(--muted-foreground)]">
+                ${liveFeed.loading ? 'Telegram kanalları yükleniyor...' : 'Bu filtrede henüz randevu bildirimi düşmedi. "Tüm Ülkeler" sekmesine bakabilir veya yeni Telegram kanalı ekleyebilirsiniz.'}
+              </div>
+            ` : `
+              <div class="divide-y divide-[var(--border)] border-t border-[var(--border)] max-h-80 overflow-y-auto pr-1">
+                ${filteredAlerts.map(item => {
+                  const stColor = item.status === 'open' ? 'var(--success)' : item.status === 'closed' ? 'var(--error)' : 'var(--muted-foreground)';
+                  const stLabel = item.status === 'open' ? 'AÇILDI' : item.status === 'closed' ? 'KAPANDI' : 'DUYURU';
+                  const tags = [item.countryName, item.city, item.center].filter(Boolean).join(' · ');
+                  return `
+                    <div class="py-3 space-y-1.5">
+                      <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <span class="text-xs font-bold px-2 py-0.5 rounded-md"
+                            style="background: color-mix(in srgb, ${stColor} 15%, transparent); color: ${stColor};">${stLabel}</span>
+                          <span class="text-xs font-semibold text-[var(--foreground)]">${esc(tags)}</span>
+                        </div>
+                        <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${fmtRelTime(item.timestamp)}</span>
+                      </div>
+                      <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(item.text)}</p>
+                      <div class="flex items-center justify-between gap-2 text-xs pt-0.5">
+                        <span class="text-[var(--muted-foreground)]">@${esc(item.channel)}</span>
+                        <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline inline-flex items-center gap-1">
+                          Telegram'da Aç ${ICONS.ext}
+                        </a>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </section>
 
           <!-- 1. Official Portal & Anti-Kick Checklist -->
           <section class="surface-card rounded-2xl p-5 space-y-4">
@@ -1822,6 +1963,18 @@ ${name} · ${state.quickCopy.phone || '[Telefon]'} · ${state.quickCopy.email ||
         const sp = cpBm.querySelector('span');
         if (sp) sp.textContent = 'Kopyalandı';
         setTimeout(() => { if (sp) sp.textContent = 'Kodu Kopyala'; }, 1500);
+        return;
+      }
+
+      if (e.target.closest('#refresh-feed-btn')) {
+        fetchLiveAlerts(false);
+        return;
+      }
+
+      const ffBtn = e.target.closest('[data-feed-filter]');
+      if (ffBtn) {
+        feedFilter = ffBtn.dataset.feedFilter;
+        render();
         return;
       }
 

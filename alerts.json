@@ -1,0 +1,18 @@
+{
+  "updatedAt": "2026-12-17T16:18:48.365Z",
+  "channels": [
+    {
+      "username": "TurkiyeVFSBot",
+      "label": "Türkiye VFS Bildirim Kanalı",
+      "ok": true,
+      "count": 0
+    },
+    {
+      "username": "Vizerandevususchengen",
+      "label": "Schengen Vize Randevu Topluluğu",
+      "ok": true,
+      "count": 0
+    }
+  ],
+  "alerts": []
+}

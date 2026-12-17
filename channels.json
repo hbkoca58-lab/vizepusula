@@ -1,0 +1,14 @@
+{
+  "channels": [
+    {
+      "username": "TurkiyeVFSBot",
+      "label": "Türkiye VFS Bildirim Kanalı",
+      "description": "Türkiye'deki VFS Global merkezleri için ücretsiz açık randevu bildirimleri"
+    },
+    {
+      "username": "Vizerandevususchengen",
+      "label": "Schengen Vize Randevu Topluluğu",
+      "description": "Schengen vize randevu duyuruları ve kullanıcı paylaşımları"
+    }
+  ]
+}
