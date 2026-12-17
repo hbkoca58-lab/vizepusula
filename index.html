@@ -4,328 +4,274 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Veasa — Easy + Visa</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%2711%27 fill=%27%23111215%27/%3E%3Cpath d=%27M11 13.5L20 28.5L29 12.5%27 stroke=%27%23fff%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 fill=%27none%27/%3E%3Ccircle cx=%2729.5%27 cy=%2712%27 r=%272.7%27 fill=%27%23ff5630%27/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --canvas: #f3f2ee;
+      --bg: #f6f5f0;
       --surface: #ffffff;
-      --surface-soft: #f8f7f3;
-      --obsidian: #121316;
-      --obsidian-soft: #1b1d22;
-      --ink: #141518;
-      --ink-muted: #6e7077;
-      --hairline: rgba(20, 21, 24, 0.08);
-      --hairline-strong: rgba(20, 21, 24, 0.14);
-      --accent: #ff5a36;
-      --cobalt: #1f5eff;
-      --emerald: #109e67;
+      --ink: #111215;
+      --muted: #6c6e75;
+      --line: rgba(17, 18, 21, 0.08);
+      --coral: #ff5630;
     }
-
     * { box-sizing: border-box; }
     html, body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--canvas);
+      margin: 0; padding: 0;
+      background: var(--bg);
       color: var(--ink);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 14px;
       line-height: 1.5;
       min-height: 100vh;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
     }
-
-    .font-editorial { font-family: "Instrument Serif", Georgia, serif; }
+    .font-serif-hero { font-family: "Instrument Serif", Georgia, serif; }
     .font-mono-num { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
-    .tabular { font-variant-numeric: tabular-nums; }
 
-    /* Spatial spring stage entrance */
-    @keyframes stageEnter {
-      0% { opacity: 0; transform: translateY(14px) scale(0.99); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+    @keyframes enterUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .stage-enter { animation: stageEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+    .enter-up { animation: enterUp 0.44s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    @keyframes subtleBlink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
+    /* STEP 1: HORIZONTAL SPATIAL DESTINATION CAROUSEL (@serhanbaydi Spaces inspired) */
+    .deck-track {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 20px 12px 48px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
     }
-    .live-dot { animation: subtleBlink 2s ease-in-out infinite; }
-
-    @keyframes cordSwing {
-      0%, 100% { transform: rotate(0deg); }
-      35% { transform: rotate(-1.6deg); }
-      70% { transform: rotate(1.2deg); }
-    }
-    .hang-tag:hover { animation: cordSwing 0.55s ease-in-out; }
-
-    /* Museum-grade studio cards (razor hairline + soft ambient shadow) */
-    .studio-card {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: 26px;
-      box-shadow: 0 2px 4px rgba(18, 19, 22, 0.02), 0 18px 40px -24px rgba(18, 19, 22, 0.14);
-    }
-
-    .studio-obsidian {
-      background: var(--obsidian);
-      color: #f4f4f6;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 26px;
-      box-shadow: 0 24px 52px -24px rgba(10, 11, 14, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-
-    /* Perforated paper receipt stub (@heyyashd inspired) */
-    .receipt-paper {
+    .deck-track::-webkit-scrollbar { display: none; }
+    .dest-poster {
+      flex: 0 0 236px;
+      height: 326px;
+      scroll-snap-align: center;
+      border-radius: 28px;
       position: relative;
-      background: #ffffff;
-      border: 1px solid var(--hairline);
-      border-radius: 22px 22px 4px 4px;
-      box-shadow: 0 18px 36px -22px rgba(18, 19, 22, 0.16);
-    }
-    .receipt-paper::after {
-      content: "";
-      position: absolute;
-      left: 0; right: 0; bottom: -8px;
-      height: 8px;
-      background:
-        radial-gradient(circle at 8px 8px, transparent 6px, #ffffff 6.5px) 0 0 / 16px 8px repeat-x;
-      filter: drop-shadow(0 2px 1px rgba(18, 19, 22, 0.05));
-    }
-
-    /* Die-cut tactile paper stickers (@ailsa_salsabila inspired) */
-    .sticker-choice {
-      background: #ffffff;
-      border: 2px solid #ffffff;
-      border-radius: 20px;
-      box-shadow: 0 1px 2px rgba(18, 19, 22, 0.05), 0 8px 18px -10px rgba(18, 19, 22, 0.16);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.2s ease, background-color 0.2s ease;
-    }
-    .sticker-choice:hover {
-      transform: translateY(-4px) rotate(-1deg);
-      box-shadow: 0 14px 26px -12px rgba(18, 19, 22, 0.22);
-    }
-    .sticker-choice[aria-pressed="true"] {
-      border-color: var(--ink);
-      background: var(--ink);
+      overflow: hidden;
       color: #ffffff;
-      transform: translateY(-4px);
-      box-shadow: 0 16px 28px -12px rgba(18, 19, 22, 0.4);
-    }
-    .sticker-choice[aria-pressed="true"] .sticker-sub { color: rgba(255, 255, 255, 0.65); }
-
-    /* Slotted Passport Visa Wallet Pocket (@heyyashd inspired) */
-    .wallet-slot-card {
-      border-radius: 18px;
-      padding: 16px 18px;
-      color: #ffffff;
+      text-align: left;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       cursor: pointer;
-      position: relative;
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, filter 0.2s ease;
-      box-shadow: 0 -6px 18px -8px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease, opacity 0.3s ease;
+      box-shadow: 0 18px 38px -18px rgba(17, 18, 21, 0.32);
     }
-    .wallet-slot-card:hover { transform: translateY(-6px); }
-    .wallet-slot-card[aria-pressed="true"] {
-      transform: translateY(-12px) scale(1.015);
-      box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      z-index: 5;
+    .dest-poster:hover {
+      transform: translateY(-8px) scale(1.015);
+      box-shadow: 0 28px 50px -18px rgba(17, 18, 21, 0.42);
     }
-    .wallet-slot-card[aria-pressed="false"] {
-      filter: saturate(0.28) brightness(0.96);
-      opacity: 0.78;
+    .dest-poster[aria-pressed="true"] {
+      transform: translateY(-10px) scale(1.045);
+      box-shadow: 0 34px 62px -16px rgba(17, 18, 21, 0.5), 0 0 0 3px #111215, 0 0 0 6px #f6f5f0;
+      z-index: 10;
     }
-    .wallet-slot-card[aria-pressed="false"]:hover {
-      filter: saturate(0.75) brightness(1);
+    .dest-poster[aria-pressed="false"] {
+      opacity: 0.86;
+    }
+    .dest-poster[aria-pressed="false"]:hover {
       opacity: 1;
     }
 
-    /* Painterly fluid gradient focus card (@serhanbaydi Spaces inspired) */
-    .spaces-card-high {
-      background:
-        radial-gradient(120% 90% at 15% 10%, #2dd4bf 0%, transparent 55%),
-        radial-gradient(110% 100% at 92% 85%, #065f46 0%, transparent 60%),
-        linear-gradient(135deg, #0f766e 0%, #064e3b 100%);
-    }
-    .spaces-card-mid {
-      background:
-        radial-gradient(120% 90% at 15% 10%, #fbbf24 0%, transparent 55%),
-        radial-gradient(110% 100% at 92% 85%, #9a3412 0%, transparent 60%),
-        linear-gradient(135deg, #d97706 0%, #7c2d12 100%);
-    }
-    .spaces-card-risk {
-      background:
-        radial-gradient(120% 90% at 15% 10%, #fb7185 0%, transparent 55%),
-        radial-gradient(110% 100% at 92% 85%, #7f1d1d 0%, transparent 60%),
-        linear-gradient(135deg, #e11d48 0%, #881337 100%);
-    }
-
-    /* Destination selector row */
-    .dest-pill {
-      background: var(--surface-soft);
-      border: 1px solid transparent;
-      border-radius: 16px;
-      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .dest-pill:hover {
-      background: #ffffff;
-      border-color: var(--hairline-strong);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px -14px rgba(18, 19, 22, 0.22);
-    }
-    .dest-pill[aria-pressed="true"] {
-      background: var(--obsidian);
+    /* STEP 2: FANNED PHYSICAL VISA CARDS (@heyyashd wallet inspired) */
+    .visa-fan-card {
+      border-radius: 24px;
+      padding: 22px;
       color: #ffffff;
-      border-color: var(--obsidian);
-      box-shadow: 0 14px 28px -14px rgba(18, 19, 22, 0.55);
+      min-height: 156px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease, filter 0.25s ease, opacity 0.25s ease;
+      box-shadow: 0 18px 34px -18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    .visa-fan-card:hover {
+      transform: translateY(-10px) rotate(0deg) !important;
+      z-index: 10;
+    }
+    .visa-fan-card[aria-pressed="true"] {
+      transform: translateY(-14px) scale(1.03) rotate(0deg) !important;
+      box-shadow: 0 28px 48px -14px rgba(0, 0, 0, 0.45), 0 0 0 2.5px #111215, 0 0 0 5px #f6f5f0;
+      z-index: 15;
+    }
+    .visa-fan-card[aria-pressed="false"] {
+      filter: saturate(0.25) brightness(0.95);
+      opacity: 0.72;
+    }
+    .visa-fan-card[aria-pressed="false"]:hover {
+      filter: saturate(0.85) brightness(1);
+      opacity: 1;
     }
 
-    /* Recessed tactile inputs (NO cheap outlines) */
-    .recessed-field {
-      background: #f4f3ef;
-      border: 1px solid transparent;
-      border-radius: 14px;
-      padding: 10px 14px;
-      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-    .recessed-field:focus-within {
-      background: #ffffff;
-      border-color: var(--ink);
-      box-shadow: 0 8px 20px -12px rgba(18, 19, 22, 0.2);
-    }
-    .recessed-field input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
+    /* Tactile Segmented Track */
+    .seg-btn {
+      padding: 9px 15px;
+      border-radius: 9999px;
       font-size: 13px;
       font-weight: 500;
-      color: var(--ink);
+      color: #5b5d64;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .recessed-field input::placeholder { color: #9a9ca3; font-weight: 400; }
+    .seg-btn:hover { color: #111215; }
+    .seg-btn[aria-pressed="true"] {
+      background: #111215;
+      color: #ffffff;
+      box-shadow: 0 8px 18px -8px rgba(17, 18, 21, 0.55);
+    }
 
-    /* Floating Glass Bottom Dock (@zafarlab inspired) */
+    /* STEP 3: VERTICAL SKYLINE BAR CHART */
+    .skyline-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 220px;
+      cursor: pointer;
+      position: relative;
+      transition: opacity 0.2s ease;
+    }
+    .skyline-grid:hover .skyline-col:not(:hover) { opacity: 0.42; }
+    .skyline-bar {
+      width: 100%;
+      max-width: 44px;
+      border-radius: 14px 14px 6px 6px;
+      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease, background-color 0.2s ease;
+    }
+    .skyline-col:hover .skyline-bar { transform: scaleY(1.03); transform-origin: bottom; }
+
+    /* STEP 5: SLIDE-OVER AUTOFILL DRAWER */
+    #autofill-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(17, 18, 21, 0.38);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    #autofill-drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    #autofill-drawer {
+      position: fixed;
+      top: 12px; right: 12px; bottom: 12px;
+      width: min(440px, calc(100vw - 24px));
+      z-index: 80;
+      background: #ffffff;
+      border-radius: 26px;
+      box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.35);
+      transform: translateX(110%);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #autofill-drawer.open { transform: translateX(0); }
+
+    /* Floating Glass Bottom Dock */
     .glass-dock {
       position: fixed;
       left: 50%;
       bottom: 20px;
       transform: translateX(-50%);
       z-index: 50;
-      background: rgba(18, 19, 22, 0.88);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(17, 18, 21, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 9999px;
       padding: 6px;
-      box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
     .dock-item {
-      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 7px;
       padding: 9px 14px;
       border-radius: 9999px;
-      color: rgba(255, 255, 255, 0.62);
+      color: rgba(255, 255, 255, 0.6);
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
-      transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
       white-space: nowrap;
     }
-    .dock-item:hover { color: #ffffff; transform: translateY(-1px); }
+    .dock-item:hover { color: #ffffff; }
     .dock-item[aria-current="step"] {
       background: #ffffff;
-      color: var(--obsidian);
+      color: #111215;
       font-weight: 600;
-      box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.35);
     }
     .dock-item .dock-lbl { display: none; }
     .dock-item[aria-current="step"] .dock-lbl { display: inline; }
-    @media (min-width: 768px) {
-      .dock-item .dock-lbl { display: inline; }
-    }
+    @media (min-width: 768px) { .dock-item .dock-lbl { display: inline; } }
 
-    /* Comparison hover spotlight */
-    .comp-list:hover .comp-row:not(:hover) { opacity: 0.45; }
-    .comp-row { transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease; }
-
-    /* Tactile primary pill CTA */
-    .btn-ink {
-      background: var(--obsidian);
+    .btn-primary {
+      background: #111215;
       color: #ffffff;
       border-radius: 9999px;
       font-weight: 600;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, box-shadow 0.2s ease;
-      box-shadow: 0 10px 24px -10px rgba(18, 19, 22, 0.55);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease;
+      box-shadow: 0 12px 24px -10px rgba(17, 18, 21, 0.5);
     }
-    .btn-ink:hover { background: #262830; transform: translateY(-1px); }
-    .btn-ink:active { transform: translateY(1px); }
+    .btn-primary:hover { background: #262830; transform: translateY(-1px); }
 
-    .btn-ghost {
-      background: transparent;
-      color: var(--ink-muted);
-      border: 1px solid var(--hairline-strong);
-      border-radius: 9999px;
-      font-weight: 500;
-      transition: all 0.16s ease;
-    }
-    .btn-ghost:hover { color: var(--ink); border-color: var(--ink); background: rgba(255,255,255,0.6); }
-
-    .drop-active { outline: 2px dashed var(--obsidian); outline-offset: -4px; background: #f3f2ee !important; }
-    .bar-anim { transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .drop-active { outline: 2px dashed #111215; outline-offset: -4px; background: #f3f2ec !important; }
     svg text { font-size: 12px; }
   </style>
 </head>
-<body class="min-w-0 pb-28">
+<body class="pb-28">
 
-  <div class="max-w-5xl mx-auto px-4 sm:px-8 pt-6 sm:pt-9">
+  <!-- MINIMAL TOP BAR -->
+  <header class="max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-2 flex items-center justify-between">
+    <a href="#top" onclick="event.preventDefault(); goStep(1);" class="inline-flex items-center gap-2.5 group">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none" class="transition-transform duration-300 group-hover:scale-105">
+        <rect width="40" height="40" rx="11" fill="#111215"/>
+        <path d="M11 13.5L20 28.5L29 12.5" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="29.5" cy="12" r="2.7" fill="#ff5630"/>
+      </svg>
+      <span class="font-serif-hero text-3xl tracking-tight text-[#111215] leading-none">Veasa</span>
+    </a>
 
-    <!-- ULTRA-CLEAN MINIMAL STUDIO HEADER -->
-    <header class="flex items-center justify-between gap-4 mb-8 sm:mb-10">
-      <a href="#top" onclick="event.preventDefault(); goStep(1);" class="inline-flex items-center gap-3 group">
-        <!-- Minimalist Sculptural Veasa Mark -->
-        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" class="shrink-0 transition-transform duration-300 group-hover:scale-105">
-          <rect width="40" height="40" rx="12" fill="#121316"/>
-          <path d="M11 13.5L20 28.5L29 12.5" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="29.5" cy="12" r="2.6" fill="#ff5a36"/>
-        </svg>
-        <div class="flex items-baseline gap-2">
-          <span class="font-editorial text-3xl tracking-tight text-[#141518] leading-none">Veasa</span>
-          <span class="text-[11px] font-mono-num text-[#6e7077] tracking-tight hidden sm:inline">easy + visa</span>
-        </div>
-      </a>
-
-      <!-- Quiet Live Route Pill -->
-      <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-black/[0.07] shadow-sm">
-        <span class="w-2 h-2 rounded-full bg-[#109e67] live-dot"></span>
-        <span id="desk-step-badge" class="font-mono-num text-xs font-medium text-[#141518]">IST → BER</span>
-        <span class="text-black/15">·</span>
-        <span id="desk-route" class="text-xs text-[#6e7077] hidden sm:inline">Almanya</span>
-      </div>
-    </header>
-
-    <!-- MAIN FOCAL ARTIFACT STAGE -->
-    <main id="stage" class="min-w-0"></main>
-
-    <!-- QUIET INLINE STEP NAVIGATION -->
-    <div class="mt-8 flex items-center justify-between gap-3">
-      <button id="btn-prev" type="button" class="btn-ghost text-xs sm:text-sm px-4 py-2.5 inline-flex items-center gap-1.5 cursor-pointer">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
-        <span>Geri</span>
-      </button>
-      <button id="btn-next" type="button" class="btn-ink text-xs sm:text-sm px-6 py-3 inline-flex items-center gap-2 cursor-pointer">
-        <span id="btn-next-label">Pasaport Cüzdanı</span>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-      </button>
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-black/[0.07] text-xs">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#109e67]"></span>
+      <span id="desk-step-badge" class="font-mono-num font-semibold text-[#111215]">IST → MAD</span>
+      <span class="text-black/15">·</span>
+      <span id="desk-route" class="text-[#6c6e75] hidden sm:inline">İspanya</span>
     </div>
+  </header>
 
-  </div>
+  <!-- FULL-WIDTH SPATIAL STAGE -->
+  <main id="stage" class="max-w-6xl mx-auto px-5 sm:px-8 pt-6 sm:pt-8"></main>
 
-  <!-- FLOATING OBSIDIAN GLASS KEYLINE DOCK (@zafarlab inspired) -->
-  <nav aria-label="Veasa navigasyon" class="glass-dock flex items-center gap-1">
+  <!-- SLIDE-OVER AUTOFILL DRAWER (Keeps Step 5 completely uncluttered!) -->
+  <div id="autofill-drawer-backdrop"></div>
+  <aside id="autofill-drawer" aria-label="Hızlı Form Bilgileri">
+    <div class="px-6 py-5 border-b border-black/[0.07] flex items-center justify-between">
+      <div>
+        <div class="font-serif-hero text-2xl text-[#111215] leading-none">Veasa Oto-Doldur</div>
+        <p class="text-xs text-[#6c6e75] mt-1">Bilgilerin yalnızca tarayıcında saklanır.</p>
+      </div>
+      <button type="button" id="close-drawer-btn" class="w-8 h-8 rounded-full bg-[#f3f2ec] hover:bg-[#111215] hover:text-white flex items-center justify-center cursor-pointer transition">✕</button>
+    </div>
+    <div id="drawer-body" class="p-6 overflow-y-auto flex-1 space-y-4"></div>
+  </aside>
+
+  <!-- FLOATING GLASS KEYLINE DOCK -->
+  <nav aria-label="Veasa adımları" class="glass-dock flex items-center gap-1">
     <button type="button" data-goto="1" class="rail-tab dock-item">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
       <span class="dock-lbl">Rota</span>
@@ -360,60 +306,60 @@
       upload: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`,
       ext: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
       copy: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
-      plane: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>`,
+      plane: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>`,
       x: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
       down: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>`,
-      up: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>`
+      up: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>`,
+      arrow: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>`
     };
 
-    function flagRibbon(colors) {
-      return `<div class="h-1.5 w-10 rounded-full overflow-hidden flex border border-black/15 shrink-0">${colors.map(c => `<span style="background:${c};flex:1;"></span>`).join('')}</div>`;
-    }
-
-    function barcodeSvg() {
-      const widths = [2,1,3,1,1,2,4,1,2,1,1,3,2,1,2,3,1,1,2,1,3,2,1,2,1,4,1,2,1,2,3,1];
-      let x = 0;
-      const rects = widths.map((w, i) => {
-        const cur = x; x += w + 1.4;
-        return i % 2 === 0 ? `<rect x="${cur.toFixed(1)}" y="0" width="${w}" height="42" fill="#171a20"/>` : '';
-      }).join('');
-      return `<svg viewBox="0 0 ${Math.ceil(x)} 42" class="w-full h-10" aria-hidden="true">${rects}</svg>`;
-    }
-
-    // Authentic Consular SVG Stamps for Step 2 (Passport Page)
-    function consularStampSvg(type) {
-      if (type === 'schengen') {
-        return `<svg class="animate-stamp w-24 h-16 shrink-0" viewBox="0 0 120 74" fill="none">
-          <rect x="3" y="3" width="114" height="68" rx="6" stroke="#19355c" stroke-width="2.6" stroke-dasharray="110 3"/>
-          <rect x="7" y="7" width="106" height="60" rx="3" stroke="#19355c" stroke-width="1"/>
-          <text x="60" y="25" text-anchor="middle" fill="#19355c" font-family="JetBrains Mono" font-weight="700" style="font-size:11px;">SCHENGEN</text>
-          <text x="60" y="42" text-anchor="middle" fill="#19355c" font-family="JetBrains Mono" font-weight="700" style="font-size:10px;">ENTRY · EU</text>
-          <text x="60" y="58" text-anchor="middle" fill="#19355c" font-family="JetBrains Mono" style="font-size:9px;">VERIFIED</text>
-        </svg>`;
+    // Bespoke Painterly Atmosphere + Minimal Architectural Landmark Art per Country
+    const DEST_ART = {
+      spain: {
+        bg: "radial-gradient(120% 90% at 80% 10%, #fb923c 0%, transparent 55%), linear-gradient(155deg, #c2410c 0%, #7c2d12 100%)",
+        svg: `<svg viewBox="0 0 200 130" class="w-full h-full opacity-20"><circle cx="155" cy="36" r="24" fill="#fff"/><path d="M30 130V55l12-28 12 28v75M76 130V40l14-32 14 32v90M126 130V58l12-26 12 26v72" fill="#fff"/></svg>`
+      },
+      netherlands: {
+        bg: "radial-gradient(120% 90% at 85% 15%, #38bdf8 0%, transparent 55%), linear-gradient(155deg, #1d4ed8 0%, #1e3a8a 100%)",
+        svg: `<svg viewBox="0 0 200 130" class="w-full h-full opacity-20"><path d="M18 130V64l18-18 18 18v66H18zm42 0V54l16-14 16 14v76H60zm38 0V68h36v62H98zm42 0V48l22-18 22 18v82h-44z" fill="#fff"/></svg>`
+      },
+      uk: {
+        bg: "radial-gradient(120% 90% at 85% 15%, #818cf8 0%, transparent 55%), linear-gradient(155deg, #312e81 0%, #1e1b4b 100%)",
+        svg: `<svg viewBox="0 0 200 130" class="w-full h-full opacity-20"><path d="M90 130V42l12-30 12 30v88H90z" fill="#fff"/><circle cx="102" cy="58" r="7" fill="#312e81"/><path d="M20 130V96h64v34M120 130V88h62v42" fill="#fff"/></svg>`
+      },
+      switzerland: {
+        bg: "radial-gradient(120% 90% at 85% 12%, #f87171 0%, transparent 55%), linear-gradient(155deg, #b91c1c 0%, #7f1d1d 100%)",
+        svg: `<svg viewBox="0 0 200 130" class="w-full h-full opacity-20"><path d="M0 130L64 46l40 52 34-44 62 76H0z" fill="#fff"/></svg>`
+      },
+      greece: {
+        bg: "radial-gradient(120% 90% at 85% 10%, #7dd3fc 0%, transparent 55%), linear-gradient(155deg, #0284c7 0%, #075985 100%)",
+        svg: `<svg viewBox="0 0 200 130" class="w-full h-full opacity-20"><path d="M36 92a34 34 0 0 1 68 0v38H36V92zm76 12a26 26 0 0 1 52 0v26h-52v-26z" fill="#fff"/></svg>`
+      },
+      germany: {
+        bg: "radial-gradient(120% 90% at 85% 12%, #f59e0b 0%, transparent 55%), linear-gradient(155deg, #3f3f46 0%, #18181b 100%)",
+        svg: `<svg viewBox="0 0 200 130" class="w-full h-full opacity-20"><rect x="28" y="48" width="144" height="14" fill="#fff"/><rect x="40" y="62" width="14" height="68" fill="#fff"/><rect x="74" y="62" width="14" height="68" fill="#fff"/><rect x="112" y="62" width="14" height="68" fill="#fff"/><rect x="146" y="62" width="14" height="68" fill="#fff"/></svg>`
+      },
+      france: {
+        bg: "radial-gradient(120% 90% at 80% 10%, #60a5fa 0%, transparent 55%), linear-gradient(155deg, #1e3a8a 0%, #0f172a 100%)",
+        svg: `<svg viewBox="0 0 200 130" class="w-full h-full opacity-20"><path d="M98 12h4l8 58 26 60h-22l-14-24-14 24H64l26-60 8-58z" fill="#fff"/></svg>`
+      },
+      italy: {
+        bg: "radial-gradient(120% 90% at 85% 12%, #fbbf24 0%, transparent 55%), linear-gradient(155deg, #9a3412 0%, #431407 100%)",
+        svg: `<svg viewBox="0 0 200 130" class="w-full h-full opacity-20"><path d="M24 130V58h152v72h-22V92a14 14 0 0 0-28 0v38h-16V92a14 14 0 0 0-28 0v38H66V92a14 14 0 0 0-28 0v38H24z" fill="#fff"/></svg>`
+      },
+      usa: {
+        bg: "radial-gradient(120% 90% at 80% 10%, #f43f5e 0%, transparent 55%), linear-gradient(155deg, #1e293b 0%, #090d16 100%)",
+        svg: `<svg viewBox="0 0 200 130" class="w-full h-full opacity-20"><rect x="26" y="68" width="24" height="62" fill="#fff"/><rect x="58" y="42" width="28" height="88" fill="#fff"/><rect x="94" y="22" width="32" height="108" fill="#fff"/><rect x="134" y="54" width="36" height="76" fill="#fff"/></svg>`
+      },
+      canada: {
+        bg: "radial-gradient(120% 90% at 80% 10%, #34d399 0%, transparent 55%), linear-gradient(155deg, #065f46 0%, #022c22 100%)",
+        svg: `<svg viewBox="0 0 200 130" class="w-full h-full opacity-20"><path d="M10 130L72 38l54 92H10zm82 0l48-68 50 68H92z" fill="#fff"/></svg>`
+      },
+      uae: {
+        bg: "radial-gradient(120% 90% at 80% 10%, #fcd34d 0%, transparent 55%), linear-gradient(155deg, #b45309 0%, #451a03 100%)",
+        svg: `<svg viewBox="0 0 200 130" class="w-full h-full opacity-20"><path d="M98 10h4l4 46 8 34 12 40H74l12-40 8-34 4-46z" fill="#fff"/></svg>`
       }
-      if (type === 'usa') {
-        return `<svg class="animate-stamp w-24 h-16 shrink-0" viewBox="0 0 120 74" fill="none">
-          <ellipse cx="60" cy="37" rx="54" ry="31" stroke="#9c2427" stroke-width="2.5"/>
-          <ellipse cx="60" cy="37" rx="48" ry="25" stroke="#9c2427" stroke-width="1" stroke-dasharray="3 2"/>
-          <text x="60" y="29" text-anchor="middle" fill="#9c2427" font-family="JetBrains Mono" font-weight="700" style="font-size:10px;">ADMITTED</text>
-          <text x="60" y="44" text-anchor="middle" fill="#9c2427" font-family="JetBrains Mono" font-weight="700" style="font-size:11px;">U.S.A. B1/B2</text>
-          <text x="60" y="56" text-anchor="middle" fill="#9c2427" font-family="JetBrains Mono" style="font-size:8px;">DHS · CBP</text>
-        </svg>`;
-      }
-      if (type === 'uk') {
-        return `<svg class="animate-stamp w-20 h-16 shrink-0" viewBox="0 0 90 74" fill="none">
-          <circle cx="45" cy="37" r="32" stroke="#19355c" stroke-width="2.4"/>
-          <circle cx="45" cy="37" r="26" stroke="#19355c" stroke-width="1"/>
-          <text x="45" y="33" text-anchor="middle" fill="#19355c" font-family="JetBrains Mono" font-weight="700" style="font-size:10px;">UKVI</text>
-          <text x="45" y="47" text-anchor="middle" fill="#19355c" font-family="JetBrains Mono" font-weight="700" style="font-size:9px;">BORDER</text>
-        </svg>`;
-      }
-      return `<svg class="animate-stamp w-24 h-16 shrink-0" viewBox="0 0 120 74" fill="none">
-        <polygon points="18,4 102,4 116,18 116,56 102,70 18,70 4,56 4,18" stroke="#195638" stroke-width="2.4"/>
-        <text x="60" y="31" text-anchor="middle" fill="#195638" font-family="JetBrains Mono" font-weight="700" style="font-size:11px;">CANADA</text>
-        <text x="60" y="47" text-anchor="middle" fill="#195638" font-family="JetBrains Mono" font-weight="700" style="font-size:9px;">CBSA · TRV</text>
-      </svg>`;
-    }
+    };
 
     const COUNTRIES = [
       {
@@ -784,6 +730,7 @@
       return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L9 11a16 16 0 0 0 4 4l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>`;
     }
 
+
     // =========================================================================
     // RENDER MASTER
     // =========================================================================
@@ -794,23 +741,13 @@
       const res = analyze(country, state.profile, docState, docs);
 
       document.getElementById("desk-step-badge").textContent = `IST → ${country.iata}`;
-      document.getElementById("desk-route").textContent = `${country.name} · ${country.center}`;
+      document.getElementById("desk-route").textContent = country.name;
 
       document.querySelectorAll(".rail-tab").forEach(btn => {
         const s = Number(btn.dataset.goto);
         if (s === state.step) btn.setAttribute("aria-current", "step");
         else btn.removeAttribute("aria-current");
       });
-
-      document.getElementById("btn-prev").classList.toggle("invisible", state.step === 1);
-      document.getElementById("btn-next-label").textContent = {
-        1: "Pasaport Cüzdanı",
-        2: "Kabul Analizi",
-        3: `Evrak Dosyası (${res.done}/${res.total})`,
-        4: "Canlı Randevu Panosu",
-        5: "Strateji & Mektup",
-        6: "Yeni Rota Seç"
-      }[state.step];
 
       const stage = document.getElementById("stage");
       if (state.step === 1) stage.innerHTML = renderStep1(country);
@@ -819,505 +756,377 @@
       else if (state.step === 4) stage.innerHTML = renderStep4(country, docs, docState, res);
       else if (state.step === 5) stage.innerHTML = renderStep5(country);
       else stage.innerHTML = renderStep6(country, res);
+
+      renderDrawer();
     }
 
-    // STEP 1: DESTINATION STUDIO + PERFORATED PAPER BOARDING RECEIPT (@heyyashd inspired)
+    // STEP 1: FULL-VIEWPORT HORIZONTAL 3D DESTINATION POSTER CAROUSEL (ZERO 2-COLUMN FORM!)
     function renderStep1(sel) {
-      const sorted = [...COUNTRIES].sort((a, b) => a.refusalRate - b.refusalRate);
+      const getRate = c => (c.cityRates && c.cityRates[state.profile.city]) || c.refusalRate;
+      const sorted = [...COUNTRIES].map(c => ({ ...c, rate: getRate(c) })).sort((a, b) => a.rate - b.rate);
+      const selRate = getRate(sel);
       return `
-        <div class="stage-enter space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-              <p class="font-mono-num text-[11px] uppercase tracking-[0.14em] text-[#6e7077]">01 · Rota Seçimi</p>
-              <h1 class="font-editorial text-4xl sm:text-5xl tracking-tight text-[#141518] leading-[1.06] mt-1">Nereye uçuyoruz?</h1>
-            </div>
-            <p class="text-xs text-[#6e7077]">Türkiye çıkışlı 11 yoğun rota · 2025/26 resmi ret sırasıyla</p>
+        <div class="enter-up space-y-6">
+          <div class="text-center max-w-xl mx-auto space-y-2 pt-2">
+            <p class="font-mono-num text-[11px] uppercase tracking-[0.18em] text-[#6c6e75]">Türkiye çıkışlı 11 yoğun destinasyon</p>
+            <h1 class="font-serif-hero text-5xl sm:text-6xl tracking-tight text-[#111215] leading-[1.02]">Nereye uçuyorsun?</h1>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <!-- Clean Studio Country List -->
-            <section class="lg:col-span-7 studio-card p-4 sm:p-5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                ${sorted.map(c => {
-                  const active = c.id === state.country;
-                  const dotCol = c.refusalRate <= 10 ? "#109e67" : c.refusalRate <= 17 ? "#d97706" : "#ff5a36";
-                  return `
-                    <button type="button" data-select-country="${c.id}" aria-pressed="${active}"
-                      class="dest-pill px-4 py-3.5 text-left flex items-center justify-between gap-3 cursor-pointer">
-                      <div class="flex items-center gap-3 min-w-0">
-                        ${flagRibbon(c.colors)}
-                        <div class="min-w-0">
-                          <div class="text-sm font-semibold truncate">${esc(c.name)}</div>
-                          <div class="font-mono-num text-[11px] ${active ? "text-white/55" : "text-[#6e7077]"}">IST → ${c.iata}</div>
-                        </div>
-                      </div>
-                      <div class="text-right shrink-0">
-                        <div class="inline-flex items-center gap-1.5 font-mono-num text-xs font-semibold">
-                          <span class="w-1.5 h-1.5 rounded-full" style="background:${dotCol};"></span>
-                          <span>%${c.refusalRate}</span>
-                        </div>
-                        <div class="text-[11px] ${active ? "text-white/50" : "text-[#8b8d94]"}">${c.apptDifficulty}</div>
-                      </div>
-                    </button>
-                  `;
-                }).join("")}
-              </div>
-            </section>
+          <!-- Horizontal Spatial Poster Deck -->
+          <div class="relative">
+            <button type="button" onclick="document.getElementById('dest-deck').scrollBy({left:-320,behavior:'smooth'})" aria-label="Sola kaydır" class="hidden md:flex absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 border border-black/10 shadow-md items-center justify-center text-[#111215] hover:bg-[#111215] hover:text-white cursor-pointer transition">←</button>
+            <button type="button" onclick="document.getElementById('dest-deck').scrollBy({left:320,behavior:'smooth'})" aria-label="Sağa kaydır" class="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 border border-black/10 shadow-md items-center justify-center text-[#111215] hover:bg-[#111215] hover:text-white cursor-pointer transition">→</button>
+          <div id="dest-deck" class="deck-track">
+            ${sorted.map(c => {
+              const active = c.id === state.country;
+              const art = DEST_ART[c.id] || DEST_ART.spain;
+              return `
+                <button type="button" data-select-country="${c.id}" aria-pressed="${active}"
+                  class="dest-poster" style="background: ${art.bg};">
+                  <div class="absolute inset-x-0 bottom-0 h-36 pointer-events-none">${art.svg}</div>
 
-            <!-- Perforated Physical Paper Boarding Receipt -->
-            <aside class="lg:col-span-5 receipt-paper p-6 pb-8 space-y-5">
-              <div class="flex items-center justify-between text-[11px] font-mono-num text-[#6e7077] uppercase tracking-wider">
-                <span>VEASA BOARDING STUB</span>
-                <span>${sel.iso} · 2026</span>
-              </div>
+                  <div class="relative z-10 flex items-center justify-between w-full">
+                    <span class="font-mono-num text-xs font-semibold px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md">IST → ${c.iata}</span>
+                    <span class="font-mono-num text-xs font-bold px-2.5 py-1 rounded-full ${c.refusalRate <= 10 ? "bg-emerald-400/25 text-emerald-100" : c.refusalRate <= 17 ? "bg-amber-400/25 text-amber-100" : "bg-rose-400/25 text-rose-100"}">%${c.rate} ret</span>
+                  </div>
 
-              <div class="flex items-center justify-between py-3 border-y border-dashed border-black/15">
-                <div>
-                  <div class="text-[11px] font-mono-num text-[#6e7077]">FROM</div>
-                  <div class="font-mono-num text-3xl font-bold tracking-tight text-[#141518]">IST</div>
-                </div>
-                <div class="flex-1 mx-4 flex items-center gap-1.5">
-                  <div class="h-px flex-1 border-t border-dashed border-black/25"></div>
-                  <span class="text-[#ff5a36]">${ICONS.plane}</span>
-                  <div class="h-px flex-1 border-t border-dashed border-black/25"></div>
-                </div>
-                <div class="text-right">
-                  <div class="text-[11px] font-mono-num text-[#6e7077]">TO</div>
-                  <div class="font-mono-num text-3xl font-bold tracking-tight text-[#141518]">${sel.iata}</div>
-                </div>
-              </div>
+                  <div class="relative z-10 space-y-1.5">
+                    <div class="text-xs text-white/70">${esc(c.region)} · ${esc(c.center)}</div>
+                    <div class="font-serif-hero text-4xl leading-none tracking-tight">${esc(c.name)}</div>
+                    <div class="flex items-center justify-between pt-3 mt-2 border-t border-white/15 text-[11px] font-mono-num text-white/80">
+                      <span>${esc(c.fee)}</span>
+                      <span>${esc(c.processing)}</span>
+                    </div>
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
 
-              <dl class="space-y-3 text-xs">
-                <div class="flex items-center justify-between">
-                  <dt class="text-[#6e7077]">Destinasyon</dt>
-                  <dd class="font-semibold text-[#141518]">${esc(sel.name)} (${esc(sel.region)})</dd>
-                </div>
-                <div class="flex items-center justify-between">
-                  <dt class="text-[#6e7077]">Resmi Ret Oranı</dt>
-                  <dd class="font-mono-num font-bold text-[#ff5a36]">%${sel.refusalRate}</dd>
-                </div>
-                <div class="flex items-center justify-between">
-                  <dt class="text-[#6e7077]">Başvuru Merkezi</dt>
-                  <dd class="font-semibold text-[#141518]">${esc(sel.center)}</dd>
-                </div>
-                <div class="flex items-center justify-between">
-                  <dt class="text-[#6e7077]">Resmi Harç</dt>
-                  <dd class="font-mono-num font-semibold text-[#141518]">${esc(sel.fee)}</dd>
-                </div>
-                <div class="flex items-center justify-between">
-                  <dt class="text-[#6e7077]">Sonuç Süresi</dt>
-                  <dd class="font-semibold text-[#141518]">${esc(sel.processing)}</dd>
-                </div>
-              </dl>
-
-              <div class="pt-4 border-t border-dashed border-black/15 space-y-2">
-                ${barcodeSvg()}
-                <div class="text-center font-mono-num text-[11px] tracking-[0.22em] text-[#8b8d94]">01200${sel.iata}343994</div>
-              </div>
-            </aside>
+          </div>
+          <!-- Single Focused Selection Strip + Primary CTA -->
+          <div class="max-w-2xl mx-auto bg-white rounded-full p-2.5 pl-6 border border-black/[0.07] shadow-[0_18px_36px_-22px_rgba(17,18,21,0.18)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3 flex-wrap text-xs">
+              <span class="font-semibold text-[#111215]">${esc(sel.name)}</span>
+              <span class="text-black/15">·</span>
+              <span class="font-mono-num text-[#6c6e75]">Resmi ret %${selRate}</span>
+              <span class="text-black/15">·</span>
+              <span class="text-[#6c6e75]">${esc(sel.center)}</span>
+            </div>
+            <button type="button" onclick="goStep(2)" class="btn-primary text-xs sm:text-sm px-6 py-3 inline-flex items-center justify-center gap-2 cursor-pointer shrink-0">
+              <span>Pasaportunu Hazırla</span>${ICONS.arrow}
+            </button>
           </div>
         </div>
       `;
     }
 
-    // STEP 2: DIE-CUT TACTILE STICKERS + SLOTTED VISA WALLET POCKET (@heyyashd + @ailsa_salsabila inspired)
+    // STEP 2: FANNED PHYSICAL VISA CARDS + CLEAN HORIZONTAL PROFILE PILLS (ZERO 2-COLUMN FORM!)
     function renderStep2(country) {
       const p = state.profile;
       const hasSchengen = p.visas.includes("schengen");
-      const noVisa = p.visas.length === 0;
-      const walletCards = [
-        { id: "schengen", title: "Schengen", code: "EU · C-TYPE", sub: "Son 2 yılda kullanılmış", bg: "linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)" },
-        { id: "usa", title: "ABD (B1/B2)", code: "USA · 10YR", sub: "Aktif veya geçmiş vize", bg: "linear-gradient(135deg, #f25236 0%, #c8321c 100%)" },
-        { id: "uk", title: "İngiltere", code: "UKVI · VISITOR", sub: "Standard Visitor", bg: "linear-gradient(135deg, #5b42f3 0%, #3b26b8 100%)" },
-        { id: "canada", title: "Kanada", code: "IRCC · TRV", sub: "Visitor / TRV", bg: "linear-gradient(135deg, #0ea56c 0%, #067a4e 100%)" }
+      const cards = [
+        { id: "schengen", title: "Schengen", code: "EU · C-TYPE", sub: "Son 2 yıl", rot: "-2.5deg", bg: "linear-gradient(135deg, #2563eb 0%, #1e40af 100%)" },
+        { id: "usa", title: "ABD B1/B2", code: "USA · 10YR", sub: "Aktif / Geçmiş", rot: "-0.8deg", bg: "linear-gradient(135deg, #ef4444 0%, #991b1b 100%)" },
+        { id: "uk", title: "İngiltere", code: "UKVI", sub: "Visitor", rot: "0.8deg", bg: "linear-gradient(135deg, #6366f1 0%, #3730a3 100%)" },
+        { id: "canada", title: "Kanada", code: "IRCC · TRV", sub: "Visitor", rot: "2.5deg", bg: "linear-gradient(135deg, #10b981 0%, #065f46 100%)" }
       ];
 
       return `
-        <div class="stage-enter space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-              <p class="font-mono-num text-[11px] uppercase tracking-[0.14em] text-[#6e7077]">02 · Profil &amp; Vize Cüzdanı</p>
-              <h1 class="font-editorial text-4xl sm:text-5xl tracking-tight text-[#141518] leading-[1.06] mt-1">Pasaportun ne söylüyor?</h1>
-            </div>
-            <p class="text-xs text-[#6e7077]">Birden fazla vize kartını yukarı çekebilirsin (ör. Schengen + ABD)</p>
+        <div class="enter-up max-w-4xl mx-auto space-y-10">
+          <div class="text-center space-y-2">
+            <p class="font-mono-num text-[11px] uppercase tracking-[0.18em] text-[#6c6e75]">Pasaport geçmişi &amp; profil</p>
+            <h1 class="font-serif-hero text-5xl sm:text-6xl tracking-tight text-[#111215] leading-[1.02]">Elindeki vizeleri seç.</h1>
+            <p class="text-xs text-[#6c6e75]">Birden fazla kartı aynı anda seçebilirsin (ör. hem Schengen hem ABD).</p>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <!-- LEFT: DIE-CUT TACTILE STICKER CHOICES -->
-            <section class="lg:col-span-7 space-y-6">
-              <div class="space-y-2.5">
-                <div class="text-xs font-medium text-[#6e7077]">Çalışma Durumu</div>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                  ${[
-                    ["employee", "SGK’lı Çalışan", "Bordrolu"],
-                    ["owner", "Şirket Sahibi", "İşveren"],
-                    ["student", "Öğrenci", "Sponsorlu"],
-                    ["retired", "Emekli", "Düzenli maaş"],
-                    ["freelancer", "Serbest", "Freelance"]
-                  ].map(([v, l, sub]) => `
-                    <button type="button" data-set-profile="employment" data-val="${v}" aria-pressed="${p.employment === v}"
-                      class="sticker-choice p-3.5 text-left flex items-center gap-3 cursor-pointer">
-                      <span class="shrink-0">${ILLUS[v]}</span>
-                      <div class="min-w-0">
-                        <div class="text-xs font-semibold leading-tight truncate">${l}</div>
-                        <div class="sticker-sub text-[11px] text-[#6e7077] mt-0.5">${sub}</div>
-                      </div>
-                    </button>
-                  `).join("")}
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div class="space-y-2.5">
-                  <div class="text-xs font-medium text-[#6e7077]">Seyahat Amacı</div>
-                  <div class="space-y-2">
-                    ${[
-                      ["tourist", "Turistik", "Tatil & gezi"],
-                      ["business", "Ticari / İş", "Toplantı & fuar"],
-                      ["visit", "Aile / Arkadaş", "Davetiyeli"]
-                    ].map(([v, l, sub]) => `
-                      <button type="button" data-set-profile="purpose" data-val="${v}" aria-pressed="${p.purpose === v}"
-                        class="sticker-choice w-full px-3.5 py-2.5 text-left flex items-center gap-3 cursor-pointer">
-                        <span class="shrink-0">${ILLUS[v]}</span>
-                        <div>
-                          <div class="text-xs font-semibold">${l}</div>
-                          <div class="sticker-sub text-[11px] text-[#6e7077]">${sub}</div>
-                        </div>
-                      </button>
-                    `).join("")}
+          <!-- 4 Fanned Physical Visa Cards -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2">
+            ${cards.map(v => {
+              const active = p.visas.includes(v.id);
+              return `
+                <button type="button" data-toggle-visa="${v.id}" aria-pressed="${active}"
+                  class="visa-fan-card text-left" style="background:${v.bg}; transform: rotate(${v.rot});">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono-num text-[10px] tracking-widest text-white/75">${v.code}</span>
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs ${active ? "bg-white text-[#111215]" : "bg-black/20 text-white/75"}">
+                      ${active ? ICONS.check : "+"}
+                    </span>
                   </div>
-                </div>
-
-                <div class="space-y-2.5">
-                  <div class="text-xs font-medium text-[#6e7077]">Finansal Yeterlilik</div>
-                  <div class="space-y-2">
-                    ${[
-                      ["basic", "Temel", "Masraf karşılığı"],
-                      ["medium", "Orta", "2x bakiye + maaş"],
-                      ["strong", "Güçlü", "3x+ & mülk"]
-                    ].map(([v, l, sub]) => `
-                      <button type="button" data-set-profile="finance" data-val="${v}" aria-pressed="${p.finance === v}"
-                        class="sticker-choice w-full px-3.5 py-2.5 text-left flex items-center gap-3 cursor-pointer">
-                        <span class="shrink-0">${ILLUS[v]}</span>
-                        <div>
-                          <div class="text-xs font-semibold">${l}</div>
-                          <div class="sticker-sub text-[11px] text-[#6e7077]">${sub}</div>
-                        </div>
-                      </button>
-                    `).join("")}
+                  <div>
+                    <div class="font-serif-hero text-2xl leading-tight">${v.title}</div>
+                    <div class="text-[11px] text-white/75 mt-0.5">${v.sub}</div>
                   </div>
-                </div>
-              </div>
-
-              <!-- Minimal Hairline Footer Bar for Validity & City -->
-              <div class="studio-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="space-y-1.5">
-                  <div class="text-[11px] font-mono-num uppercase tracking-wider text-[#6e7077]">Pasaport Kalan Süre</div>
-                  <div class="flex flex-wrap gap-1.5">
-                    ${[["short", "< 6 Ay"], ["medium", "6 Ay–1 Yıl"], ["long", "1–3 Yıl"], ["verylong", "3–5+ Yıl"]].map(([v, l]) => `
-                      <button type="button" data-set-profile="passport" data-val="${v}" aria-pressed="${p.passport === v}"
-                        class="text-xs font-medium px-2.5 py-1 rounded-full cursor-pointer transition ${p.passport === v ? "bg-[#121316] text-white" : "bg-[#f3f2ee] text-[#5b5d64] hover:text-[#141518]"}">${l}</button>
-                    `).join("")}
-                  </div>
-                </div>
-                <div class="space-y-1.5">
-                  <div class="text-[11px] font-mono-num uppercase tracking-wider text-[#6e7077]">Şehir</div>
-                  <div class="flex flex-wrap gap-1.5">
-                    ${[["istanbul", "İstanbul"], ["ankara", "Ankara"], ["izmir", "İzmir"]].map(([v, l]) => `
-                      <button type="button" data-set-profile="city" data-val="${v}" aria-pressed="${p.city === v}"
-                        class="text-xs font-medium px-3 py-1 rounded-full cursor-pointer transition ${p.city === v ? "bg-[#121316] text-white" : "bg-[#f3f2ee] text-[#5b5d64] hover:text-[#141518]"}">${l}</button>
-                    `).join("")}
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- RIGHT: SLOTTED PHYSICAL VISA WALLET POCKET (@heyyashd inspired) -->
-            <aside class="lg:col-span-5 studio-obsidian p-5 sm:p-6 space-y-5">
-              <div class="flex items-center justify-between">
-                <div>
-                  <div class="font-mono-num text-[11px] uppercase tracking-widest text-white/45">VİZE CÜZDANI</div>
-                  <div class="text-sm font-semibold text-white mt-0.5">Mevcut vizelerini seç</div>
-                </div>
-                <button type="button" data-clear-visas="1" class="text-[11px] font-medium px-3 py-1 rounded-full border cursor-pointer transition ${noVisa ? "bg-white text-[#121316] border-white" : "border-white/15 text-white/60 hover:text-white"}">
-                  İlk Başvuru
                 </button>
+              `;
+            }).join("")}
+          </div>
+
+          ${hasSchengen ? `
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <span class="text-xs text-[#6c6e75] mr-1">Son Schengen süren (AB Cascade):</span>
+              ${[["1", "Kısa / Tek"], ["6m", "6 Ay"], ["1y", "1 Yıl"], ["3y", "3+ Yıl"]].map(([v, l]) => `
+                <button type="button" data-set-profile="schengenLevel" data-val="${v}" aria-pressed="${p.schengenLevel === v}" class="seg-btn bg-white border border-black/[0.06]">${l}</button>
+              `).join("")}
+            </div>
+          ` : ""}
+
+          <!-- Ultra-Clean Airy Segmented Profile Rows (Zero heavy boxes!) -->
+          <div class="bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.07] space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-black/[0.06]">
+              <span class="text-xs font-medium text-[#6c6e75]">Çalışma Durumu</span>
+              <div class="flex flex-wrap gap-1">
+                ${[["employee", "SGK’lı"], ["owner", "Şirket Sahibi"], ["student", "Öğrenci"], ["retired", "Emekli"], ["freelancer", "Serbest"]].map(([v, l]) => `
+                  <button type="button" data-set-profile="employment" data-val="${v}" aria-pressed="${p.employment === v}" class="seg-btn">${l}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-black/[0.06]">
+              <span class="text-xs font-medium text-[#6c6e75]">Seyahat Amacı</span>
+              <div class="flex flex-wrap gap-1">
+                ${[["tourist", "Turistik"], ["business", "Ticari / İş"], ["visit", "Aile / Arkadaş"]].map(([v, l]) => `
+                  <button type="button" data-set-profile="purpose" data-val="${v}" aria-pressed="${p.purpose === v}" class="seg-btn">${l}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-black/[0.06]">
+              <span class="text-xs font-medium text-[#6c6e75]">Finansal Güç</span>
+              <div class="flex flex-wrap gap-1">
+                ${[["basic", "Temel"], ["medium", "Orta (2x + Maaş)"], ["strong", "Güçlü (3x+ / Mülk)"]].map(([v, l]) => `
+                  <button type="button" data-set-profile="finance" data-val="${v}" aria-pressed="${p.finance === v}" class="seg-btn">${l}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span class="text-xs font-medium text-[#6c6e75]">Pasaport &amp; Şehir</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${[["short", "<6 Ay"], ["medium", "6–12 Ay"], ["long", "1–3 Yıl"], ["verylong", "3+ Yıl"]].map(([v, l]) => `
+                  <button type="button" data-set-profile="passport" data-val="${v}" aria-pressed="${p.passport === v}" class="seg-btn text-xs py-1.5 px-3">${l}</button>
+                `).join("")}
+                <span class="text-black/15 mx-1">|</span>
+                ${[["istanbul", "İstanbul"], ["ankara", "Ankara"], ["izmir", "İzmir"]].map(([v, l]) => `
+                  <button type="button" data-set-profile="city" data-val="${v}" aria-pressed="${p.city === v}" class="seg-btn text-xs py-1.5 px-3">${l}</button>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-center">
+            <button type="button" onclick="goStep(3)" class="btn-primary text-sm px-8 py-3.5 inline-flex items-center gap-2 cursor-pointer">
+              <span>Kabul Analizini Gör</span>${ICONS.arrow}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // STEP 3: FULL-BLEED EDITORIAL SCORE HERO + VERTICAL ARCHITECTURAL SKYLINE CHART
+    function renderStep3(country, res) {
+      const sorted = [...COUNTRIES].map(c => ({ ...c, rate: (c.cityRates && c.cityRates[state.profile.city]) || c.refusalRate })).sort((a, b) => a.rate - b.rate);
+      const art = DEST_ART[country.id] || DEST_ART.spain;
+      const avgBottomPct = ((14.6 / 55) * 100).toFixed(1);
+
+      return `
+        <div class="enter-up space-y-8">
+          <!-- Full-Width Editorial Hero Band -->
+          <section class="rounded-[32px] p-7 sm:p-10 text-white relative overflow-hidden shadow-[0_28px_60px_-24px_rgba(17,18,21,0.45)]" style="background:${art.bg};">
+            <div class="absolute right-0 bottom-0 w-72 h-48 pointer-events-none opacity-80">${art.svg}</div>
+            <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-8">
+              <div class="space-y-2">
+                <div class="font-mono-num text-xs uppercase tracking-[0.18em] text-white/75">${esc(country.name)} · ${esc(res.visaLabels.join(" + "))}</div>
+                <div class="font-serif-hero text-7xl sm:text-8xl leading-none tracking-tight">%${res.score}</div>
+                <div class="text-sm text-white/85">Kişiselleştirilmiş kabul ihtimali · Resmi ret oranı <strong class="font-mono-num">%${res.refusal}</strong></div>
               </div>
 
-              <!-- Stacked Slotted Cards -->
-              <div class="pt-3 space-y-2.5">
-                ${walletCards.map(v => {
-                  const active = p.visas.includes(v.id);
+              <div class="max-w-sm space-y-3 bg-black/20 backdrop-blur-md p-5 rounded-2xl border border-white/15">
+                <div class="font-mono-num text-[10px] uppercase tracking-widest text-white/65">Tahmini Vize Süresi</div>
+                <div class="font-serif-hero text-3xl leading-tight">${esc(res.duration.main)}</div>
+                <p class="text-xs text-white/80 leading-relaxed">${esc(res.duration.note)}</p>
+                ${res.duration.steps ? `
+                  <div class="grid grid-cols-5 gap-1 pt-2">
+                    ${res.duration.steps.map((s, idx) => `
+                      <div class="text-center font-mono-num text-[10px] py-1 rounded-lg ${idx === res.duration.activeIdx ? "bg-white text-[#111215] font-bold" : "bg-white/10 text-white/70"}">${s}</div>
+                    `).join("")}
+                  </div>
+                ` : ""}
+              </div>
+            </div>
+          </section>
+
+          <!-- Full-Width Vertical Skyline Refusal Chart (NOT a horizontal list!) -->
+          <section class="bg-white rounded-[32px] p-6 sm:p-8 border border-black/[0.07] space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="font-serif-hero text-3xl text-[#111215] leading-none">${state.chartMode === "countries" ? "Resmi ret oranları" : "Skoruna etki edenler"}</h2>
+                <p class="text-xs text-[#6c6e75] mt-1">${state.chartMode === "countries" ? "2025/2026 Türkiye çıkışlı veriler · Kıyaslamak için sütuna tıkla" : "Resmi baz orana vize geçmişi, finans ve evrak katkın"}</p>
+              </div>
+              <div class="inline-flex p-1 rounded-full bg-[#f3f2ec] self-start">
+                <button type="button" data-chart-mode="countries" class="seg-btn text-xs py-1.5 px-4" aria-pressed="${state.chartMode === "countries"}">Ülkeler</button>
+                <button type="button" data-chart-mode="factors" class="seg-btn text-xs py-1.5 px-4" aria-pressed="${state.chartMode === "factors"}">Etkiler</button>
+              </div>
+            </div>
+
+            ${state.chartMode === "countries" ? `
+              <div class="relative pt-8 pb-2 overflow-x-auto">
+                <div class="min-w-[640px] relative">
+                  <!-- AB Average Dashed Line -->
+                  <div class="absolute left-0 right-0 border-t border-dashed border-[#111215]/20 pointer-events-none z-0 flex justify-start" style="bottom: calc(40px + ${avgBottomPct}%);">
+                    <span class="font-mono-num text-[10px] text-[#6c6e75] bg-white pr-2 -mt-2.5">AB TR ORT %14,6</span>
+                  </div>
+
+                  <div class="skyline-grid relative z-10 grid grid-cols-11 gap-2 sm:gap-3 items-end">
+                    ${sorted.map(c => {
+                      const sel = c.id === state.country;
+                      const hPct = Math.max(12, Math.min(100, (c.rate / 55) * 100)).toFixed(1);
+                      const col = sel ? "#111215" : c.rate <= 10 ? "#109e67" : c.rate <= 17 ? "#f59e0b" : "#ff5630";
+                      return `
+                        <button type="button" data-select-country="${c.id}" class="skyline-col group">
+                          <span class="font-mono-num text-[11px] mb-2 ${sel ? "font-bold text-[#111215]" : "text-[#6c6e75]"}">%${c.rate}</span>
+                          <div class="skyline-bar" style="height:${hPct}%; background:${col};"></div>
+                          <span class="font-mono-num text-[11px] mt-2.5 ${sel ? "font-bold text-[#111215]" : "text-[#6c6e75]"}">${c.iata}</span>
+                          <span class="text-[10px] text-[#8b8d94] truncate max-w-full">${esc(c.name)}</span>
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+              </div>
+            ` : `
+              <div class="divide-y divide-black/[0.06]">
+                ${res.factors.map(f => {
+                  const sign = f.isBase ? "" : (f.delta >= 0 ? "+" : "");
+                  const col = f.isBase ? "text-[#111215]" : f.delta >= 0 ? "text-[#109e67]" : "text-[#ff5630]";
                   return `
-                    <button type="button" data-toggle-visa="${v.id}" aria-pressed="${active}"
-                      class="wallet-slot-card w-full text-left flex items-center justify-between gap-3"
-                      style="background: ${v.bg};">
+                    <div class="py-3.5 flex items-center justify-between gap-4">
                       <div>
-                        <div class="font-mono-num text-[10px] tracking-widest text-white/70">${v.code}</div>
-                        <div class="text-base font-semibold tracking-tight mt-0.5">${v.title}</div>
-                        <div class="text-[11px] text-white/75">${v.sub}</div>
+                        <div class="text-sm font-medium text-[#111215]">${esc(f.label)}</div>
+                        <div class="text-xs text-[#6c6e75]">${esc(f.note)}</div>
                       </div>
-                      <span class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${active ? "bg-white text-[#121316]" : "bg-black/25 text-white/70"}">
-                        ${active ? ICONS.check : "+"}
-                      </span>
-                    </button>
+                      <span class="font-mono-num text-sm font-semibold ${col} shrink-0">${sign}${f.delta}${f.isBase ? "%" : " p"}</span>
+                    </div>
                   `;
                 }).join("")}
               </div>
+            `}
+          </section>
 
-              ${hasSchengen ? `
-                <div class="pt-4 border-t border-white/10 space-y-2">
-                  <div class="text-xs text-white/70">Son Schengen vizenin süresi? <span class="text-white/40">(AB Cascade)</span></div>
-                  <div class="grid grid-cols-4 gap-1.5">
-                    ${[["1", "Kısa"], ["6m", "6 Ay"], ["1y", "1 Yıl"], ["3y", "3+ Yıl"]].map(([v, l]) => `
-                      <button type="button" data-set-profile="schengenLevel" data-val="${v}"
-                        class="text-xs font-medium py-1.5 rounded-xl cursor-pointer transition ${p.schengenLevel === v ? "bg-white text-[#121316] font-semibold" : "bg-white/10 text-white/70 hover:bg-white/15"}">${l}</button>
-                    `).join("")}
-                  </div>
-                </div>
-              ` : ""}
-            </aside>
+          <div class="flex justify-center">
+            <button type="button" onclick="goStep(4)" class="btn-primary text-sm px-8 py-3.5 inline-flex items-center gap-2 cursor-pointer">
+              <span>Evrak Dosyasını Aç (${res.done}/${res.total})</span>${ICONS.arrow}
+            </button>
           </div>
         </div>
       `;
     }
 
-    // STEP 3: PAINTERLY SPACES VISA CARD + SWISS-MINIMAL OFFICIAL COMPARISON (@serhanbaydi + @heyyashd inspired)
-    function renderStep3(country, res) {
-      const cardTone = res.score >= 78 ? "spaces-card-high" : res.score >= 58 ? "spaces-card-mid" : "spaces-card-risk";
-      const tier = res.score >= 78 ? "Yüksek Onay İhtimali" : res.score >= 58 ? "Orta · Güçlendirilebilir" : "Yüksek Ret Riski";
-      const sorted = [...COUNTRIES].map(c => ({ ...c, rate: (c.cityRates && c.cityRates[state.profile.city]) || c.refusalRate })).sort((a, b) => a.rate - b.rate);
-
-      return `
-        <div class="stage-enter space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-              <p class="font-mono-num text-[11px] uppercase tracking-[0.14em] text-[#6e7077]">03 · Kabul &amp; Süre Analizi</p>
-              <h1 class="font-editorial text-4xl sm:text-5xl tracking-tight text-[#141518] leading-[1.06] mt-1">${esc(country.name)} öngörün.</h1>
-            </div>
-            <p class="text-xs text-[#6e7077]">${esc(country.statSource)}</p>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <!-- LEFT: PAINTERLY FLUID GRADIENT FOCUS CARD (@serhanbaydi Spaces inspired) -->
-            <article class="lg:col-span-5 ${cardTone} rounded-[28px] p-6 sm:p-7 text-white flex flex-col justify-between gap-8 shadow-[0_26px_54px_-22px_rgba(15,23,42,0.45)] relative overflow-hidden">
-              <div class="flex items-center justify-between">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-medium">
-                  <span>${esc(country.region)}</span>
-                  <span class="opacity-50">·</span>
-                  <span class="font-mono-num">${country.iata}</span>
-                </div>
-                <span class="text-xs font-medium text-white/80">${tier}</span>
-              </div>
-
-              <div class="space-y-2">
-                <div class="font-editorial text-7xl sm:text-8xl leading-none tracking-tight tabular">%${res.score}</div>
-                <div class="text-sm text-white/80">Kişiselleştirilmiş kabul ihtimali</div>
-              </div>
-
-              <div class="space-y-4">
-                <div class="p-4 rounded-2xl bg-black/20 backdrop-blur-md border border-white/10 space-y-1">
-                  <div class="text-[11px] font-mono-num uppercase tracking-wider text-white/60">Tahmini Vize Süresi</div>
-                  <div class="text-lg font-semibold">${esc(res.duration.main)}</div>
-                  <p class="text-xs text-white/75 leading-relaxed">${esc(res.duration.note)}</p>
-                </div>
-
-                ${res.duration.steps ? `
-                  <div class="space-y-2">
-                    <div class="flex justify-between text-[11px] font-mono-num text-white/65">
-                      <span>AB CASCADE C(2025) 4694</span>
-                      <span>${esc(res.visaLabels.join(" + "))}</span>
-                    </div>
-                    <div class="grid grid-cols-5 gap-1.5">
-                      ${res.duration.steps.map((s, idx) => `
-                        <div class="text-center font-mono-num text-[11px] py-1.5 rounded-xl ${idx === res.duration.activeIdx ? "bg-white text-[#141518] font-bold" : "bg-white/10 text-white/70"}">${s}</div>
-                      `).join("")}
-                    </div>
-                  </div>
-                ` : `
-                  <div class="flex items-center justify-between text-xs text-white/70 pt-2 border-t border-white/15">
-                    <span>Resmi Ret: <strong class="text-white font-mono-num">%${res.refusal}</strong></span>
-                    <span>Harç: <strong class="text-white font-mono-num">${esc(country.fee)}</strong></span>
-                  </div>
-                `}
-              </div>
-            </article>
-
-            <!-- RIGHT: SWISS-MINIMAL STUDIO COMPARISON BOARD -->
-            <section class="lg:col-span-7 studio-card p-5 sm:p-6 flex flex-col justify-between gap-4">
-              <div class="flex items-center justify-between gap-3">
-                <div>
-                  <h2 class="text-base font-semibold text-[#141518]">${state.chartMode === "countries" ? "Resmi Ret &amp; Kabul Sıralaması" : "Skoruna Etki Edenler"}</h2>
-                  <p class="text-xs text-[#6e7077] mt-0.5">${state.chartMode === "countries" ? "AB Türkiye ortalaması %14,6 · Kıyaslamak için ülkeye tıkla" : "Resmi baz orana profil ve evrak katkın"}</p>
-                </div>
-                <div class="inline-flex p-1 rounded-full bg-[#f3f2ee] shrink-0">
-                  <button type="button" data-chart-mode="countries" class="text-xs font-medium px-3 py-1 rounded-full cursor-pointer transition ${state.chartMode === "countries" ? "bg-white text-[#141518] shadow-sm font-semibold" : "text-[#6e7077]"}">Ülkeler</button>
-                  <button type="button" data-chart-mode="factors" class="text-xs font-medium px-3 py-1 rounded-full cursor-pointer transition ${state.chartMode === "factors" ? "bg-white text-[#141518] shadow-sm font-semibold" : "text-[#6e7077]"}">Etkiler</button>
-                </div>
-              </div>
-
-              ${state.chartMode === "countries" ? `
-                <div class="comp-list divide-y divide-black/[0.05]">
-                  ${sorted.map(c => {
-                    const sel = c.id === state.country;
-                    const barW = Math.min(100, (c.rate / 52) * 100).toFixed(1);
-                    const barCol = sel ? "#121316" : c.rate <= 10 ? "#109e67" : c.rate <= 17 ? "#d97706" : "#ff5a36";
-                    return `
-                      <button type="button" data-select-country="${c.id}"
-                        class="comp-row w-full py-2.5 px-2.5 -mx-2.5 rounded-xl flex items-center gap-3 text-left cursor-pointer ${sel ? "bg-[#f3f2ee]" : "hover:bg-[#f8f7f3]"}">
-                        <div class="w-28 sm:w-32 flex items-center gap-2 shrink-0">
-                          ${flagRibbon(c.colors)}
-                          <span class="text-xs ${sel ? "font-bold text-[#141518]" : "font-medium text-[#3b3d44]"} truncate">${esc(c.name)}</span>
-                        </div>
-                        <div class="flex-1 h-2 rounded-full bg-[#ecebe6] overflow-hidden relative">
-                          <div class="h-full rounded-full bar-anim" style="width:${barW}%; background:${barCol};"></div>
-                        </div>
-                        <div class="w-16 text-right font-mono-num text-xs shrink-0 ${sel ? "font-bold text-[#141518]" : "font-medium text-[#5b5d64]"}">%${c.rate}</div>
-                      </button>
-                    `;
-                  }).join("")}
-                </div>
-              ` : `
-                <div class="divide-y divide-black/[0.06]">
-                  ${res.factors.map(f => {
-                    const sign = f.isBase ? "" : (f.delta >= 0 ? "+" : "");
-                    const col = f.isBase ? "text-[#141518]" : f.delta >= 0 ? "text-[#109e67]" : "text-[#ff5a36]";
-                    return `
-                      <div class="py-3 flex items-center justify-between gap-4">
-                        <div>
-                          <div class="text-xs font-semibold text-[#141518]">${esc(f.label)}</div>
-                          <div class="text-xs text-[#6e7077]">${esc(f.note)}</div>
-                        </div>
-                        <span class="font-mono-num text-xs font-bold ${col} shrink-0">${sign}${f.delta}${f.isBase ? "%" : " puan"}</span>
-                      </div>
-                    `;
-                  }).join("")}
-                </div>
-              `}
-            </section>
-          </div>
-        </div>
-      `;
-    }
-
-    // STEP 4: TACTILE MINIMAL DOCUMENT FOLDER
+    // STEP 4: CENTERED SINGLE-COLUMN EDITORIAL DOCUMENT CHECKLIST
     function renderStep4(country, docs, docState, res) {
       const list = docs.filter(d => {
         const done = !!(docState[d.id] && (docState[d.id].checked || docState[d.id].fileName));
         return state.docFilter === "pending" ? !done : state.docFilter === "done" ? done : true;
       });
-      const circ = 2 * Math.PI * 22;
-      const ringOffset = (circ * (1 - res.docPct / 100)).toFixed(1);
-
       return `
-        <div class="stage-enter space-y-6">
+        <div class="enter-up max-w-3xl mx-auto space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p class="font-mono-num text-[11px] uppercase tracking-[0.14em] text-[#6e7077]">04 · Evrak Hazırlığı</p>
-              <h1 class="font-editorial text-4xl sm:text-5xl tracking-tight text-[#141518] leading-[1.06] mt-1">${esc(country.name)} dosyası.</h1>
+              <p class="font-mono-num text-[11px] uppercase tracking-[0.18em] text-[#6c6e75]">${esc(country.name)} · %${res.docPct} tamamlandı</p>
+              <h1 class="font-serif-hero text-5xl tracking-tight text-[#111215] leading-[1.02] mt-1">Evrak dosyan.</h1>
             </div>
-            <div class="flex items-center gap-4">
-              <div class="inline-flex p-1 rounded-full bg-white border border-black/[0.07]">
-                ${[["all", "Tümü"], ["pending", "Eksik"], ["done", "Tamam"]].map(([k, l]) => `
-                  <button type="button" data-doc-filter="${k}" class="text-xs font-medium px-3 py-1 rounded-full cursor-pointer transition ${state.docFilter === k ? "bg-[#121316] text-white font-semibold" : "text-[#6e7077]"}">${l}</button>
-                `).join("")}
-              </div>
-              <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
-                <svg width="52" height="52" viewBox="0 0 52 52" class="-rotate-90">
-                  <circle cx="26" cy="26" r="22" fill="none" stroke="rgba(20,21,24,0.08)" stroke-width="3.5"/>
-                  <circle cx="26" cy="26" r="22" fill="none" stroke="#109e67" stroke-width="3.5" stroke-linecap="round"
-                    stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${ringOffset}" style="transition: stroke-dashoffset 0.5s ease;"/>
-                </svg>
-                <span class="absolute font-mono-num text-[11px] font-bold text-[#141518]">${res.done}/${res.total}</span>
-              </div>
+            <div class="inline-flex p-1 rounded-full bg-white border border-black/[0.07] self-start">
+              ${[["all", "Tümü"], ["pending", "Eksik"], ["done", "Hazır"]].map(([k, l]) => `
+                <button type="button" data-doc-filter="${k}" aria-pressed="${state.docFilter === k}" class="seg-btn text-xs py-1.5 px-3.5">${l}</button>
+              `).join("")}
             </div>
           </div>
 
-          <section class="studio-card overflow-hidden">
-            <div class="px-5 sm:px-6 py-3.5 bg-[#f8f7f3] border-b border-black/[0.06] flex items-center justify-between text-xs text-[#6e7077]">
-              <span>Belgeyi satıra sürükleyip bırakabilir veya <strong>Yükle</strong> ile ekleyebilirsin · Skorun: <strong class="font-mono-num text-[#141518]">%${res.score}</strong></span>
-              ${res.done > 0 ? `<button type="button" data-reset-docs="1" class="text-[#ff5a36] font-medium hover:underline cursor-pointer shrink-0">Sıfırla</button>` : ""}
-            </div>
+          <div class="w-full h-1.5 rounded-full bg-black/[0.06] overflow-hidden">
+            <div class="h-full bg-[#109e67] transition-all duration-500" style="width:${res.docPct}%"></div>
+          </div>
 
-            <div class="divide-y divide-black/[0.06]">
-              ${list.length === 0 ? `<div class="p-10 text-center text-xs text-[#6e7077]">Bu filtrede evrak bulunmuyor.</div>` : list.map(d => {
-                const entry = docState[d.id] || {}, done = !!(entry.checked || entry.fileName), open = state.expandedDoc === d.id;
-                return `
-                  <div class="doc-row px-5 sm:px-6 py-4 transition ${done ? "bg-[#f4fbf7]" : "hover:bg-[#faf9f6]"}" data-doc-id="${d.id}">
-                    <div class="flex items-center gap-3.5">
-                      <button type="button" class="doc-check-btn w-5 h-5 rounded-full border flex items-center justify-center shrink-0 cursor-pointer transition ${done ? "bg-[#109e67] border-[#109e67] text-white" : "border-black/25 bg-white hover:border-[#141518]"}" data-doc-id="${d.id}">
-                        ${done ? ICONS.check : ""}
-                      </button>
-                      <button type="button" class="doc-toggle flex-1 min-w-0 text-left cursor-pointer" data-doc-id="${d.id}">
-                        <div class="flex items-center gap-2 flex-wrap">
-                          <span class="text-sm font-medium ${done ? "line-through text-[#8b8d94]" : "text-[#141518]"}">${esc(d.title)}</span>
-                          ${d.critical && !done ? `<span class="font-mono-num text-[10px] font-semibold text-[#ff5a36]">ZORUNLU</span>` : ""}
-                        </div>
-                      </button>
-                      <div class="flex items-center gap-2 shrink-0">
-                        ${entry.fileName ? `
-                          <span class="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-white border border-black/10 max-w-[165px]">
-                            <span class="truncate text-[#141518] font-medium" title="${esc(entry.fileName)}">${esc(entry.fileName)}</span>
-                            <button type="button" class="remove-file text-[#8b8d94] hover:text-[#ff5a36] cursor-pointer" data-doc-id="${d.id}">${ICONS.x}</button>
-                          </span>
-                        ` : `
-                          <button type="button" class="upload-btn text-xs font-medium px-3 py-1.5 rounded-full bg-[#f3f2ee] text-[#141518] hover:bg-[#121316] hover:text-white inline-flex items-center gap-1.5 cursor-pointer transition" data-doc-id="${d.id}">
-                            ${ICONS.upload}<span>Yükle</span>
-                          </button>
-                        `}
-                        <button type="button" class="doc-toggle text-[#8b8d94] p-1 cursor-pointer" data-doc-id="${d.id}">${open ? ICONS.up : ICONS.down}</button>
+          <section class="bg-white rounded-[28px] border border-black/[0.07] overflow-hidden divide-y divide-black/[0.06]">
+            ${list.length === 0 ? `<div class="p-12 text-center text-xs text-[#6c6e75]">Bu filtrede evrak bulunmuyor.</div>` : list.map(d => {
+              const entry = docState[d.id] || {}, done = !!(entry.checked || entry.fileName), open = state.expandedDoc === d.id;
+              return `
+                <div class="doc-row px-6 py-4 transition ${done ? "bg-[#f4fbf7]" : "hover:bg-[#faf9f6]"}" data-doc-id="${d.id}">
+                  <div class="flex items-center gap-3.5">
+                    <button type="button" class="doc-check-btn w-5 h-5 rounded-full border flex items-center justify-center shrink-0 cursor-pointer transition ${done ? "bg-[#109e67] border-[#109e67] text-white" : "border-black/25 bg-white hover:border-[#111215]"}" data-doc-id="${d.id}">
+                      ${done ? ICONS.check : ""}
+                    </button>
+                    <button type="button" class="doc-toggle flex-1 min-w-0 text-left cursor-pointer" data-doc-id="${d.id}">
+                      <span class="text-sm font-medium ${done ? "line-through text-[#8b8d94]" : "text-[#111215]"}">${esc(d.title)}</span>
+                      ${d.critical && !done ? `<span class="ml-2 font-mono-num text-[10px] font-semibold text-[#ff5630]">ZORUNLU</span>` : ""}
+                    </button>
+                    <div class="flex items-center gap-2 shrink-0">
+                      ${entry.fileName ? `
+                        <span class="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-white border border-black/10 max-w-[160px]">
+                          <span class="truncate font-medium">${esc(entry.fileName)}</span>
+                          <button type="button" class="remove-file text-[#8b8d94] hover:text-[#ff5630] cursor-pointer" data-doc-id="${d.id}">${ICONS.x}</button>
+                        </span>
+                      ` : `
+                        <button type="button" class="upload-btn text-xs font-medium px-3 py-1.5 rounded-full bg-[#f3f2ec] text-[#111215] hover:bg-[#111215] hover:text-white inline-flex items-center gap-1.5 cursor-pointer transition" data-doc-id="${d.id}">
+                          ${ICONS.upload}<span>Yükle</span>
+                        </button>
+                      `}
+                    </div>
+                  </div>
+                  ${open ? `
+                    <div class="mt-3 ml-8.5 pt-3 border-t border-black/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                      <p class="text-[#6c6e75]">${esc(d.tip)}</p>
+                      <div class="flex items-center gap-3 shrink-0">
+                        ${entry.dataUrl ? `<a href="${entry.dataUrl}" download="${esc(entry.fileName)}" class="font-semibold hover:underline">İndir (${fmtSize(entry.fileSize)})</a>` : ""}
+                        <a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" class="text-[#2563eb] font-medium hover:underline inline-flex items-center gap-1">Resmi Kaynak ${ICONS.ext}</a>
                       </div>
                     </div>
-                    ${open ? `
-                      <div class="mt-3 ml-8.5 pt-3 border-t border-black/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                        <p class="text-[#6e7077]">${esc(d.tip)}</p>
-                        <div class="flex items-center gap-3 shrink-0">
-                          ${entry.dataUrl ? `<a href="${entry.dataUrl}" download="${esc(entry.fileName)}" class="text-[#141518] font-semibold hover:underline">İndir (${fmtSize(entry.fileSize)})</a>` : ""}
-                          <a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" class="text-[#1f5eff] font-medium hover:underline inline-flex items-center gap-1">Resmi Kaynak ${ICONS.ext}</a>
-                        </div>
-                      </div>
-                    ` : ""}
-                  </div>
-                `;
-              }).join("")}
-            </div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
           </section>
+
+          <div class="flex items-center justify-between pt-2">
+            ${res.done > 0 ? `<button type="button" data-reset-docs="1" class="text-xs text-[#6c6e75] hover:text-[#ff5630] cursor-pointer">Dosyayı sıfırla</button>` : "<span></span>"}
+            <button type="button" onclick="goStep(5)" class="btn-primary text-sm px-7 py-3 inline-flex items-center gap-2 cursor-pointer">
+              <span>Canlı Randevu Panosu</span>${ICONS.arrow}
+            </button>
+          </div>
         </div>
       `;
     }
 
-    // STEP 5: OBSIDIAN LIVE RADAR + RECESSED QUICK-FILL & HANGING CORD TAG (@heyyashd + @heysatya_ inspired)
+    // STEP 5: SPACIOUS FULL-WIDTH LIVE RADAR BOARD (FORM MOVED TO CLEAN SLIDE-OVER DRAWER!)
     function renderStep5(country) {
       ensureRadarPolling();
-      const a = country.apptInfo, qc = state.quickCopy;
-      const bookmarkletHref = buildAutofillBookmarklet(qc);
-      const filledCount = Object.values(qc).filter(v => String(v || "").trim().length > 0).length;
+      const a = country.apptInfo;
+      const filledCount = Object.values(state.quickCopy).filter(v => String(v || "").trim().length > 0).length;
       const filtered = radar.alerts.filter(item => {
         if (radarFilter === "tr") return item.isTurkey;
         if (radarFilter === "country") return item.countryId === country.id;
         if (radarFilter === "open") return item.status === "open";
         return true;
-      }).slice(0, 15);
+      }).slice(0, 18);
 
       return `
-        <div class="stage-enter space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div class="enter-up max-w-4xl mx-auto space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p class="font-mono-num text-[11px] uppercase tracking-[0.14em] text-[#6e7077]">05 · Canlı Randevu &amp; Oto-Doldur</p>
-              <h1 class="font-editorial text-4xl sm:text-5xl tracking-tight text-[#141518] leading-[1.06] mt-1">Açılan slotları yakala.</h1>
+              <p class="font-mono-num text-[11px] uppercase tracking-[0.18em] text-[#6c6e75]">${radar.stats.totalSources || 52} kaynak · ${radar.updatedAt ? fmtRelTime(radar.updatedAt) : "canlı takip"}</p>
+              <h1 class="font-serif-hero text-5xl tracking-tight text-[#111215] leading-[1.02] mt-1">Canlı randevular.</h1>
             </div>
-            <a href="${esc(a.portalUrl)}" target="_blank" rel="noopener noreferrer" class="btn-ink text-xs px-4 py-2 inline-flex items-center gap-1.5 self-start sm:self-auto">
-              <span>${esc(country.name)} Resmi Portal</span>${ICONS.ext}
-            </a>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" id="open-drawer-btn" class="text-xs font-semibold px-4 py-2.5 rounded-full bg-white border border-black/10 hover:border-[#111215] cursor-pointer transition">
+                Oto-Doldur (${filledCount}/10)
+              </button>
+              <a href="${esc(a.portalUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs px-4 py-2.5 inline-flex items-center gap-1.5">
+                <span>${esc(country.name)} Portalı</span>${ICONS.ext}
+              </a>
+            </div>
           </div>
 
-          <!-- MATTE OBSIDIAN PRECISION RADAR BOARD -->
-          <section class="studio-obsidian overflow-hidden">
-            <div class="px-5 sm:px-6 py-4 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5">
-                <span class="w-2 h-2 rounded-full bg-[#109e67] live-dot"></span>
-                <span class="font-mono-num text-xs text-white/80">${radar.stats.totalSources || 52} kaynak · ${radar.updatedAt ? fmtRelTime(radar.updatedAt) : "aktif"}</span>
-              </div>
+          <section class="bg-[#111215] text-white rounded-[30px] overflow-hidden shadow-[0_28px_60px_-24px_rgba(17,18,21,0.5)]">
+            <div class="px-6 py-4 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-1.5 flex-wrap">
                 ${[
                   ["tr", `Türkiye (${radar.alerts.filter(x => x.isTurkey).length})`],
@@ -1325,44 +1134,42 @@
                   ["open", `Açık (${radar.alerts.filter(x => x.status === "open").length})`],
                   ["all", `Tümü (${radar.alerts.length})`]
                 ].map(([k, l]) => `
-                  <button type="button" data-radar-filter="${k}" class="text-[11px] font-medium px-3 py-1 rounded-full cursor-pointer transition ${radarFilter === k ? "bg-white text-[#121316] font-semibold" : "bg-white/[0.07] text-white/65 hover:text-white"}">${esc(l)}</button>
+                  <button type="button" data-radar-filter="${k}" class="text-xs font-medium px-3.5 py-1.5 rounded-full cursor-pointer transition ${radarFilter === k ? "bg-white text-[#111215] font-semibold" : "bg-white/[0.07] text-white/65 hover:text-white"}">${esc(l)}</button>
                 `).join("")}
-                <button type="button" id="refresh-radar-btn" class="text-[11px] font-mono-num px-3 py-1 rounded-full border border-white/15 text-white/75 hover:text-white cursor-pointer ml-1">
-                  ${radar.loading ? "..." : "Yenile"}
-                </button>
               </div>
+              <button type="button" id="refresh-radar-btn" class="text-xs font-mono-num px-3.5 py-1.5 rounded-full border border-white/15 text-white/75 hover:text-white cursor-pointer">
+                ${radar.loading ? "Taranıyor..." : "Yenile"}
+              </button>
             </div>
 
-            <div class="p-4 sm:p-5">
-              ${radar.error ? `<div class="p-4 rounded-2xl bg-white/[0.04] text-xs text-white/65">${esc(radar.error)}</div>` : filtered.length === 0 ? `
-                <div class="p-8 text-center text-xs text-white/50">
+            <div class="p-4 sm:p-6">
+              ${radar.error ? `<div class="p-6 text-center text-xs text-white/60">${esc(radar.error)}</div>` : filtered.length === 0 ? `
+                <div class="p-10 text-center text-xs text-white/50">
                   ${radar.loading ? "Slotlar taranıyor..." : "Bu filtrede şu an aktif slot görünmüyor."}
                 </div>
               ` : `
-                <div class="divide-y divide-white/[0.07] max-h-80 overflow-y-auto pr-1">
+                <div class="divide-y divide-white/[0.07] max-h-[420px] overflow-y-auto pr-1">
                   ${filtered.map(item => {
                     const isOpen = item.status === "open";
                     const matched = COUNTRIES.find(c => c.id === item.countryId);
                     const href = matched ? matched.apptInfo.portalUrl : a.portalUrl;
                     return `
-                      <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                      <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="space-y-1 min-w-0">
-                          <div class="flex items-center gap-2 flex-wrap">
-                            <span class="font-mono-num text-[10px] font-bold px-2 py-0.5 rounded-full ${isOpen ? "bg-[#109e67]/20 text-[#34d399]" : "bg-white/10 text-white/50"}">${isOpen ? "AÇILDI" : "DOLDU"}</span>
-                            <span class="text-sm font-semibold text-white">${esc(item.countryName)}</span>
+                          <div class="flex items-center gap-2.5 flex-wrap">
+                            <span class="font-mono-num text-[10px] font-bold px-2.5 py-0.5 rounded-full ${isOpen ? "bg-emerald-500/20 text-emerald-300" : "bg-white/10 text-white/45"}">${isOpen ? "AÇILDI" : "DOLDU"}</span>
+                            <span class="text-sm font-semibold">${esc(item.countryName)}</span>
                             <span class="text-xs text-white/55">${esc(item.city)}</span>
-                            ${item.earliestDate ? `<span class="font-mono-num text-xs text-[#fbbf24]">· ${esc(item.earliestDate)}</span>` : ""}
+                            ${item.earliestDate ? `<span class="font-mono-num text-xs text-amber-300">· ${esc(item.earliestDate)}</span>` : ""}
                           </div>
-                          <div class="text-xs text-white/45">
-                            ${esc(item.center)} · ${esc(item.category)}${item.confirmations > 1 ? ` · ${item.confirmations} doğrulama` : ""}
-                          </div>
+                          <div class="text-xs text-white/45">${esc(item.center)} · ${esc(item.category)}${item.confirmations > 1 ? ` · ${item.confirmations} doğrulama` : ""}</div>
                         </div>
-                        <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                        <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
                           <div class="text-left sm:text-right font-mono-num">
                             <div class="text-xs text-white/85">${fmtRelTime(item.detectedAt)}</div>
                             <div class="text-[11px] text-white/40">${fmtClock(item.detectedAt)}</div>
                           </div>
-                          <a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="text-xs font-medium px-3 py-1.5 rounded-full bg-white/10 hover:bg-white hover:text-[#121316] text-white inline-flex items-center gap-1 transition">Git ${ICONS.ext}</a>
+                          <a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="text-xs font-medium px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white hover:text-[#111215] inline-flex items-center gap-1 transition">Git ${ICONS.ext}</a>
                         </div>
                       </div>
                     `;
@@ -1371,112 +1178,92 @@
               `}
             </div>
           </section>
-
-          <!-- RECESSED QUICK-FILL SHEET + HANGING CORD BOOKMARKLET TAG -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <section class="lg:col-span-8 studio-card p-5 sm:p-6 space-y-5">
-              <div class="flex items-center justify-between">
-                <div>
-                  <h2 class="text-base font-semibold text-[#141518]">Hızlı Form Bilgilerin</h2>
-                  <p class="text-xs text-[#6e7077]">Yalnızca kendi tarayıcında saklanır · iDATA, VFS, BLS uyumlu</p>
-                </div>
-                <span id="qc-filled-badge" class="font-mono-num text-xs font-semibold text-[#6e7077]">${filledCount}/10</span>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                ${[
-                  ["firstName", "Ad", "Ahmet"], ["lastName", "Soyad", "Yılmaz"],
-                  ["passportNo", "Pasaport No", "U12345678"], ["passportExpiry", "Pasaport Bitiş", "15.08.2032"],
-                  ["birthDate", "Doğum Tarihi", "10.05.1992"], ["tcNo", "T.C. Kimlik No", "11 haneli"],
-                  ["email", "E-posta", "ad@ornek.com"], ["phone", "Telefon", "+90 5XX XXX XX XX"],
-                  ["departDate", "Gidiş Tarihi", "12.06.2026"], ["returnDate", "Dönüş Tarihi", "19.06.2026"]
-                ].map(([f, l, ph]) => `
-                  <div class="recessed-field">
-                    <div class="flex items-center justify-between mb-0.5">
-                      <label class="text-[11px] font-medium text-[#6e7077]">${l}</label>
-                      <button type="button" data-copy-qc="${f}" class="text-[#8b8d94] hover:text-[#141518] cursor-pointer" title="Kopyala">${ICONS.copy}</button>
-                    </div>
-                    <input type="text" data-qc="${f}" value="${esc(qc[f] || "")}" placeholder="${ph}" />
-                  </div>
-                `).join("")}
-              </div>
-            </section>
-
-            <!-- Physical Hanging Cord Bookmarklet Tag (@heyyashd / @heysatya_ inspired) -->
-            <aside class="lg:col-span-4 flex flex-col items-center">
-              <div class="w-px h-8 bg-black/20"></div>
-              <div class="hang-tag studio-card w-full p-6 text-center space-y-4 relative">
-                <div class="w-3.5 h-3.5 rounded-full bg-[#f3f2ee] border-2 border-black/20 mx-auto -mt-2"></div>
-                <div class="space-y-1">
-                  <div class="font-mono-num text-[10px] uppercase tracking-widest text-[#ff5a36] font-semibold">TEK TIKLA DOLDUR</div>
-                  <div class="font-editorial text-3xl text-[#141518] leading-tight">Veasa Oto-Doldur</div>
-                  <p class="text-xs text-[#6e7077] leading-relaxed">Aşağıdaki butonu tarayıcının <strong>Yer İmleri</strong> çubuğuna sürükle; randevu formunda tıklayıp anında doldur.</p>
-                </div>
-                <div class="flex flex-col gap-2 pt-1">
-                  <a id="bookmarklet-drag-link" href="${bookmarkletHref}" onclick="event.preventDefault();" draggable="true"
-                    class="btn-ink text-xs py-3 px-4 inline-flex items-center justify-center gap-2 cursor-grab">
-                    <span>Veasa Oto-Doldur</span>
-                  </a>
-                  <button type="button" id="copy-bookmarklet-btn" class="btn-ghost text-xs py-2.5 px-4 inline-flex items-center justify-center gap-1.5 cursor-pointer">
-                    ${ICONS.copy}<span>Kodu Kopyala</span>
-                  </button>
-                </div>
-              </div>
-            </aside>
-          </div>
         </div>
       `;
     }
 
-    // STEP 6: QUIET LUXURY EDITORIAL LETTER & STRATEGY
+    function renderDrawer() {
+      const body = document.getElementById("drawer-body");
+      if (!body) return;
+      const qc = state.quickCopy;
+      const bm = buildAutofillBookmarklet(qc);
+      body.innerHTML = `
+        <div class="p-4 rounded-2xl bg-[#f6f5f0] space-y-3">
+          <div class="text-xs text-[#6c6e75]">Aşağıdaki butonu tarayıcının <strong>Yer İmleri</strong> çubuğuna sürükle; resmi randevu formunda tıklayıp anında doldur.</div>
+          <div class="flex items-center gap-2">
+            <a id="bookmarklet-drag-link" href="${bm}" onclick="event.preventDefault();" draggable="true" class="btn-primary text-xs px-4 py-2.5 flex-1 text-center cursor-grab">Veasa Oto-Doldur</a>
+            <button type="button" id="copy-bookmarklet-btn" class="text-xs font-medium px-3.5 py-2.5 rounded-full bg-white border border-black/10 hover:border-[#111215] cursor-pointer">Kopyala</button>
+          </div>
+        </div>
+        <div class="space-y-3">
+          ${[
+            ["firstName", "Ad", "Ahmet"], ["lastName", "Soyad", "Yılmaz"],
+            ["passportNo", "Pasaport No", "U12345678"], ["passportExpiry", "Pasaport Bitiş", "15.08.2032"],
+            ["birthDate", "Doğum Tarihi", "10.05.1992"], ["tcNo", "T.C. Kimlik No", "11 haneli"],
+            ["email", "E-posta", "ad@ornek.com"], ["phone", "Telefon", "+90 5XX XXX XX XX"],
+            ["departDate", "Gidiş Tarihi", "12.06.2026"], ["returnDate", "Dönüş Tarihi", "19.06.2026"]
+          ].map(([f, l, ph]) => `
+            <div class="rounded-2xl bg-[#f6f5f0] px-4 py-2.5 focus-within:bg-white focus-within:ring-1 focus-within:ring-[#111215] transition">
+              <div class="flex items-center justify-between">
+                <label class="text-[11px] font-medium text-[#6c6e75]">${l}</label>
+                <button type="button" data-copy-qc="${f}" aria-label="${l} kopyala" title="Kopyala" class="text-[#8b8d94] hover:text-[#111215] cursor-pointer">${ICONS.copy}</button>
+              </div>
+              <input type="text" data-qc="${f}" value="${esc(qc[f] || "")}" placeholder="${ph}" class="w-full bg-transparent outline-none text-sm font-medium text-[#111215] mt-0.5" />
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function openDrawer() {
+      document.getElementById("autofill-drawer-backdrop").classList.add("open");
+      document.getElementById("autofill-drawer").classList.add("open");
+    }
+    function closeDrawer() {
+      document.getElementById("autofill-drawer-backdrop").classList.remove("open");
+      document.getElementById("autofill-drawer").classList.remove("open");
+    }
+
+    // STEP 6: CENTERED EDITORIAL LETTER & STRATEGY SHEET
     function renderStep6(country, res) {
       const letter = buildLetter(country, state.profile);
       return `
-        <div class="stage-enter space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div class="enter-up max-w-3xl mx-auto space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p class="font-mono-num text-[11px] uppercase tracking-[0.14em] text-[#6e7077]">06 · Strateji &amp; Niyet Mektubu</p>
-              <h1 class="font-editorial text-4xl sm:text-5xl tracking-tight text-[#141518] leading-[1.06] mt-1">Son kontrol, temiz dosya.</h1>
+              <p class="font-mono-num text-[11px] uppercase tracking-[0.18em] text-[#6c6e75]">${esc(country.name)} · ${esc(res.visaLabels.join(" + "))}</p>
+              <h1 class="font-serif-hero text-5xl tracking-tight text-[#111215] leading-[1.02] mt-1">Strateji &amp; mektup.</h1>
             </div>
-            <button id="copy-letter-btn" type="button" class="btn-ink text-xs px-4 py-2.5 inline-flex items-center gap-1.5 self-start sm:self-auto cursor-pointer">
+            <button id="copy-letter-btn" type="button" class="btn-primary text-xs px-5 py-2.5 inline-flex items-center gap-1.5 self-start cursor-pointer">
               ${ICONS.copy}<span>Mektubu Kopyala</span>
             </button>
           </div>
 
-          <article class="studio-card p-6 sm:p-8 space-y-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pb-8 border-b border-black/[0.07]">
+          <article class="bg-white rounded-[30px] p-6 sm:p-9 border border-black/[0.07] space-y-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pb-8 border-b border-black/[0.07]">
               <div class="space-y-3">
-                <div class="font-mono-num text-[11px] uppercase tracking-wider text-[#109e67] font-semibold">Kabul Oranını Artıranlar</div>
+                <div class="font-mono-num text-[11px] uppercase tracking-wider text-[#109e67] font-semibold">Kabul İpuçları</div>
                 <ul class="space-y-2.5 text-xs text-[#2b2d33] leading-relaxed">
-                  ${country.tips.map(t => `<li class="flex items-start gap-2.5"><span class="text-[#109e67] mt-0.5 shrink-0">${ICONS.check}</span><span>${esc(t)}</span></li>`).join("")}
+                  ${country.tips.map(t => `<li class="flex items-start gap-2"><span class="text-[#109e67] mt-0.5 shrink-0">${ICONS.check}</span><span>${esc(t)}</span></li>`).join("")}
                 </ul>
               </div>
               <div class="space-y-3">
-                <div class="font-mono-num text-[11px] uppercase tracking-wider text-[#ff5a36] font-semibold">En Sık Ret Nedenleri</div>
+                <div class="font-mono-num text-[11px] uppercase tracking-wider text-[#ff5630] font-semibold">Ret Tuzakları</div>
                 <div class="space-y-3">
-                  ${country.pitfalls.map(p => `<div><div class="text-xs font-semibold text-[#141518]">${esc(p.title)}</div><p class="text-xs text-[#6e7077] mt-0.5">${esc(p.desc)}</p></div>`).join("")}
+                  ${country.pitfalls.map(p => `<div><div class="text-xs font-semibold text-[#111215]">${esc(p.title)}</div><p class="text-xs text-[#6c6e75] mt-0.5">${esc(p.desc)}</p></div>`).join("")}
                 </div>
               </div>
             </div>
 
-            <div class="space-y-3">
-              <div class="flex items-center justify-between text-xs text-[#6e7077]">
-                <span class="font-medium text-[#141518]">İngilizce Niyet Mektubu</span>
-                <span class="font-mono-num text-[11px]">${esc(res.visaLabels.join(" + "))}</span>
-              </div>
-              <textarea id="cover-letter" rows="10" class="w-full text-xs font-mono-num rounded-2xl bg-[#f8f7f3] border border-black/[0.07] text-[#141518] p-5 leading-relaxed focus:outline-none focus:bg-white focus:border-[#141518] transition">${esc(letter)}</textarea>
-            </div>
+            <textarea id="cover-letter" rows="10" class="w-full text-xs font-mono-num rounded-2xl bg-[#f6f5f0] text-[#111215] p-5 leading-relaxed focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#111215] transition">${esc(letter)}</textarea>
 
-            <div class="pt-6 border-t border-black/[0.07] space-y-2">
-              <div class="font-mono-num text-[11px] uppercase tracking-wider text-[#6e7077]">Doğrulanmış Resmi Bağlantılar</div>
-              <div class="divide-y divide-black/[0.05]">
-                ${country.urls.map(u => `
-                  <a href="${esc(u.url)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between py-3 text-xs font-medium text-[#141518] hover:text-[#1f5eff] transition">
-                    <span>${esc(u.label)}</span>
-                    <span class="inline-flex items-center gap-1 text-[#6e7077]">Resmi Sayfa ${ICONS.ext}</span>
-                  </a>
-                `).join("")}
-              </div>
+            <div class="pt-4 border-t border-black/[0.07] divide-y divide-black/[0.05]">
+              ${country.urls.map(u => `
+                <a href="${esc(u.url)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between py-3 text-xs font-medium text-[#111215] hover:text-[#2563eb] transition">
+                  <span>${esc(u.label)}</span>
+                  <span class="inline-flex items-center gap-1 text-[#6c6e75]">Resmi Sayfa ${ICONS.ext}</span>
+                </a>
+              `).join("")}
             </div>
           </article>
         </div>
@@ -1514,25 +1301,23 @@
     }
 
     document.querySelectorAll(".rail-tab").forEach(b => b.addEventListener("click", () => goStep(Number(b.dataset.goto))));
-    document.getElementById("btn-prev").addEventListener("click", () => goStep(state.step - 1));
-    document.getElementById("btn-next").addEventListener("click", () => goStep(state.step === 6 ? 1 : state.step + 1));
+    document.getElementById("close-drawer-btn").addEventListener("click", closeDrawer);
+    document.getElementById("autofill-drawer-backdrop").addEventListener("click", closeDrawer);
 
-    const stage = document.getElementById("stage");
-    stage.addEventListener("input", e => {
+    document.addEventListener("input", e => {
       const f = e.target.dataset && e.target.dataset.qc;
       if (f) {
         state.quickCopy[f] = e.target.value; save();
         const link = document.getElementById("bookmarklet-drag-link"); if (link) link.setAttribute("href", buildAutofillBookmarklet(state.quickCopy));
-        const b = document.getElementById("qc-filled-badge"); if (b) b.textContent = `${Object.values(state.quickCopy).filter(v => String(v || "").trim().length > 0).length}/10`;
       }
     });
 
-    stage.addEventListener("click", async e => {
+    document.addEventListener("click", async e => {
+      if (e.target.closest("#open-drawer-btn")) { openDrawer(); return; }
       const cBtn = e.target.closest("[data-select-country]");
       if (cBtn) { state.country = cBtn.dataset.selectCountry; state.expandedDoc = null; save(); render(); return; }
       const vBtn = e.target.closest("[data-toggle-visa]");
       if (vBtn) { const id = vBtn.dataset.toggleVisa, i = state.profile.visas.indexOf(id); if (i >= 0) state.profile.visas.splice(i, 1); else state.profile.visas.push(id); save(); render(); return; }
-      if (e.target.closest("[data-clear-visas]")) { state.profile.visas = []; save(); render(); return; }
       const pBtn = e.target.closest("[data-set-profile]");
       if (pBtn) { state.profile[pBtn.dataset.setProfile] = pBtn.dataset.val; save(); render(); return; }
       const cmBtn = e.target.closest("[data-chart-mode]");
@@ -1554,11 +1339,12 @@
       const cpQc = e.target.closest("[data-copy-qc]");
       if (cpQc) { const val = state.quickCopy[cpQc.dataset.copyQc] || ""; if (!val) return; try { await navigator.clipboard.writeText(val); } catch {} const o = cpQc.innerHTML; cpQc.innerHTML = ICONS.check; setTimeout(() => { cpQc.innerHTML = o; }, 1100); return; }
       const cpBm = e.target.closest("#copy-bookmarklet-btn");
-      if (cpBm) { try { await navigator.clipboard.writeText(buildAutofillBookmarklet(state.quickCopy)); } catch {} const sp = cpBm.querySelector("span"); if (sp) sp.textContent = "Kopyalandı"; setTimeout(() => { if (sp) sp.textContent = "Kodu Kopyala"; }, 1400); return; }
+      if (cpBm) { try { await navigator.clipboard.writeText(buildAutofillBookmarklet(state.quickCopy)); } catch {} cpBm.textContent = "Kopyalandı"; setTimeout(() => { cpBm.textContent = "Kopyala"; }, 1400); return; }
       const cpLet = e.target.closest("#copy-letter-btn");
       if (cpLet) { const txt = document.getElementById("cover-letter").value; try { await navigator.clipboard.writeText(txt); } catch { document.getElementById("cover-letter").select(); document.execCommand("copy"); } const sp = cpLet.querySelector("span"); if (sp) sp.textContent = "Kopyalandı"; setTimeout(() => { if (sp) sp.textContent = "Mektubu Kopyala"; }, 1500); }
     });
 
+    const stage = document.getElementById("stage");
     stage.addEventListener("dragover", e => { const r = e.target.closest(".doc-row"); if (!r) return; e.preventDefault(); r.classList.add("drop-active"); });
     stage.addEventListener("dragleave", e => { const r = e.target.closest(".doc-row"); if (r) r.classList.remove("drop-active"); });
     stage.addEventListener("drop", e => { const r = e.target.closest(".doc-row"); if (!r) return; e.preventDefault(); r.classList.remove("drop-active"); const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) attachFile(r.dataset.docId, f); });
