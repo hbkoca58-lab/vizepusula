@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T04:21:03.584Z",
+  "updatedAt": "2026-12-18T10:44:02.414Z",
   "stats": {
     "totalSources": 52,
     "activeSources": 6,
@@ -608,21 +608,6 @@
       "confirmations": 1
     },
     {
-      "id": "520229c84759",
-      "countryId": "other",
-      "countryName": "Portekiz",
-      "iso": "PT",
-      "city": "Edinburgh",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": null,
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Edinburgh · Turistik / Kısa Süreli · Yeni randevu kotası tespit edildi",
-      "detectedAt": "2026-12-11T20:05:41+00:00",
-      "confirmations": 1
-    },
-    {
       "id": "8aec9ed803d9",
       "countryId": "uae",
       "countryName": "BAE (Dubai)",
@@ -755,6 +740,21 @@
       "isTurkey": false,
       "summary": "Dubai · Turistik / Kısa Süreli · En yakın tarih: 30.12",
       "detectedAt": "2026-12-10T04:13:19+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "184beb354de5",
+      "countryId": "other",
+      "countryName": "Portekiz",
+      "iso": "PT",
+      "city": "Abu Dabi",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "15.12",
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Abu Dabi · Turistik / Kısa Süreli · En yakın tarih: 15.12",
+      "detectedAt": "2026-12-09T08:19:26+00:00",
       "confirmations": 1
     }
   ]
