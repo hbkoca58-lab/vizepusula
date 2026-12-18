@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T10:44:02.414Z",
+  "updatedAt": "2026-12-18T16:30:47.956Z",
   "stats": {
     "totalSources": 52,
     "activeSources": 6,
@@ -7,6 +7,36 @@
     "openCount": 50
   },
   "alerts": [
+    {
+      "id": "23fc9baefe1b",
+      "countryId": "other",
+      "countryName": "Litvanya",
+      "iso": "LT",
+      "city": "Londra",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "04.01",
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Londra · Turistik / Kısa Süreli · En yakın tarih: 04.01",
+      "detectedAt": "2026-12-18T12:51:10+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "51ffb20d92e8",
+      "countryId": "other",
+      "countryName": "Slovenya",
+      "iso": "SI",
+      "city": "Londra",
+      "center": "VFS Global",
+      "category": "Genel Kategori",
+      "earliestDate": "04.01",
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Londra · Genel Kategori · En yakın tarih: 04.01",
+      "detectedAt": "2026-12-18T12:30:40+00:00",
+      "confirmations": 1
+    },
     {
       "id": "a326a5120a07",
       "countryId": "other",
@@ -578,21 +608,6 @@
       "confirmations": 1
     },
     {
-      "id": "c4e82fff8c07",
-      "countryId": "italy",
-      "countryName": "İtalya",
-      "iso": "IT",
-      "city": "Manchester",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "15.01",
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Manchester · Turistik / Kısa Süreli · En yakın tarih: 15.01",
-      "detectedAt": "2026-12-12T10:00:12+00:00",
-      "confirmations": 1
-    },
-    {
       "id": "848e46b82c9a",
       "countryId": "uae",
       "countryName": "BAE (Dubai)",
@@ -740,21 +755,6 @@
       "isTurkey": false,
       "summary": "Dubai · Turistik / Kısa Süreli · En yakın tarih: 30.12",
       "detectedAt": "2026-12-10T04:13:19+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "184beb354de5",
-      "countryId": "other",
-      "countryName": "Portekiz",
-      "iso": "PT",
-      "city": "Abu Dabi",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "15.12",
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Abu Dabi · Turistik / Kısa Süreli · En yakın tarih: 15.12",
-      "detectedAt": "2026-12-09T08:19:26+00:00",
       "confirmations": 1
     }
   ]
