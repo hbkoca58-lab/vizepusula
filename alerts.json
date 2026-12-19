@@ -1,12 +1,27 @@
 {
-  "updatedAt": "2026-12-19T04:44:32.825Z",
+  "updatedAt": "2026-12-19T10:22:24.020Z",
   "stats": {
     "totalSources": 52,
     "activeSources": 6,
-    "turkeyCount": 19,
+    "turkeyCount": 20,
     "openCount": 50
   },
   "alerts": [
+    {
+      "id": "926a26442264",
+      "countryId": "other",
+      "countryName": "Finlandiya",
+      "iso": "FI",
+      "city": "Ankara",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "12.01",
+      "status": "open",
+      "isTurkey": true,
+      "summary": "Ankara · Turistik / Kısa Süreli · En yakın tarih: 12.01",
+      "detectedAt": "2026-12-19T05:59:25+00:00",
+      "confirmations": 1
+    },
     {
       "id": "4c1f6f92f953",
       "countryId": "germany",
@@ -410,7 +425,7 @@
       "isTurkey": true,
       "summary": "İstanbul · Turistik / Kısa Süreli · En yakın tarih: 18.12",
       "detectedAt": "2026-12-16T05:29:50+00:00",
-      "confirmations": 2
+      "confirmations": 1
     },
     {
       "id": "cd5f91ead2d3",
@@ -590,21 +605,6 @@
       "isTurkey": false,
       "summary": "Londra · Turistik / Kısa Süreli · Yeni randevu kotası tespit edildi",
       "detectedAt": "2026-12-12T16:00:20+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "0d8fc1a49946",
-      "countryId": "switzerland",
-      "countryName": "İsviçre",
-      "iso": "CH",
-      "city": "Londra",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": null,
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Londra · Turistik / Kısa Süreli · Yeni randevu kotası tespit edildi",
-      "detectedAt": "2026-12-12T15:00:22+00:00",
       "confirmations": 1
     },
     {
