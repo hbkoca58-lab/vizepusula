@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T10:22:24.020Z",
+  "updatedAt": "2026-12-19T15:33:39.555Z",
   "stats": {
     "totalSources": 52,
     "activeSources": 6,
@@ -7,6 +7,36 @@
     "openCount": 50
   },
   "alerts": [
+    {
+      "id": "01be987b69ed",
+      "countryId": "other",
+      "countryName": "Finlandiya",
+      "iso": "FI",
+      "city": "İzmir",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "14.01",
+      "status": "open",
+      "isTurkey": true,
+      "summary": "İzmir · Turistik / Kısa Süreli · En yakın tarih: 14.01",
+      "detectedAt": "2026-12-19T13:59:07+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "ca7a7264d92c",
+      "countryId": "other",
+      "countryName": "Finlandiya",
+      "iso": "FI",
+      "city": "Ankara",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "07.01",
+      "status": "open",
+      "isTurkey": true,
+      "summary": "Ankara · Turistik / Kısa Süreli · En yakın tarih: 07.01",
+      "detectedAt": "2026-12-19T10:31:55+00:00",
+      "confirmations": 1
+    },
     {
       "id": "926a26442264",
       "countryId": "other",
@@ -410,36 +440,6 @@
       "isTurkey": true,
       "summary": "İzmir · Turistik / Kısa Süreli · En yakın tarih: 04.01",
       "detectedAt": "2026-12-16T05:30:00+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "d9b4cea7da5f",
-      "countryId": "other",
-      "countryName": "Finlandiya",
-      "iso": "FI",
-      "city": "İstanbul",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "18.12",
-      "status": "open",
-      "isTurkey": true,
-      "summary": "İstanbul · Turistik / Kısa Süreli · En yakın tarih: 18.12",
-      "detectedAt": "2026-12-16T05:29:50+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "cd5f91ead2d3",
-      "countryId": "other",
-      "countryName": "Norveç",
-      "iso": "NO",
-      "city": "Antalya",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "04.01",
-      "status": "open",
-      "isTurkey": true,
-      "summary": "Antalya · Turistik / Kısa Süreli · En yakın tarih: 04.01",
-      "detectedAt": "2026-12-16T05:11:19+00:00",
       "confirmations": 1
     },
     {
