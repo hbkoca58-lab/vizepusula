@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T15:33:39.555Z",
+  "updatedAt": "2026-12-19T19:17:23.878Z",
   "stats": {
     "totalSources": 52,
     "activeSources": 6,
@@ -7,6 +7,51 @@
     "openCount": 50
   },
   "alerts": [
+    {
+      "id": "9282ab6b949b",
+      "countryId": "other",
+      "countryName": "Finlandiya",
+      "iso": "FI",
+      "city": "Ankara",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "22.01",
+      "status": "open",
+      "isTurkey": true,
+      "summary": "Ankara · Turistik / Kısa Süreli · En yakın tarih: 22.01",
+      "detectedAt": "2026-12-19T18:17:52+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "c6cfaeb10e73",
+      "countryId": "other",
+      "countryName": "Finlandiya",
+      "iso": "FI",
+      "city": "İzmir",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "12.01",
+      "status": "open",
+      "isTurkey": true,
+      "summary": "İzmir · Turistik / Kısa Süreli · En yakın tarih: 12.01",
+      "detectedAt": "2026-12-19T17:59:11+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "3ee7d84ec21a",
+      "countryId": "other",
+      "countryName": "Finlandiya",
+      "iso": "FI",
+      "city": "Ankara",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "12.01",
+      "status": "open",
+      "isTurkey": true,
+      "summary": "Ankara · Turistik / Kısa Süreli · En yakın tarih: 12.01",
+      "detectedAt": "2026-12-19T16:30:27+00:00",
+      "confirmations": 1
+    },
     {
       "id": "01be987b69ed",
       "countryId": "other",
@@ -383,36 +428,6 @@
       "confirmations": 1
     },
     {
-      "id": "98de9950366e",
-      "countryId": "other",
-      "countryName": "Finlandiya",
-      "iso": "FI",
-      "city": "İstanbul",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "18.12",
-      "status": "open",
-      "isTurkey": true,
-      "summary": "İstanbul · Turistik / Kısa Süreli · En yakın tarih: 18.12",
-      "detectedAt": "2026-12-16T07:05:34+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "36645db518e2",
-      "countryId": "other",
-      "countryName": "Finlandiya",
-      "iso": "FI",
-      "city": "İstanbul",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "18.12",
-      "status": "open",
-      "isTurkey": true,
-      "summary": "İstanbul · Turistik / Kısa Süreli · En yakın tarih: 18.12",
-      "detectedAt": "2026-12-16T06:29:27+00:00",
-      "confirmations": 1
-    },
-    {
       "id": "97de0a2306f0",
       "countryId": "other",
       "countryName": "Litvanya",
@@ -425,21 +440,6 @@
       "isTurkey": false,
       "summary": "Londra · Turistik / Kısa Süreli · En yakın tarih: 22.12",
       "detectedAt": "2026-12-16T05:41:09+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "dbd4b5140781",
-      "countryId": "other",
-      "countryName": "Norveç",
-      "iso": "NO",
-      "city": "İzmir",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "04.01",
-      "status": "open",
-      "isTurkey": true,
-      "summary": "İzmir · Turistik / Kısa Süreli · En yakın tarih: 04.01",
-      "detectedAt": "2026-12-16T05:30:00+00:00",
       "confirmations": 1
     },
     {
