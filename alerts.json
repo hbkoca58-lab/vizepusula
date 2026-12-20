@@ -1,12 +1,42 @@
 {
-  "updatedAt": "2026-12-20T12:55:41.232Z",
+  "updatedAt": "2026-12-20T17:37:58.235Z",
   "stats": {
     "totalSources": 52,
     "activeSources": 6,
-    "turkeyCount": 20,
+    "turkeyCount": 19,
     "openCount": 50
   },
   "alerts": [
+    {
+      "id": "75c617d321d7",
+      "countryId": "other",
+      "countryName": "Finlandiya",
+      "iso": "FI",
+      "city": "Ankara",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "22.01",
+      "status": "open",
+      "isTurkey": true,
+      "summary": "Ankara · Turistik / Kısa Süreli · En yakın tarih: 22.01",
+      "detectedAt": "2026-12-20T16:45:43+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "42f85d62ffd9",
+      "countryId": "other",
+      "countryName": "Finlandiya",
+      "iso": "FI",
+      "city": "İzmir",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "12.01",
+      "status": "open",
+      "isTurkey": true,
+      "summary": "İzmir · Turistik / Kısa Süreli · En yakın tarih: 12.01",
+      "detectedAt": "2026-12-20T14:59:20+00:00",
+      "confirmations": 1
+    },
     {
       "id": "1d92354d2667",
       "countryId": "other",
@@ -323,21 +353,6 @@
       "confirmations": 1
     },
     {
-      "id": "5558ec6f818b",
-      "countryId": "switzerland",
-      "countryName": "İsviçre",
-      "iso": "CH",
-      "city": "İstanbul",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": null,
-      "status": "open",
-      "isTurkey": true,
-      "summary": "İstanbul · Turistik / Kısa Süreli · Yeni randevu kotası tespit edildi",
-      "detectedAt": "2026-12-17T06:08:33+00:00",
-      "confirmations": 1
-    },
-    {
       "id": "d705e06f1d44",
       "countryId": "switzerland",
       "countryName": "İsviçre",
@@ -365,36 +380,6 @@
       "isTurkey": false,
       "summary": "Dubai · Turistik / Kısa Süreli · Yeni randevu kotası tespit edildi",
       "detectedAt": "2026-12-16T23:47:11+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "782b55dd678e",
-      "countryId": "switzerland",
-      "countryName": "İsviçre",
-      "iso": "CH",
-      "city": "Ankara",
-      "center": "VFS Global",
-      "category": "Aile / Ziyaret",
-      "earliestDate": null,
-      "status": "open",
-      "isTurkey": true,
-      "summary": "Ankara · Aile / Ziyaret · Yeni randevu kotası tespit edildi",
-      "detectedAt": "2026-12-16T23:41:35+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "469679ccdc36",
-      "countryId": "switzerland",
-      "countryName": "İsviçre",
-      "iso": "CH",
-      "city": "İstanbul",
-      "center": "VFS Global",
-      "category": "Aile / Ziyaret",
-      "earliestDate": null,
-      "status": "open",
-      "isTurkey": true,
-      "summary": "İstanbul · Aile / Ziyaret · Yeni randevu kotası tespit edildi",
-      "detectedAt": "2026-12-16T21:12:05+00:00",
       "confirmations": 1
     },
     {
@@ -755,6 +740,21 @@
       "isTurkey": false,
       "summary": "Dubai · Turistik / Kısa Süreli · En yakın tarih: 30.12",
       "detectedAt": "2026-12-10T04:13:19+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "184beb354de5",
+      "countryId": "other",
+      "countryName": "Portekiz",
+      "iso": "PT",
+      "city": "Abu Dabi",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "15.12",
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Abu Dabi · Turistik / Kısa Süreli · En yakın tarih: 15.12",
+      "detectedAt": "2026-12-09T08:19:26+00:00",
       "confirmations": 1
     }
   ]
