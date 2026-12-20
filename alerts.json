@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T01:18:54.674Z",
+  "updatedAt": "2026-12-20T06:40:26.909Z",
   "stats": {
     "totalSources": 52,
     "activeSources": 6,
@@ -7,6 +7,21 @@
     "openCount": 50
   },
   "alerts": [
+    {
+      "id": "23e0b2ba2dca",
+      "countryId": "other",
+      "countryName": "Finlandiya",
+      "iso": "FI",
+      "city": "Ankara",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "12.01",
+      "status": "open",
+      "isTurkey": true,
+      "summary": "Ankara · Turistik / Kısa Süreli · En yakın tarih: 12.01",
+      "detectedAt": "2026-12-20T05:02:08+00:00",
+      "confirmations": 1
+    },
     {
       "id": "9b2f657dfc47",
       "countryId": "other",
@@ -410,21 +425,6 @@
       "isTurkey": false,
       "summary": "Genel Kategori · En yakın tarih: 05.01",
       "detectedAt": "2026-12-16T16:07:34+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "478a04601de9",
-      "countryId": "other",
-      "countryName": "Slovenya",
-      "iso": "SI",
-      "city": "Gaziantep",
-      "center": "VFS Global",
-      "category": "Genel Kategori",
-      "earliestDate": "05.01",
-      "status": "open",
-      "isTurkey": true,
-      "summary": "Gaziantep · Genel Kategori · En yakın tarih: 05.01",
-      "detectedAt": "2026-12-16T13:36:30+00:00",
       "confirmations": 1
     },
     {
