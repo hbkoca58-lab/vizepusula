@@ -1,12 +1,57 @@
 {
-  "updatedAt": "2026-12-20T23:57:11.790Z",
+  "updatedAt": "2026-12-21T05:02:10.897Z",
   "stats": {
     "totalSources": 52,
     "activeSources": 6,
-    "turkeyCount": 19,
+    "turkeyCount": 18,
     "openCount": 50
   },
   "alerts": [
+    {
+      "id": "892798f08741",
+      "countryId": "other",
+      "countryName": "Finlandiya",
+      "iso": "FI",
+      "city": "Ankara",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "18.01",
+      "status": "open",
+      "isTurkey": true,
+      "summary": "Ankara · Turistik / Kısa Süreli · En yakın tarih: 18.01",
+      "detectedAt": "2026-12-21T04:28:58+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "8f35540c9dbd",
+      "countryId": "other",
+      "countryName": "Portekiz",
+      "iso": "PT",
+      "city": "Edinburgh",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": null,
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Edinburgh · Turistik / Kısa Süreli · Yeni randevu kotası tespit edildi",
+      "detectedAt": "2026-12-21T03:08:57+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "d859de8e259c",
+      "countryId": "switzerland",
+      "countryName": "İsviçre",
+      "iso": "CH",
+      "city": "Abu Dabi",
+      "center": "VFS Global",
+      "category": "Bekleme Listesi",
+      "earliestDate": null,
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Abu Dabi · Bekleme Listesi · Yeni randevu kotası tespit edildi",
+      "detectedAt": "2026-12-21T02:48:18+00:00",
+      "confirmations": 1
+    },
     {
       "id": "57a7ac127f4f",
       "countryId": "italy",
@@ -323,36 +368,6 @@
       "confirmations": 1
     },
     {
-      "id": "ca7a7264d92c",
-      "countryId": "other",
-      "countryName": "Finlandiya",
-      "iso": "FI",
-      "city": "Ankara",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "07.01",
-      "status": "open",
-      "isTurkey": true,
-      "summary": "Ankara · Turistik / Kısa Süreli · En yakın tarih: 07.01",
-      "detectedAt": "2026-12-19T10:31:55+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "926a26442264",
-      "countryId": "other",
-      "countryName": "Finlandiya",
-      "iso": "FI",
-      "city": "Ankara",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "12.01",
-      "status": "open",
-      "isTurkey": true,
-      "summary": "Ankara · Turistik / Kısa Süreli · En yakın tarih: 12.01",
-      "detectedAt": "2026-12-19T05:59:25+00:00",
-      "confirmations": 1
-    },
-    {
       "id": "4c1f6f92f953",
       "countryId": "germany",
       "countryName": "Almanya",
@@ -530,21 +545,6 @@
       "isTurkey": false,
       "summary": "Londra · Turistik / Kısa Süreli · En yakın tarih: 17.12",
       "detectedAt": "2026-12-14T20:28:18+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "83b304b26888",
-      "countryId": "other",
-      "countryName": "Letonya",
-      "iso": "LV",
-      "city": "Londra",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "30.12",
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Londra · Turistik / Kısa Süreli · En yakın tarih: 30.12",
-      "detectedAt": "2026-12-14T16:34:22+00:00",
       "confirmations": 1
     },
     {
