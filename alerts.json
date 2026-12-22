@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T02:50:57.825Z",
+  "updatedAt": "2026-12-22T09:53:58.297Z",
   "stats": {
     "totalSources": 52,
     "activeSources": 6,
@@ -7,6 +7,81 @@
     "openCount": 50
   },
   "alerts": [
+    {
+      "id": "0ab4b0c33e63",
+      "countryId": "other",
+      "countryName": "Finlandiya",
+      "iso": "FI",
+      "city": "Ankara",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "18.01",
+      "status": "open",
+      "isTurkey": true,
+      "summary": "Ankara · Turistik / Kısa Süreli · En yakın tarih: 18.01",
+      "detectedAt": "2026-12-22T09:32:39+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "df3a31a1efd0",
+      "countryId": "switzerland",
+      "countryName": "İsviçre",
+      "iso": "CH",
+      "city": "Abu Dabi",
+      "center": "VFS Global",
+      "category": "Bekleme Listesi",
+      "earliestDate": null,
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Abu Dabi · Bekleme Listesi · Yeni randevu kotası tespit edildi",
+      "detectedAt": "2026-12-22T09:00:35+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "a77d09bfe8b9",
+      "countryId": "switzerland",
+      "countryName": "İsviçre",
+      "iso": "CH",
+      "city": "Abu Dabi",
+      "center": "VFS Global",
+      "category": "Bekleme Listesi",
+      "earliestDate": null,
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Abu Dabi · Bekleme Listesi · Yeni randevu kotası tespit edildi",
+      "detectedAt": "2026-12-22T04:05:16+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "439510b3b209",
+      "countryId": "switzerland",
+      "countryName": "İsviçre",
+      "iso": "CH",
+      "city": "Dubai",
+      "center": "VFS Global",
+      "category": "Bekleme Listesi",
+      "earliestDate": null,
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Dubai · Bekleme Listesi · Yeni randevu kotası tespit edildi",
+      "detectedAt": "2026-12-22T03:56:10+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "8ffaa3259f1c",
+      "countryId": "other",
+      "countryName": "Finlandiya",
+      "iso": "FI",
+      "city": "Ankara",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "18.01",
+      "status": "open",
+      "isTurkey": true,
+      "summary": "Ankara · Turistik / Kısa Süreli · En yakın tarih: 18.01",
+      "detectedAt": "2026-12-22T02:59:14+00:00",
+      "confirmations": 1
+    },
     {
       "id": "fc7c7949c701",
       "countryId": "other",
@@ -275,7 +350,7 @@
       "isTurkey": true,
       "summary": "İzmir · Turistik / Kısa Süreli · En yakın tarih: 14.01",
       "detectedAt": "2026-12-21T14:29:02+00:00",
-      "confirmations": 2
+      "confirmations": 1
     },
     {
       "id": "9acaaeb5d893",
@@ -290,36 +365,6 @@
       "isTurkey": false,
       "summary": "Abu Dabi · Bekleme Listesi · Yeni randevu kotası tespit edildi",
       "detectedAt": "2026-12-21T14:03:38+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "fc3916f0b8bf",
-      "countryId": "other",
-      "countryName": "Finlandiya",
-      "iso": "FI",
-      "city": "İzmir",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "12.01",
-      "status": "open",
-      "isTurkey": true,
-      "summary": "İzmir · Turistik / Kısa Süreli · En yakın tarih: 12.01",
-      "detectedAt": "2026-12-21T12:59:01+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "958c0a0f3a8f",
-      "countryId": "other",
-      "countryName": "Finlandiya",
-      "iso": "FI",
-      "city": "Ankara",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "18.01",
-      "status": "open",
-      "isTurkey": true,
-      "summary": "Ankara · Turistik / Kısa Süreli · En yakın tarih: 18.01",
-      "detectedAt": "2026-12-21T10:30:49+00:00",
       "confirmations": 1
     },
     {
@@ -695,51 +740,6 @@
       "isTurkey": false,
       "summary": "Dubai · Turistik / Kısa Süreli · En yakın tarih: 18.12",
       "detectedAt": "2026-12-11T22:30:22+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "8aec9ed803d9",
-      "countryId": "uae",
-      "countryName": "BAE (Dubai)",
-      "iso": "AE",
-      "city": "Dubai",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "18.12",
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Dubai · Turistik / Kısa Süreli · En yakın tarih: 18.12",
-      "detectedAt": "2026-12-11T13:30:01+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "56ebd25d1a12",
-      "countryId": "netherlands",
-      "countryName": "Hollanda",
-      "iso": "NL",
-      "city": "Dubai",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": null,
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Dubai · Turistik / Kısa Süreli · Yeni randevu kotası tespit edildi",
-      "detectedAt": "2026-12-11T08:07:48+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "bac63f711587",
-      "countryId": "netherlands",
-      "countryName": "Hollanda",
-      "iso": "NL",
-      "city": "Abu Dabi",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": null,
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Abu Dabi · Turistik / Kısa Süreli · Yeni randevu kotası tespit edildi",
-      "detectedAt": "2026-12-11T07:41:27+00:00",
       "confirmations": 1
     },
     {
