@@ -1,12 +1,72 @@
 {
-  "updatedAt": "2026-12-23T16:35:51.534Z",
+  "updatedAt": "2026-12-23T21:34:16.347Z",
   "stats": {
     "totalSources": 52,
     "activeSources": 6,
-    "turkeyCount": 17,
+    "turkeyCount": 18,
     "openCount": 50
   },
   "alerts": [
+    {
+      "id": "7f0007c8ecd9",
+      "countryId": "other",
+      "countryName": "Macaristan",
+      "iso": "HU",
+      "city": "Uluslararası",
+      "center": "VFS Global",
+      "category": "Genel Kategori",
+      "earliestDate": "12.01",
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Genel Kategori · En yakın tarih: 12.01",
+      "detectedAt": "2026-12-23T21:09:38+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "d73d9a622d3e",
+      "countryId": "other",
+      "countryName": "Finlandiya",
+      "iso": "FI",
+      "city": "İzmir",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "12.01",
+      "status": "open",
+      "isTurkey": true,
+      "summary": "İzmir · Turistik / Kısa Süreli · En yakın tarih: 12.01",
+      "detectedAt": "2026-12-23T20:59:36+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "c5648032e960",
+      "countryId": "switzerland",
+      "countryName": "İsviçre",
+      "iso": "CH",
+      "city": "Dubai",
+      "center": "VFS Global",
+      "category": "Bekleme Listesi",
+      "earliestDate": null,
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Dubai · Bekleme Listesi · Yeni randevu kotası tespit edildi",
+      "detectedAt": "2026-12-23T19:58:03+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "5fd2f3fb9f83",
+      "countryId": "other",
+      "countryName": "Finlandiya",
+      "iso": "FI",
+      "city": "İzmir",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "14.01",
+      "status": "open",
+      "isTurkey": true,
+      "summary": "İzmir · Turistik / Kısa Süreli · En yakın tarih: 14.01",
+      "detectedAt": "2026-12-23T17:59:17+00:00",
+      "confirmations": 1
+    },
     {
       "id": "a2aa58f3b0ad",
       "countryId": "other",
@@ -383,21 +443,6 @@
       "confirmations": 1
     },
     {
-      "id": "4f6041942077",
-      "countryId": "other",
-      "countryName": "Finlandiya",
-      "iso": "FI",
-      "city": "İzmir",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "14.01",
-      "status": "open",
-      "isTurkey": true,
-      "summary": "İzmir · Turistik / Kısa Süreli · En yakın tarih: 14.01",
-      "detectedAt": "2026-12-21T22:39:27+00:00",
-      "confirmations": 1
-    },
-    {
       "id": "75afeff177fb",
       "countryId": "switzerland",
       "countryName": "İsviçre",
@@ -710,51 +755,6 @@
       "isTurkey": false,
       "summary": "Genel Kategori · En yakın tarih: 05.01",
       "detectedAt": "2026-12-16T16:07:34+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "9f5c8e5f6139",
-      "countryId": "other",
-      "countryName": "Portekiz",
-      "iso": "PT",
-      "city": "Abu Dabi",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "30.12",
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Abu Dabi · Turistik / Kısa Süreli · En yakın tarih: 30.12",
-      "detectedAt": "2026-12-14T08:15:57+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "99e2cf1de841",
-      "countryId": "other",
-      "countryName": "Portekiz",
-      "iso": "PT",
-      "city": "Uluslararası",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "23.12",
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Turistik / Kısa Süreli · En yakın tarih: 23.12",
-      "detectedAt": "2026-12-07T15:55:57+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "225a0ab7546f",
-      "countryId": "other",
-      "countryName": "Portekiz",
-      "iso": "PT",
-      "city": "Uluslararası",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "14.12",
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Turistik / Kısa Süreli · En yakın tarih: 14.12",
-      "detectedAt": "2026-11-27T09:23:59+00:00",
       "confirmations": 1
     }
   ]
