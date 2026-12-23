@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T09:08:22.366Z",
+  "updatedAt": "2026-12-23T16:35:51.534Z",
   "stats": {
     "totalSources": 52,
     "activeSources": 6,
@@ -7,6 +7,36 @@
     "openCount": 50
   },
   "alerts": [
+    {
+      "id": "a2aa58f3b0ad",
+      "countryId": "other",
+      "countryName": "Macaristan",
+      "iso": "HU",
+      "city": "Uluslararası",
+      "center": "VFS Global",
+      "category": "Genel Kategori",
+      "earliestDate": "05.01",
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Genel Kategori · En yakın tarih: 05.01",
+      "detectedAt": "2026-12-23T14:51:55+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "4c3640ef9df9",
+      "countryId": "switzerland",
+      "countryName": "İsviçre",
+      "iso": "CH",
+      "city": "Abu Dabi",
+      "center": "VFS Global",
+      "category": "Bekleme Listesi",
+      "earliestDate": null,
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Abu Dabi · Bekleme Listesi · Yeni randevu kotası tespit edildi",
+      "detectedAt": "2026-12-23T13:26:33+00:00",
+      "confirmations": 1
+    },
     {
       "id": "f01a81448349",
       "countryId": "germany",
@@ -683,36 +713,6 @@
       "confirmations": 1
     },
     {
-      "id": "97de0a2306f0",
-      "countryId": "other",
-      "countryName": "Litvanya",
-      "iso": "LT",
-      "city": "Londra",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "22.12",
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Londra · Turistik / Kısa Süreli · En yakın tarih: 22.12",
-      "detectedAt": "2026-12-16T05:41:09+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "3e0fa6f9929b",
-      "countryId": "other",
-      "countryName": "Macaristan",
-      "iso": "HU",
-      "city": "Uluslararası",
-      "center": "VFS Global",
-      "category": "Genel Kategori",
-      "earliestDate": "16.12",
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Genel Kategori · En yakın tarih: 16.12",
-      "detectedAt": "2026-12-15T21:03:38+00:00",
-      "confirmations": 1
-    },
-    {
       "id": "9f5c8e5f6139",
       "countryId": "other",
       "countryName": "Portekiz",
@@ -728,21 +728,6 @@
       "confirmations": 1
     },
     {
-      "id": "47515a52c656",
-      "countryId": "other",
-      "countryName": "Portekiz",
-      "iso": "PT",
-      "city": "Abu Dabi",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "28.12",
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Abu Dabi · Turistik / Kısa Süreli · En yakın tarih: 28.12",
-      "detectedAt": "2026-12-14T05:38:09+00:00",
-      "confirmations": 1
-    },
-    {
       "id": "99e2cf1de841",
       "countryId": "other",
       "countryName": "Portekiz",
@@ -755,6 +740,21 @@
       "isTurkey": false,
       "summary": "Turistik / Kısa Süreli · En yakın tarih: 23.12",
       "detectedAt": "2026-12-07T15:55:57+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "225a0ab7546f",
+      "countryId": "other",
+      "countryName": "Portekiz",
+      "iso": "PT",
+      "city": "Uluslararası",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "14.12",
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Turistik / Kısa Süreli · En yakın tarih: 14.12",
+      "detectedAt": "2026-11-27T09:23:59+00:00",
       "confirmations": 1
     }
   ]
