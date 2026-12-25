@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T21:05:26.787Z",
+  "updatedAt": "2026-12-25T01:16:52.206Z",
   "stats": {
     "totalSources": 52,
     "activeSources": 6,
@@ -7,6 +7,66 @@
     "openCount": 50
   },
   "alerts": [
+    {
+      "id": "070dfe4b7505",
+      "countryId": "other",
+      "countryName": "Portekiz",
+      "iso": "PT",
+      "city": "Londra",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": null,
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Londra · Turistik / Kısa Süreli · Yeni randevu kotası tespit edildi",
+      "detectedAt": "2026-12-25T00:54:11+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "d19d1bdf93e8",
+      "countryId": "switzerland",
+      "countryName": "İsviçre",
+      "iso": "CH",
+      "city": "Ankara",
+      "center": "VFS Global",
+      "category": "Aile / Ziyaret",
+      "earliestDate": null,
+      "status": "open",
+      "isTurkey": true,
+      "summary": "Ankara · Aile / Ziyaret · Yeni randevu kotası tespit edildi",
+      "detectedAt": "2026-12-25T00:47:40+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "687f0fcf9956",
+      "countryId": "other",
+      "countryName": "Portekiz",
+      "iso": "PT",
+      "city": "Edinburgh",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": null,
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Edinburgh · Turistik / Kısa Süreli · Yeni randevu kotası tespit edildi",
+      "detectedAt": "2026-12-24T21:14:28+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "2568d55bf406",
+      "countryId": "italy",
+      "countryName": "İtalya",
+      "iso": "IT",
+      "city": "Manchester",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "11.02",
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Manchester · Turistik / Kısa Süreli · En yakın tarih: 11.02",
+      "detectedAt": "2026-12-24T21:06:52+00:00",
+      "confirmations": 1
+    },
     {
       "id": "1caa677e8587",
       "countryId": "italy",
@@ -533,21 +593,6 @@
       "confirmations": 1
     },
     {
-      "id": "1d74378c4ca5",
-      "countryId": "other",
-      "countryName": "Finlandiya",
-      "iso": "FI",
-      "city": "İzmir",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "14.01",
-      "status": "open",
-      "isTurkey": true,
-      "summary": "İzmir · Turistik / Kısa Süreli · En yakın tarih: 14.01",
-      "detectedAt": "2026-12-22T19:58:52+00:00",
-      "confirmations": 1
-    },
-    {
       "id": "6729672bec02",
       "countryId": "switzerland",
       "countryName": "İsviçre",
@@ -710,51 +755,6 @@
       "isTurkey": false,
       "summary": "Dubai · Bekleme Listesi · Yeni randevu kotası tespit edildi",
       "detectedAt": "2026-12-21T06:29:22+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "e1287a196c38",
-      "countryId": "switzerland",
-      "countryName": "İsviçre",
-      "iso": "CH",
-      "city": "Abu Dabi",
-      "center": "VFS Global",
-      "category": "Bekleme Listesi",
-      "earliestDate": null,
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Abu Dabi · Bekleme Listesi · Yeni randevu kotası tespit edildi",
-      "detectedAt": "2026-12-21T06:04:50+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "8f35540c9dbd",
-      "countryId": "other",
-      "countryName": "Portekiz",
-      "iso": "PT",
-      "city": "Edinburgh",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": null,
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Edinburgh · Turistik / Kısa Süreli · Yeni randevu kotası tespit edildi",
-      "detectedAt": "2026-12-21T03:08:57+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "57a7ac127f4f",
-      "countryId": "italy",
-      "countryName": "İtalya",
-      "iso": "IT",
-      "city": "Edinburgh",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "05.01",
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Edinburgh · Turistik / Kısa Süreli · En yakın tarih: 05.01",
-      "detectedAt": "2026-12-20T23:10:23+00:00",
       "confirmations": 1
     }
   ]
