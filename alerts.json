@@ -1,12 +1,27 @@
 {
-  "updatedAt": "2026-12-26T06:39:08.498Z",
+  "updatedAt": "2026-12-26T13:45:17.406Z",
   "stats": {
     "totalSources": 52,
     "activeSources": 6,
-    "turkeyCount": 12,
+    "turkeyCount": 13,
     "openCount": 50
   },
   "alerts": [
+    {
+      "id": "6be6cca5c1f6",
+      "countryId": "switzerland",
+      "countryName": "İsviçre",
+      "iso": "CH",
+      "city": "Ankara",
+      "center": "VFS Global",
+      "category": "Aile / Ziyaret",
+      "earliestDate": null,
+      "status": "open",
+      "isTurkey": true,
+      "summary": "Ankara · Aile / Ziyaret · Yeni randevu kotası tespit edildi",
+      "detectedAt": "2026-12-26T10:01:10+00:00",
+      "confirmations": 1
+    },
     {
       "id": "833800ff3f10",
       "countryId": "switzerland",
@@ -665,21 +680,6 @@
       "isTurkey": false,
       "summary": "Turistik / Kısa Süreli · En yakın tarih: 28.12",
       "detectedAt": "2026-12-24T16:28:12+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "15be9299d0f3",
-      "countryId": "other",
-      "countryName": "Litvanya",
-      "iso": "LT",
-      "city": "Londra",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "08.01",
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Londra · Turistik / Kısa Süreli · En yakın tarih: 08.01",
-      "detectedAt": "2026-12-24T15:33:41+00:00",
       "confirmations": 1
     },
     {
