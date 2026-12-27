@@ -1,12 +1,42 @@
 {
-  "updatedAt": "2026-12-26T22:20:08.694Z",
+  "updatedAt": "2026-12-27T01:44:05.380Z",
   "stats": {
     "totalSources": 52,
     "activeSources": 6,
-    "turkeyCount": 14,
+    "turkeyCount": 15,
     "openCount": 50
   },
   "alerts": [
+    {
+      "id": "c6ae70c4ee61",
+      "countryId": "other",
+      "countryName": "İsveç",
+      "iso": "SE",
+      "city": "Londra",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "29.12",
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Londra · Turistik / Kısa Süreli · En yakın tarih: 29.12",
+      "detectedAt": "2026-12-27T00:49:49+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "18fdad7accbb",
+      "countryId": "other",
+      "countryName": "Finlandiya",
+      "iso": "FI",
+      "city": "Antalya",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "13.01",
+      "status": "open",
+      "isTurkey": true,
+      "summary": "Antalya · Turistik / Kısa Süreli · En yakın tarih: 13.01",
+      "detectedAt": "2026-12-27T00:48:36+00:00",
+      "confirmations": 1
+    },
     {
       "id": "4748dfca166e",
       "countryId": "other",
@@ -563,21 +593,6 @@
       "confirmations": 1
     },
     {
-      "id": "a4f6c729362b",
-      "countryId": "other",
-      "countryName": "Portekiz",
-      "iso": "PT",
-      "city": "Londra",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": null,
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Londra · Turistik / Kısa Süreli · Yeni randevu kotası tespit edildi",
-      "detectedAt": "2026-12-25T09:00:37+00:00",
-      "confirmations": 1
-    },
-    {
       "id": "32d5c6814e40",
       "countryId": "switzerland",
       "countryName": "İsviçre",
@@ -590,21 +605,6 @@
       "isTurkey": false,
       "summary": "Abu Dabi · Bekleme Listesi · Yeni randevu kotası tespit edildi",
       "detectedAt": "2026-12-25T05:30:57+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "7c26bea1d299",
-      "countryId": "other",
-      "countryName": "Portekiz",
-      "iso": "PT",
-      "city": "Londra",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": null,
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Londra · Turistik / Kısa Süreli · Yeni randevu kotası tespit edildi",
-      "detectedAt": "2026-12-25T05:01:39+00:00",
       "confirmations": 1
     },
     {
