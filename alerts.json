@@ -1,12 +1,57 @@
 {
-  "updatedAt": "2026-12-27T23:20:01.144Z",
+  "updatedAt": "2026-12-28T02:59:48.468Z",
   "stats": {
     "totalSources": 52,
     "activeSources": 6,
-    "turkeyCount": 16,
+    "turkeyCount": 17,
     "openCount": 50
   },
   "alerts": [
+    {
+      "id": "b6411181d0c2",
+      "countryId": "other",
+      "countryName": "Portekiz",
+      "iso": "PT",
+      "city": "New York",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "29.12",
+      "status": "open",
+      "isTurkey": false,
+      "summary": "New York · Turistik / Kısa Süreli · En yakın tarih: 29.12",
+      "detectedAt": "2026-12-28T02:42:14+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "78a07f8ad628",
+      "countryId": "switzerland",
+      "countryName": "İsviçre",
+      "iso": "CH",
+      "city": "Londra",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": null,
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Londra · Turistik / Kısa Süreli · Yeni randevu kotası tespit edildi",
+      "detectedAt": "2026-12-28T00:14:19+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "ef3b53fea78b",
+      "countryId": "other",
+      "countryName": "Slovenya",
+      "iso": "SI",
+      "city": "Trabzon",
+      "center": "VFS Global",
+      "category": "Genel Kategori",
+      "earliestDate": "04.01",
+      "status": "open",
+      "isTurkey": true,
+      "summary": "Trabzon · Genel Kategori · En yakın tarih: 04.01",
+      "detectedAt": "2026-12-28T00:01:46+00:00",
+      "confirmations": 1
+    },
     {
       "id": "e2aafab45cdd",
       "countryId": "other",
@@ -305,21 +350,6 @@
       "isTurkey": false,
       "summary": "Londra · Turistik / Kısa Süreli · En yakın tarih: 08.01",
       "detectedAt": "2026-12-27T05:05:42+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "4e949bd20f1c",
-      "countryId": "other",
-      "countryName": "Litvanya",
-      "iso": "LT",
-      "city": "Londra",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "12.01",
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Londra · Turistik / Kısa Süreli · En yakın tarih: 12.01",
-      "detectedAt": "2026-12-27T05:05:40+00:00",
       "confirmations": 1
     },
     {
@@ -725,36 +755,6 @@
       "isTurkey": true,
       "summary": "Ankara · Turistik / Kısa Süreli · Yeni randevu kotası tespit edildi",
       "detectedAt": "2026-12-25T14:56:19+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "44eeeb6a8042",
-      "countryId": "switzerland",
-      "countryName": "İsviçre",
-      "iso": "CH",
-      "city": "Abu Dabi",
-      "center": "VFS Global",
-      "category": "Bekleme Listesi",
-      "earliestDate": null,
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Abu Dabi · Bekleme Listesi · Yeni randevu kotası tespit edildi",
-      "detectedAt": "2026-12-25T14:35:41+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "55db27aa8530",
-      "countryId": "other",
-      "countryName": "Portekiz",
-      "iso": "PT",
-      "city": "Uluslararası",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "30.12",
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Turistik / Kısa Süreli · En yakın tarih: 30.12",
-      "detectedAt": "2026-12-25T13:27:09+00:00",
       "confirmations": 1
     }
   ]
