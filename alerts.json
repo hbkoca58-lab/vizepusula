@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T23:25:26.258Z",
+  "updatedAt": "2027-01-01T03:55:48.596Z",
   "stats": {
     "totalSources": 52,
     "activeSources": 6,
@@ -7,6 +7,66 @@
     "openCount": 50
   },
   "alerts": [
+    {
+      "id": "d530c53babeb",
+      "countryId": "other",
+      "countryName": "Portekiz",
+      "iso": "PT",
+      "city": "Londra",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": null,
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Londra · Turistik / Kısa Süreli · Yeni randevu kotası tespit edildi",
+      "detectedAt": "2027-01-01T03:36:14+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "b0bec9311c87",
+      "countryId": "italy",
+      "countryName": "İtalya",
+      "iso": "IT",
+      "city": "Edinburgh",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "03.02",
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Edinburgh · Turistik / Kısa Süreli · En yakın tarih: 03.02",
+      "detectedAt": "2027-01-01T00:57:35+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "cc1398d48425",
+      "countryId": "other",
+      "countryName": "Malta",
+      "iso": "MT",
+      "city": "Londra",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": null,
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Londra · Turistik / Kısa Süreli · Yeni randevu kotası tespit edildi",
+      "detectedAt": "2026-12-31T23:41:34+00:00",
+      "confirmations": 1
+    },
+    {
+      "id": "12f2d2814b79",
+      "countryId": "switzerland",
+      "countryName": "İsviçre",
+      "iso": "CH",
+      "city": "Dubai",
+      "center": "VFS Global",
+      "category": "Bekleme Listesi",
+      "earliestDate": null,
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Dubai · Bekleme Listesi · Yeni randevu kotası tespit edildi",
+      "detectedAt": "2026-12-31T23:25:32+00:00",
+      "confirmations": 1
+    },
     {
       "id": "4f2a204119c7",
       "countryId": "switzerland",
@@ -683,21 +743,6 @@
       "confirmations": 1
     },
     {
-      "id": "c5406ebe7cf7",
-      "countryId": "italy",
-      "countryName": "İtalya",
-      "iso": "IT",
-      "city": "Manchester",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": "23.02",
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Manchester · Turistik / Kısa Süreli · En yakın tarih: 23.02",
-      "detectedAt": "2026-12-30T16:12:24+00:00",
-      "confirmations": 1
-    },
-    {
       "id": "f64bcc4b87ab",
       "countryId": "other",
       "countryName": "Slovenya",
@@ -710,51 +755,6 @@
       "isTurkey": true,
       "summary": "Gaziantep · Genel Kategori · En yakın tarih: 15.01",
       "detectedAt": "2026-12-30T15:45:30+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "ad5bd2af8bae",
-      "countryId": "other",
-      "countryName": "Malta",
-      "iso": "MT",
-      "city": "Londra",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": null,
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Londra · Turistik / Kısa Süreli · Yeni randevu kotası tespit edildi",
-      "detectedAt": "2026-12-30T15:17:28+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "7ccffd60855e",
-      "countryId": "switzerland",
-      "countryName": "İsviçre",
-      "iso": "CH",
-      "city": "Londra",
-      "center": "VFS Global",
-      "category": "Turistik / Kısa Süreli",
-      "earliestDate": null,
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Londra · Turistik / Kısa Süreli · Yeni randevu kotası tespit edildi",
-      "detectedAt": "2026-12-30T14:39:20+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "ffc87abf895a",
-      "countryId": "switzerland",
-      "countryName": "İsviçre",
-      "iso": "CH",
-      "city": "Abu Dabi",
-      "center": "VFS Global",
-      "category": "Bekleme Listesi",
-      "earliestDate": null,
-      "status": "open",
-      "isTurkey": false,
-      "summary": "Abu Dabi · Bekleme Listesi · Yeni randevu kotası tespit edildi",
-      "detectedAt": "2026-12-30T14:05:23+00:00",
       "confirmations": 1
     }
   ]
