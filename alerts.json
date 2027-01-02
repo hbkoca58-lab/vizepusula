@@ -1,12 +1,27 @@
 {
-  "updatedAt": "2027-01-01T20:09:38.372Z",
+  "updatedAt": "2027-01-02T01:13:18.607Z",
   "stats": {
     "totalSources": 52,
     "activeSources": 6,
-    "turkeyCount": 17,
+    "turkeyCount": 16,
     "openCount": 50
   },
   "alerts": [
+    {
+      "id": "43d522b0fd6a",
+      "countryId": "other",
+      "countryName": "İsveç",
+      "iso": "SE",
+      "city": "Londra",
+      "center": "VFS Global",
+      "category": "Turistik / Kısa Süreli",
+      "earliestDate": "04.01",
+      "status": "open",
+      "isTurkey": false,
+      "summary": "Londra · Turistik / Kısa Süreli · En yakın tarih: 04.01",
+      "detectedAt": "2027-01-02T00:03:04+00:00",
+      "confirmations": 1
+    },
     {
       "id": "6a96d4999f90",
       "countryId": "switzerland",
@@ -740,21 +755,6 @@
       "isTurkey": true,
       "summary": "İzmir · Turistik / Kısa Süreli · En yakın tarih: 04.01",
       "detectedAt": "2026-12-30T23:37:31+00:00",
-      "confirmations": 1
-    },
-    {
-      "id": "4ceb5560aca7",
-      "countryId": "switzerland",
-      "countryName": "İsviçre",
-      "iso": "CH",
-      "city": "İstanbul",
-      "center": "VFS Global",
-      "category": "Aile / Ziyaret",
-      "earliestDate": null,
-      "status": "open",
-      "isTurkey": true,
-      "summary": "İstanbul · Aile / Ziyaret · Yeni randevu kotası tespit edildi",
-      "detectedAt": "2026-12-30T23:25:27+00:00",
       "confirmations": 1
     }
   ]
